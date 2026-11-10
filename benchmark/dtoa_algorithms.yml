@@ -1,0 +1,222 @@
+# Rates are whole datasets/second. See lib/dtoa_benchmark.rb for pool sizes.
+prelude: |
+  require '-test-/float'
+  require 'dtoa_benchmark'
+
+benchmark:
+  - name: dtoa_d01
+    prelude: data = DtoaBenchmark.packed('d01')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d01
+    prelude: data = DtoaBenchmark.packed('d01')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d01
+    prelude: data = DtoaBenchmark.packed('d01')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d01
+    prelude: data = DtoaBenchmark.packed('d01')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d02
+    prelude: data = DtoaBenchmark.packed('d02')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d02
+    prelude: data = DtoaBenchmark.packed('d02')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d02
+    prelude: data = DtoaBenchmark.packed('d02')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d02
+    prelude: data = DtoaBenchmark.packed('d02')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d03
+    prelude: data = DtoaBenchmark.packed('d03')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d03
+    prelude: data = DtoaBenchmark.packed('d03')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d03
+    prelude: data = DtoaBenchmark.packed('d03')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d03
+    prelude: data = DtoaBenchmark.packed('d03')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d04
+    prelude: data = DtoaBenchmark.packed('d04')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d04
+    prelude: data = DtoaBenchmark.packed('d04')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d04
+    prelude: data = DtoaBenchmark.packed('d04')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d04
+    prelude: data = DtoaBenchmark.packed('d04')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d05
+    prelude: data = DtoaBenchmark.packed('d05')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d05
+    prelude: data = DtoaBenchmark.packed('d05')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d05
+    prelude: data = DtoaBenchmark.packed('d05')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d05
+    prelude: data = DtoaBenchmark.packed('d05')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d06
+    prelude: data = DtoaBenchmark.packed('d06')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d06
+    prelude: data = DtoaBenchmark.packed('d06')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d06
+    prelude: data = DtoaBenchmark.packed('d06')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d06
+    prelude: data = DtoaBenchmark.packed('d06')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d07
+    prelude: data = DtoaBenchmark.packed('d07')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d07
+    prelude: data = DtoaBenchmark.packed('d07')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d07
+    prelude: data = DtoaBenchmark.packed('d07')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d07
+    prelude: data = DtoaBenchmark.packed('d07')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d08
+    prelude: data = DtoaBenchmark.packed('d08')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d08
+    prelude: data = DtoaBenchmark.packed('d08')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d08
+    prelude: data = DtoaBenchmark.packed('d08')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d08
+    prelude: data = DtoaBenchmark.packed('d08')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d09
+    prelude: data = DtoaBenchmark.packed('d09')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d09
+    prelude: data = DtoaBenchmark.packed('d09')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d09
+    prelude: data = DtoaBenchmark.packed('d09')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d09
+    prelude: data = DtoaBenchmark.packed('d09')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d10
+    prelude: data = DtoaBenchmark.packed('d10')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d10
+    prelude: data = DtoaBenchmark.packed('d10')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d10
+    prelude: data = DtoaBenchmark.packed('d10')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d10
+    prelude: data = DtoaBenchmark.packed('d10')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d11
+    prelude: data = DtoaBenchmark.packed('d11')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d11
+    prelude: data = DtoaBenchmark.packed('d11')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d11
+    prelude: data = DtoaBenchmark.packed('d11')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d11
+    prelude: data = DtoaBenchmark.packed('d11')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d12
+    prelude: data = DtoaBenchmark.packed('d12')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d12
+    prelude: data = DtoaBenchmark.packed('d12')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d12
+    prelude: data = DtoaBenchmark.packed('d12')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d12
+    prelude: data = DtoaBenchmark.packed('d12')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d13
+    prelude: data = DtoaBenchmark.packed('d13')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d13
+    prelude: data = DtoaBenchmark.packed('d13')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d13
+    prelude: data = DtoaBenchmark.packed('d13')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d13
+    prelude: data = DtoaBenchmark.packed('d13')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d14
+    prelude: data = DtoaBenchmark.packed('d14')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d14
+    prelude: data = DtoaBenchmark.packed('d14')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d14
+    prelude: data = DtoaBenchmark.packed('d14')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d14
+    prelude: data = DtoaBenchmark.packed('d14')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d15
+    prelude: data = DtoaBenchmark.packed('d15')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d15
+    prelude: data = DtoaBenchmark.packed('d15')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d15
+    prelude: data = DtoaBenchmark.packed('d15')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d15
+    prelude: data = DtoaBenchmark.packed('d15')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d16
+    prelude: data = DtoaBenchmark.packed('d16')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d16
+    prelude: data = DtoaBenchmark.packed('d16')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d16
+    prelude: data = DtoaBenchmark.packed('d16')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d16
+    prelude: data = DtoaBenchmark.packed('d16')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_d17
+    prelude: data = DtoaBenchmark.packed('d17')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_d17
+    prelude: data = DtoaBenchmark.packed('d17')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_d17
+    prelude: data = DtoaBenchmark.packed('d17')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_d17
+    prelude: data = DtoaBenchmark.packed('d17')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
+  - name: dtoa_mixed
+    prelude: data = DtoaBenchmark.packed('mixed')
+    script: Bug::Float.dtoa_batch(:dtoa, data)
+  - name: zmij_mixed
+    prelude: data = DtoaBenchmark.packed('mixed')
+    script: Bug::Float.dtoa_batch(:zmij, data)
+  - name: fpconv_mixed
+    prelude: data = DtoaBenchmark.packed('mixed')
+    script: Bug::Float.dtoa_batch(:fpconv, data)
+  - name: schubfach_mixed
+    prelude: data = DtoaBenchmark.packed('mixed')
+    script: Bug::Float.dtoa_batch(:schubfach, data)
