@@ -27,8 +27,7 @@ Gay and Schubfach share Ruby-style text formatting. Żmij and fpconv write their
 native text directly. Text notation and trailing `.0` can differ; all results
 must round-trip bit for bit. The loop checks finiteness and consumes the output
 length and first/last bytes in a checksum, with a compiler memory barrier to
-retain every output byte. Its cost
-and dispatch are included for all backends.
+retain every output byte. Its cost and dispatch are included for all backends.
 
 `benchmark/dtoa_precision.yml` compares Gay dtoa and the replacement adapter
 with the same digit-returning API, modes 2 and 3, at 0, 6, 17, 50, 200 and 1000
@@ -59,20 +58,24 @@ build-benchmark/ruby --disable-gems -Ilib -Ibuild-benchmark/.ext/common \
 
 # The normal Ruby make target downloads the supported benchmark-driver version.
 make -C build-benchmark update-benchmark-driver
-RUBY_DTOA_RESULT=/tmp/algorithms.json \
+RUBY_DTOA_RESULT=/tmp/algorithms-digits.json \
   /Users/mrkn/.rbenv/versions/4.0.5/bin/ruby \
   -Ibenchmark/benchmark-driver/lib -Ibenchmark/lib \
   benchmark/benchmark-driver/exe/benchmark-driver benchmark/dtoa_algorithms.yml \
   --output=dtoa_json --run-duration=0.5 --repeat-count=5 --repeat-result=median \
+  --filter='_d[0-9][0-9]$' \
   --executables="bench::build-benchmark/ruby --disable-gems -Ilib -Ibuild-benchmark/.ext/common -Ibuild-benchmark/.ext/arm64-darwin25 -Ibenchmark/lib"
 ```
 
 Adjust the architecture directory and executable paths for other machines.
-Run `dtoa_precision.yml` in the same way. For `dtoa_public.yml`, provide the
-master, Żmij and PR executables together via `--executables`, separated by
-semicolons. Run `dtoa_json.yml` with master. Use `--run-duration=1` and
-`--repeat-count=7` for those public API measurements. The checked-in results
-include exact executable paths and every individual repetition.
+Use a 3-second duration for the mixed jobs so Gay dtoa receives a positive
+loop count; run digit jobs separately with a 0.5-second duration. The result
+directory contains a complete `run.sh` implementing this protocol.
+Run `dtoa_precision.yml` with a 0.5-second duration. For `dtoa_public.yml`,
+provide the master, Żmij and PR executables together via `--executables`, separated by
+semicolons. Run `dtoa_json.yml` with master. Use `--run-duration=3` and
+`--repeat-count=7` for Ruby API measurements, and a 1-second duration for JSON.
+The checked-in results include exact executable paths and every individual repetition.
 
 Rates in the raw JSON are datasets/second. Divide `1e9` by the rate and number
 of values in the relevant pool to obtain ns/value. The digit pools contain
