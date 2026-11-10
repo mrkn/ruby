@@ -1,0 +1,20 @@
+# Both jobs call the real zero-argument Float receiver in the same interpreter.
+# Explicit loop_count avoids calibration against another, slower executable.
+loop_count: 16
+prelude: |
+  require '-test-/float'
+  require 'dtoa_benchmark'
+  values = DtoaBenchmark.values('mixed')
+
+benchmark:
+  - name: zmij_receiver
+    prelude: |
+      2.times {values.each {|value| value.to_s}}
+      GC.start
+    script: values.each {|value| value.to_s}
+  - name: schubfach_receiver
+    prelude: |
+      Bug::Float.use_schubfach_to_s
+      2.times {values.each {|value| value.to_s}}
+      GC.start
+    script: values.each {|value| value.to_s}
