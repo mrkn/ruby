@@ -109,6 +109,62 @@ convert_fpconv(double value, char *buffer)
     return buffer + fpconv_dtoa(value, buffer);
 }
 
+static char *
+convert_fpconv_ruby(double value, char *buffer)
+{
+    char digits[18];
+    int exponent;
+    int length = grisu2(value, digits, &exponent);
+    int decpt = length + exponent;
+    while (length > 1 && digits[length - 1] == '0') length--;
+    return format_digits(buffer, digits, length, decpt, signbit(value));
+}
+
+static inline VALUE
+string_from_writer(VALUE number, dtoa_function convert)
+{
+    double value = NUM2DBL(number);
+    char buffer[64], *end;
+    if (isnan(value)) {
+        memcpy(buffer, "NaN", 3);
+        end = buffer + 3;
+    }
+    else if (isinf(value)) {
+        const char *text = signbit(value) ? "-Infinity" : "Infinity";
+        size_t length = signbit(value) ? 9 : 8;
+        memcpy(buffer, text, length);
+        end = buffer + length;
+    }
+    else if (value == 0.0) {
+        const char *text = signbit(value) ? "-0.0" : "0.0";
+        size_t length = signbit(value) ? 4 : 3;
+        memcpy(buffer, text, length);
+        end = buffer + length;
+    }
+    else {
+        end = convert(value, buffer);
+    }
+    return rb_usascii_str_new(buffer, end - buffer);
+}
+
+static VALUE
+dtoa_to_s(VALUE klass, VALUE number)
+{
+    return string_from_writer(number, convert_dtoa);
+}
+
+static VALUE
+fpconv_to_s(VALUE klass, VALUE number)
+{
+    return string_from_writer(number, convert_fpconv_ruby);
+}
+
+static VALUE
+schubfach_to_s(VALUE klass, VALUE number)
+{
+    return string_from_writer(number, convert_schubfach);
+}
+
 static dtoa_function
 backend_function(VALUE backend)
 {
@@ -223,6 +279,9 @@ dtoa_generate(VALUE klass, VALUE per_digit)
 void
 Init_dtoa_benchmark(VALUE klass)
 {
+    rb_define_singleton_method(klass, "dtoa_to_s", dtoa_to_s, 1);
+    rb_define_singleton_method(klass, "fpconv_to_s", fpconv_to_s, 1);
+    rb_define_singleton_method(klass, "schubfach_to_s", schubfach_to_s, 1);
     rb_define_singleton_method(klass, "dtoa_format", dtoa_format, 2);
     rb_define_singleton_method(klass, "dtoa_batch", dtoa_batch, 2);
     rb_define_singleton_method(klass, "dtoa_precision_batch", dtoa_precision_batch, 4);
