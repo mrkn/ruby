@@ -26,6 +26,8 @@ def measure(values, name, passes)
     'heap_allocated_pages_after' => after[:heap_allocated_pages],
     'heap_free_slots_before' => before[:heap_free_slots],
     'heap_free_slots_after' => after[:heap_free_slots],
+    'old_objects_before' => before[:old_objects],
+    'old_objects_after' => after[:old_objects],
   }
 end
 

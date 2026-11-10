@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-11-10T13:40:33Z",
+  "finished_at": "2026-11-10T13:40:37Z",
+  "driver_ruby": "ruby 4.0.5 (2026-05-20 revision 64336ffd0e) +PRISM [arm64-darwin25]",
+  "results": [
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 6.005753511884861,
+      "all_datasets_per_second": [
+        6.005753511884861
+      ],
+      "duration_seconds": 3.163632999989204,
+      "loop_count": 19
+    }
+  ]
+}

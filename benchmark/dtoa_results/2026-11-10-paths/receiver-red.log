@@ -1,0 +1,91 @@
+revision.h updated
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems "../tool/mkdepend.rb" --root=".." \
+	     --scope=core --output=.deps
+compiling ../loadpath.c
+compiling ../version.c
+generating arm64-darwin25-fake.rb
+	BASERUBY = /Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../include -I.. -I../prism -I../enc/unicode/17.0.0 -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT
+	DLDFLAGS = -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread
+	LANG = C.UTF-8
+	LC_ALL = C.UTF-8
+	LC_CTYPE = C.UTF-8
+	MFLAGS = - --jobserver-fds=3,4 -j
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/target/release/' '../yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/target/release/' '../zjit/src/lib.rs'
+generating encdb.h
+Update debug to 6510cfbc7496c55ebbefa437a25c17ca58f7c5eb
+echo 6510cfbc7496c55ebbefa437a25c17ca58f7c5eb | /bin/sh ../tool/ifchange ../.bundle/.timestamp/debug.revision -
+../.bundle/.timestamp/debug.revision unchanged
+encdb.h unchanged
+rm -rf .bundle/gems/win32ole-1.9.3/
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+arm64-darwin25-fake.rb updated
+generating enc.mk
+linking miniruby
+making srcs under enc
+make[1]: Nothing to be done for `srcs'.
+generating transdb.h
+(kernel) Failed to query kext info (MAC policy error 0x1).
+Failed to read loaded kext info from kernel - (libkern/kext) internal error.
+(kernel) Failed to query kext info (MAC policy error 0x1).
+Failed to read loaded kext info from kernel - (libkern/kext) internal error.
+failed to retrieve the kernel binary, the module cache will not be updated
+transdb.h unchanged
+ln -sf ../../rbconfig.rb .ext/arm64-darwin25/rbconfig.rb
+builtin_binary.rbbin updated
+de31beaaec20f42eb09bc3f9b6137d971a799eb7f413e966711684026a5fc6e4  builtin_binary.rbbin
+compiling ../builtin.c
+linking static-library libruby.4.1-static.a
+making enc
+making trans
+generating makefiles ext/configure-ext.mk
+linking ruby
+make[1]: Nothing to be done for `trans'.
+make[1]: Nothing to be done for `enc'.
+making encs
+(kernel) Failed to query kext info (MAC policy error 0x1).
+Failed to read loaded kext info from kernel - (libkern/kext) internal error.
+ext/configure-ext.mk updated
+(kernel) Failed to query kext info (MAC policy error 0x1).
+Failed to read loaded kext info from kernel - (libkern/kext) internal error.
+failed to retrieve the kernel binary, the module cache will not be updated
+make[1]: Nothing to be done for `encs'.
+generating makefile exts.mk
+exts.mk unchanged
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems "../tool/mkdepend.rb" --root=".." \
+	     --scope=core --output=.deps
+make[2]: `ruby' is up to date.
+make[1]: Nothing to be done for `note'.
+Run options:
+  --seed=9318
+  "--ruby=./miniruby -I../lib -I. -I.ext/common  ../tool/runruby.rb --extout=.ext  -- --disable-gems"
+  --excludes-dir=../test/.excludes
+  --name=!/memory_leak/
+  -n
+  /test_schubfach_float_receiver/
+
+# Running tests:
+
+[1/1] 12412=../test/-ext-/float/test_dtoa_benchmark
+
+  1) Error:
+TestFloatDtoaBenchmark#test_schubfach_float_receiver:
+Test::Unit::ProxyError: undefined method 'use_schubfach_to_s' for class Bug::Float
+    /Users/mrkn/.codex/worktrees/ruby-zmij/ruby/test/-ext-/float/test_dtoa_benchmark.rb:12:in '<main>'
+
+Finished tests in 0.233763s, 4.2778 tests/s, 12.8335 assertions/s.
+1 tests, 3 assertions, 0 failures, 1 errors, 0 skips
+
+ruby -v: ruby 4.1.0dev (2026-11-10T20:40:33Z codex/dtoa-benchmark 9da70cb06d) +PRISM [arm64-darwin25]
+make: *** [yes-test-all] Error 1

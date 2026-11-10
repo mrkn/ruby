@@ -5,11 +5,21 @@ PR #19309's Schubfach implementation available in one Ruby process. The
 production Float output remains the Żmij implementation on this branch.
 The replacement branch does not contain the comparison-only APIs or imports.
 
-The primary comparison is now `benchmark/dtoa_strings.yml`: conversion through
-one completed Ruby String, using the same Ruby notation for every backend.
-The earlier public-API ranking compared unequal conversion paths and should
-not be used to rank the algorithms. Corrected results are in
-[`2026-11-10-direct-strings`](dtoa_results/2026-11-10-direct-strings/README.ja.md).
+Use `benchmark/dtoa_paths.yml` to compare the actual zero-argument Float
+receivers for Żmij and PR #19309 in one interpreter. It copies the PR's
+`Float#to_s` body intact, prewarms the String heap, and times 16 input passes
+per repetition. The four-backend `benchmark/dtoa_strings.yml` remains available
+for its common one-argument method interface. That interface has different
+dispatch, unboxing and Schubfach formatting from the actual receivers.
+The investigation and corrected public-API results are in
+[`2026-11-10-paths`](dtoa_results/2026-11-10-paths/README.ja.md).
+
+For separate Ruby builds, use `benchmark/dtoa_public_steady.yml`, invoking the
+driver once per executable. In v0.16.3 its IPS runner calibrates using only the
+first executable and shares that loop count with the others. Combining master
+with the faster implementations previously left the latter timing only one
+input pass (about 0.22 seconds despite `--run-duration=3`). Its warmup runs in a
+separate process, so it does not warm the measured process's String heap.
 
 Sources:
 
@@ -59,7 +69,8 @@ with the same digit-returning API, modes 2 and 3, at 0, 6, 17, 50, 200 and 1000
 digits. fpconv and the PR's Schubfach do not offer these precision modes.
 
 `benchmark/dtoa_public.yml` compares actual `Float#to_s` and `sprintf` across
-built Rubies. Use the `^to_s_mixed$` filter to check the direct String change.
+built Rubies using the historical protocol. Use `dtoa_public_steady.yml` for
+the corrected `Float#to_s` measurement.
 The precision adapter used by `sprintf` and Marshal has not changed in this
 revision. The retained `benchmark/dtoa_json.yml` measures `JSON.generate` as a
 separate API; it is not an algorithm comparison through String creation.

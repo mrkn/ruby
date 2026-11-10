@@ -1,0 +1,59 @@
+diff --git a/ext/-test-/float/dtoa.c b/ext/-test-/float/dtoa.c
+--- a/ext/-test-/float/dtoa.c
++++ b/ext/-test-/float/dtoa.c
+@@ -15,0 +16,11 @@
++}
++
++static VALUE
++use_zmij_fused_to_s(VALUE klass)
++{
++#if SIZEOF_DOUBLE == 8 && DBL_MANT_DIG == 53 && DBL_MAX_EXP == 1024 && FLT_RADIX == 2
++    rb_define_method(rb_cFloat, "to_s", ruby_zmij_float_to_s, 0);
++#else
++    rb_raise(rb_eNotImpError, "the fused zmij writer requires binary64");
++#endif
++    return Qnil;
+@@ -34,0 +46 @@
++    rb_define_singleton_method(klass, "use_zmij_fused_to_s", use_zmij_fused_to_s, 0);
+diff --git a/float_zmij.c b/float_zmij.c
+--- a/float_zmij.c
++++ b/float_zmij.c
+@@ -2,0 +3,2 @@
++#include "ruby/ruby.h"
++#include "internal/numeric.h"
+@@ -32,0 +35,10 @@
++
++RUBY_FUNC_EXPORTED VALUE
++ruby_zmij_float_to_s(VALUE flt)
++{
++    char buffer[64];
++    uint64_t bits = double_to_bits(RFLOAT_VALUE(flt));
++    char *end = do_write(double_get_sig(bits), double_get_exp(bits),
++                         double_is_negative(bits), buffer, 64, true);
++    return rb_usascii_str_new(buffer, end - buffer);
++}
+diff --git a/internal/util.h b/internal/util.h
+--- a/internal/util.h
++++ b/internal/util.h
+@@ -29,0 +30,2 @@
++/* float_zmij.c: convert a Float directly to one US-ASCII String. */
++VALUE ruby_zmij_float_to_s(VALUE flt);
+diff --git a/test/-ext-/float/test_dtoa_benchmark.rb b/test/-ext-/float/test_dtoa_benchmark.rb
+--- a/test/-ext-/float/test_dtoa_benchmark.rb
++++ b/test/-ext-/float/test_dtoa_benchmark.rb
+@@ -6,0 +7,15 @@
++
++  def test_zmij_fused_receiver
++    assert_separately([], <<-'RUBY')
++      require '-test-/float'
++      original = Float.instance_method(:to_s)
++      Bug::Float.use_zmij_fused_to_s
++      values = [0.0, -0.0, 1.0, -1.25, 1e15, 1e15.next_float, 1e-4, 1e-5,
++                1e23, Float::MIN, Float::MIN.prev_float, 0.0.next_float, Float::MAX,
++                Float::INFINITY, -Float::INFINITY, Float::NAN, -Float::NAN]
++      values.each do |value|
++        assert_equal(original.bind_call(value), value.to_s)
++        assert_equal(Encoding::US_ASCII, value.to_s.encoding)
++      end
++    RUBY
++  end
