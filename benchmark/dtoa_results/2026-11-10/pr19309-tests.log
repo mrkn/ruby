@@ -1,0 +1,1181 @@
+sed -f ../tool/prereq.status ../common.mk ../prism/srcs.mk ../coroutine/test.mk > uncommon.mk
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems ../tool/generic_erb.rb -c -tprism/.srcs.mk.time -o ../prism/srcs.mk ../prism/srcs.mk.in
+../prism/srcs.mk unchanged
+sed -f ../tool/prereq.status ../common.mk ../prism/srcs.mk ../coroutine/test.mk > uncommon.mk
+../revision.h updated
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems "../tool/mkdepend.rb" --root=".." \
+	     --scope=core --output=.deps
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems "../tool/mkdepend.rb" --root=".." \
+	     --scope=core --output=.deps
+compiling ../dln.c
+compiling ../localeinit.c
+generating id.h
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems ../tool/gen_dummy_probes.rb ../probes.d > probes.dmyh
+translating probes ../probes.d
+id.h updated
+rbconfig.rb updated
+compiling ../prism/source.c
+compiling ../prism/static_literals.c
+. /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json
+. ../vm_opts.h
+compiling ../prism/string_query.c
+compiling ../prism/stringy.c
+compiling ../prism/strncasecmp.c
+compiling ../prism/strpbrk.c
+compiling ../bignum.c
+compiling ../box.c
+compiling ../class.c
+compiling ../compar.c
+generating optunifs.inc
+generating insns.inc
+generating insns_info.inc
+compiling ../complex.c
+generating optinsn.inc
+compiling ../concurrent_set.c
+compiling ../cont.c
+compiling ../debug.c
+compiling ../debug_counter.c
+compiling ../dln_find.c
+compiling ../encoding.c
+compiling ../enum.c
+compiling ../enumerator.c
+generating known_errors.inc
+known_errors.inc updated
+compiling ../eval.c
+compiling ../file.c
+compiling ../float_conv.c
+compiling ../imemo.c
+compiling ../io_buffer.c
+compiling ../iseq.c
+compiling ../load.c
+compiling ../math.c
+compiling ../memory_view.c
+generating node_name.inc
+compiling ../node_dump.c
+generating parse.c
+copying lex.c
+compiling ../parser_st.c
+compiling ../proc.c
+compiling ../process.c
+compiling ../random.c
+compiling ../range.c
+compiling ../rational.c
+compiling ../re.c
+compiling ../regcomp.c
+compiling ../regenc.c
+compiling ../regerror.c
+compiling ../regexec.c
+compiling ../regparse.c
+compiling ../regsyntax.c
+compiling ../ruby.c
+compiling ../ruby_parser.c
+compiling ../scheduler.c
+compiling ../set.c
+compiling ../shape.c
+compiling ../signal.c
+compiling ../sprintf.c
+compiling ../st.c
+compiling ../strftime.c
+compiling ../struct.c
+generating id.c
+id.c updated
+compiling ../transcode.c
+compiling ../util.c
+compiling ../variable.c
+compiling ../version.c
+generating vm.inc
+generating vm_call_iseq_optimized.inc
+generating vmtc.inc
+vm_call_iseq_optimized.inc updated
+compiling ../vm_backtrace.c
+compiling ../vm_dump.c
+compiling ../vm_sync.c
+compiling ../weakmap.c
+compiling ../prism/extension.c
+compiling ../prism_init.c
+compiling ../missing/explicit_bzero.c
+generating enc/trans/newline.c ...
+compiling ../missing/memrchr.c
+compiling ../missing/setproctitle.c
+compiling ../addr2line.c
+compiling ../main.c
+compiling ../dmydln.c
+generating miniprelude.c
+compiling ../dmyext.c
+compiling ../dmyenc.c
+generating arm64-darwin25-fake.rb
+mkdir -p ../enc/jis
+	BASERUBY = /Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../include -I.. -I../prism -I../enc/unicode/17.0.0 -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT
+	DLDFLAGS = -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread
+	LANG = C.UTF-8
+	LC_ALL = C.UTF-8
+	LC_CTYPE = C.UTF-8
+	MFLAGS = - --jobserver-fds=4,5 -j
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/target/release/' '../yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/target/release/' '../zjit/src/lib.rs'
+generating encdb.h
++ cp ../enc/jis/props.h.blt ../enc/jis/props.h
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+Downloading bundled gem minitest-6.0.6...
+miniprelude.c updated
+Downloading bundled gem power_assert-3.1.0...
+Downloading bundled gem rake-13.4.2...
+encdb.h updated
+Downloading bundled gem test-unit-3.7.8...
+arm64-darwin25-fake.rb updated
+Downloading bundled gem rexml-3.4.4...
+Downloading bundled gem rss-0.3.3...
+config.status: creating ruby-runner.h
+Downloading bundled gem net-imap-0.6.7...
+Downloading bundled gem net-smtp-0.5.2...
+Downloading bundled gem matrix-0.4.3...
+Downloading bundled gem prime-0.1.4...
+Downloading bundled gem rbs-4.2.0...
+Downloading bundled gem typeprof-0.33.2...
+Downloading bundled gem racc-1.8.1...
+Downloading bundled gem mutex_m-0.3.0...
+Downloading bundled gem getoptlong-0.2.1...
+Downloading bundled gem base64-0.3.0...
+Downloading bundled gem bigdecimal-4.1.3...
+Downloading bundled gem observer-0.1.2...
+Downloading bundled gem abbrev-0.1.2...
+Downloading bundled gem resolv-replace-0.2.0...
+Downloading bundled gem rinda-0.2.0...
+Downloading bundled gem drb-2.2.3...
+Downloading bundled gem nkf-0.3.0...
+Downloading bundled gem syslog-0.4.0...
+Downloading bundled gem csv-3.3.6...
+Downloading bundled gem repl_type_completor-0.1.16...
+Downloading bundled gem ostruct-0.6.3...
+Downloading bundled gem pstore-0.2.1...
+Downloading bundled gem benchmark-0.5.0...
+Downloading bundled gem logger-1.7.0...
+Downloading bundled gem rdoc-8.1.0...
+Downloading bundled gem win32ole-1.9.3...
+Downloading bundled gem reline-0.7.0...
+Downloading bundled gem readline-0.0.4...
+Downloading bundled gem fiddle-1.1.8...
+Downloading bundled gem tsort-0.2.0...
+Downloading bundled gem win32-registry-0.1.2...
+mkdir -p ../.bundle/.timestamp
+mkdir -p ../gems/src
+mkdir -p ../.bundle/gems
+creating verconf.h
+verconf.h updated
+compiling ../prism/arena.c
+compiling ../prism/buffer.c
+compiling ../prism/char.c
+compiling ../prism/constant_pool.c
+compiling ../prism/diagnostic.c
+compiling ../prism/encoding.c
+compiling ../prism/errors_format.c
+compiling ../prism/integer.c
+compiling ../prism/json.c
+compiling ../prism/line_offset_list.c
+compiling ../prism/list.c
+compiling ../prism/memchr.c
+compiling ../prism/node.c
+compiling ../prism/options.c
+compiling ../prism/parser.c
+compiling ../prism/prettyprint.c
+compiling ../prism/prism.c
+compiling ../prism/regexp.c
+compiling ../prism/serialize.c
+compiling ../prism/tokens.c
+compiling ../compile.c
+compiling ../node.c
+compiling parse.c
+compiling ../prism/api_node.c
+assembling ../coroutine/arm64/Context.S
+compiling ../enc/ascii.c
+compiling ../enc/us_ascii.c
+compiling ../enc/unicode.c
+compiling ../enc/utf_8.c
+compiling enc/trans/newline.c
+compiling ../miniinit.c
+generating enc.mk
+Cloning https://github.com/ruby/debug
+Cloning into '../gems/src/debug'...
+Cloning https://github.com/ruby/prism
+Cloning into '../gems/src/prism'...
+Cloning https://github.com/ruby/irb
+Cloning into '../gems/src/irb'...
+Extracting bundle gem minitest-6.0.6...
+Unpacked gems/minitest-6.0.6.gem
+Extracting bundle gem power_assert-3.1.0...
+Unpacked gems/power_assert-3.1.0.gem
+Extracting bundle gem rake-13.4.2...
+Extracting bundle gem test-unit-3.7.8...
+Unpacked gems/rake-13.4.2.gem
+Extracting bundle gem rexml-3.4.4...
+Extracting bundle gem rss-0.3.3...
+Unpacked gems/test-unit-3.7.8.gem
+Extracting bundle gem net-imap-0.6.7...
+Unpacked gems/rexml-3.4.4.gem
+Extracting bundle gem net-smtp-0.5.2...
+Unpacked gems/rss-0.3.3.gem
+Extracting bundle gem matrix-0.4.3...
+Unpacked gems/net-imap-0.6.7.gem
+Extracting bundle gem prime-0.1.4...
+Unpacked gems/net-smtp-0.5.2.gem
+Extracting bundle gem rbs-4.2.0...
+Unpacked gems/matrix-0.4.3.gem
+Extracting bundle gem typeprof-0.33.2...
+Unpacked gems/prime-0.1.4.gem
+Extracting bundle gem racc-1.8.1...
+Unpacked gems/typeprof-0.33.2.gem
+Extracting bundle gem mutex_m-0.3.0...
+Unpacked gems/racc-1.8.1.gem
+Extracting bundle gem getoptlong-0.2.1...
+Unpacked gems/mutex_m-0.3.0.gem
+Extracting bundle gem base64-0.3.0...
+Unpacked gems/getoptlong-0.2.1.gem
+Extracting bundle gem bigdecimal-4.1.3...
+Updating files:  88% (2553/2893)
+Updating files:  89% (2575/2893)
+Updating files:  90% (2604/2893)
+Unpacked gems/rbs-4.2.0.gem
+Updating files:  91% (2633/2893)
+Extracting bundle gem observer-0.1.2...
+Updating files:  92% (2662/2893)
+Updating files:  93% (2691/2893)
+Updating files:  94% (2720/2893)
+Updating files:  95% (2749/2893)
+Updating files:  96% (2778/2893)
+Updating files:  97% (2807/2893)
+Updating files:  98% (2836/2893)
+Unpacked gems/base64-0.3.0.gem
+Updating files:  99% (2865/2893)
+Updating files: 100% (2893/2893)
+Updating files: 100% (2893/2893), done.
+Extracting bundle gem abbrev-0.1.2...
+Extracting bundle gem resolv-replace-0.2.0...
+Unpacked gems/bigdecimal-4.1.3.gem
+Unpacked gems/observer-0.1.2.gem
+Extracting bundle gem rinda-0.2.0...
+Extracting bundle gem drb-2.2.3...
+Unpacked gems/abbrev-0.1.2.gem
+Extracting bundle gem nkf-0.3.0...
+Unpacked gems/resolv-replace-0.2.0.gem
+Extracting bundle gem syslog-0.4.0...
+Unpacked gems/drb-2.2.3.gem
+Unpacked gems/rinda-0.2.0.gem
+Extracting bundle gem csv-3.3.6...
+Extracting bundle gem repl_type_completor-0.1.16...
+Unpacked gems/nkf-0.3.0.gem
+Extracting bundle gem ostruct-0.6.3...
+Unpacked gems/syslog-0.4.0.gem
+Extracting bundle gem pstore-0.2.1...
+Unpacked gems/repl_type_completor-0.1.16.gem
+Extracting bundle gem benchmark-0.5.0...
+Unpacked gems/csv-3.3.6.gem
+Extracting bundle gem logger-1.7.0...
+Unpacked gems/ostruct-0.6.3.gem
+Extracting bundle gem rdoc-8.1.0...
+Unpacked gems/pstore-0.2.1.gem
+Extracting bundle gem win32ole-1.9.3...
+Unpacked gems/benchmark-0.5.0.gem
+Extracting bundle gem reline-0.7.0...
+Unpacked gems/logger-1.7.0.gem
+Extracting bundle gem readline-0.0.4...
+Unpacked gems/win32ole-1.9.3.gem
+Extracting bundle gem fiddle-1.1.8...
+Unpacked gems/rdoc-8.1.0.gem
+Extracting bundle gem tsort-0.2.0...
+Unpacked gems/readline-0.0.4.gem
+Unpacked gems/reline-0.7.0.gem
+Extracting bundle gem win32-registry-0.1.2...
+compiling ../loadpath.c
+Unpacked gems/fiddle-1.1.8.gem
+making srcs under enc
+Unpacked gems/tsort-0.2.0.gem
+generating table from enc/trans/big5.c
+Update debug to 6510cfbc7496c55ebbefa437a25c17ca58f7c5eb
+Unpacked gems/win32-registry-0.1.2.gem
+Update prism to 0a5f9c956cb62b371ab680868d08c82ae0d49201
+echo 6510cfbc7496c55ebbefa437a25c17ca58f7c5eb | /bin/sh ../tool/ifchange ../.bundle/.timestamp/debug.revision -
+Update irb to ac42eaaa88e6399384c1a56cc948c4b2528a9cc2
+../.bundle/.timestamp/debug.revision updated
+generating table from enc/trans/cesu_8.c
+generating enc/trans/cesu_8.c ...
+generating table from enc/trans/chinese.c
+generating enc/trans/chinese.c ...
+generating table from enc/trans/ebcdic.c
+generating table from enc/trans/emoji.c
+generating enc/trans/ebcdic.c ...
+generating table from enc/trans/emoji_iso2022_kddi.c
+generating enc/trans/emoji.c ...
+Building debug@6510cfbc7496c55ebbefa437a25c17ca58f7c5eb to ../gems/debug-1.11.1.gem
+From https://github.com/ruby/irb
+ * branch            ac42eaaa88e6399384c1a56cc948c4b2528a9cc2 -> FETCH_HEAD
+HEAD is now at ac42eaa Apply Ruby::Box test env workaround only when running under bundler (#1234)
+echo ac42eaaa88e6399384c1a56cc948c4b2528a9cc2 | /bin/sh ../tool/ifchange ../.bundle/.timestamp/irb.revision -
+../.bundle/.timestamp/irb.revision updated
+generating table from enc/trans/emoji_sjis_docomo.c
+generating enc/trans/emoji_iso2022_kddi.c ...
+generating table from enc/trans/emoji_sjis_kddi.c
+  Successfully built RubyGem
+  Name: debug
+  Version: 1.11.1
+  File: debug-1.11.1.gem
+generating table from enc/trans/emoji_sjis_softbank.c
+Extracting bundle gem debug-1.11.1...
+compiling dump_ast
+Unpacked gems/debug-1.11.1.gem
+generating enc/trans/emoji_sjis_docomo.c ...
+Building irb@ac42eaaa88e6399384c1a56cc948c4b2528a9cc2 to ../gems/irb-1.18.0.gem
+generating table from enc/trans/escape.c
+generating enc/trans/escape.c ...
+generating table from enc/trans/gb18030.c
+generating table from enc/trans/gbk.c
+generating enc/trans/emoji_sjis_softbank.c ...
+generating enc/trans/emoji_sjis_kddi.c ...
+generating table from enc/trans/iso2022.c
+generating table from enc/trans/japanese.c
+  Successfully built RubyGem
+  Name: irb
+  Version: 1.18.0
+  File: irb-1.18.0.gem
+making ../array.rbinc
+generating enc/trans/japanese.c ...
+making ../ast.rbinc
+generating enc/trans/iso2022.c ...
+generating table from enc/trans/japanese_euc.c
+making ../dir.rbinc
+generating table from enc/trans/japanese_sjis.c
+generating table from enc/trans/korean.c
+generating enc/trans/gbk.c ...
+making ../warning.rbinc
+making ../gc.rbinc
+generating table from enc/trans/single_byte.c
+generating enc/trans/big5.c ...
+making ../hash.rbinc
+making ../prelude.rbinc
+generating enc/trans/japanese_sjis.c ...
+generating enc/trans/single_byte.c ...
+generating table from enc/trans/utf8_mac.c
+generating table from enc/trans/utf_16_32.c
+making ../io.rbinc
+making ../marshal.rbinc
+generating enc/trans/utf_16_32.c ...
+making ../numeric.rbinc
+making ../kernel.rbinc
+making ../nilclass.rbinc
+making ../pack.rbinc
+making ../pathname_builtin.rbinc
+making ../ractor.rbinc
+generating enc/trans/korean.c ...
+making ../string.rbinc
+making ../symbol.rbinc
+making ../thread_sync.rbinc
+making ../timev.rbinc
+making ../jit_hook.rbinc
+making ../jit_undef.rbinc
+making ../trace_point.rbinc
+Extracting bundle gem irb-1.18.0...
+compiling ../array.c
+compiling ../ast.c
+Unpacked gems/irb-1.18.0.gem
+compiling ../dir.c
+generating enc/trans/gb18030.c ...
+compiling ../error.c
+generating enc/trans/japanese_euc.c ...
+compiling ../gc.c
+generating enc/trans/utf8_mac.c ...
+compiling ../hash.c
+compiling ../inits.c
+compiling ../io.c
+compiling ../marshal.c
+compiling ../numeric.c
+compiling ../object.c
+compiling ../pack.c
+compiling ../pathname.c
+compiling ../ractor.c
+compiling ../string.c
+compiling ../symbol.c
+compiling ../thread.c
+compiling ../time.c
+compiling ../vm.c
+compiling ../vm_trace.c
+generating transdb.h
+transdb.h updated
+From https://github.com/ruby/prism
+ * branch                0a5f9c956cb62b371ab680868d08c82ae0d49201 -> FETCH_HEAD
+HEAD is now at 0a5f9c956 Merge pull request #4248 from ksss/sig-manifest-pp
+echo 0a5f9c956cb62b371ab680868d08c82ae0d49201 | /bin/sh ../tool/ifchange ../.bundle/.timestamp/prism.revision -
+../.bundle/.timestamp/prism.revision updated
+Building prism@0a5f9c956cb62b371ab680868d08c82ae0d49201 to ../gems/prism-1.9.0.gem
+  Successfully built RubyGem
+  Name: prism
+  Version: 1.9.0
+  File: prism-1.9.0.gem
+Extracting bundle gem prism-1.9.0...
+Unpacked gems/prism-1.9.0.gem
+linking miniruby
+ln -sf ../../rbconfig.rb .ext/arm64-darwin25/rbconfig.rb
+builtin_binary.rbbin updated
+1de35d55fc21be952d146e24927a7fcfe2b0fdf8d699b8ec6377ff7360cac0fc  builtin_binary.rbbin
+compiling ../builtin.c
+linking static-library libruby.4.1-static.a
+making enc
+making trans
+generating makefiles ext/configure-ext.mk
+linking ruby
+generating table from ../enc/trans/big5.c
+generating table from ../enc/trans/cesu_8.c
+compiling ../enc/encdb.c
+generating table from ../enc/trans/chinese.c
+compiling ../enc/big5.c
+generating table from ../enc/trans/ebcdic.c
+ext/configure-ext.mk updated
+compiling ../enc/cesu_8.c
+generating ../enc/trans/cesu_8.c ...
+generating ../enc/trans/ebcdic.c ...
+generating table from ../enc/trans/emoji.c
+compiling ../enc/cp949.c
+compiling ../enc/emacs_mule.c
+compiling ../enc/euc_jp.c
+generating table from ../enc/trans/emoji_iso2022_kddi.c
+generating ../enc/trans/emoji.c ...
+generating table from ../enc/trans/emoji_sjis_docomo.c
+generating table from ../enc/trans/emoji_sjis_kddi.c
+compiling ../enc/euc_kr.c
+compiling ../enc/euc_tw.c
+generating ../enc/trans/chinese.c ...
+generating ../enc/trans/emoji_iso2022_kddi.c ...
+compiling ../enc/gb2312.c
+generating table from ../enc/trans/emoji_sjis_softbank.c
+generating table from ../enc/trans/escape.c
+generating ../enc/trans/emoji_sjis_docomo.c ...
+generating table from ../enc/trans/gb18030.c
+generating ../enc/trans/escape.c ...
+generating table from ../enc/trans/gbk.c
+generating ../enc/trans/emoji_sjis_kddi.c ...
+generating table from ../enc/trans/iso2022.c
+compiling ../enc/gb18030.c
+generating ../enc/trans/iso2022.c ...
+generating table from ../enc/trans/japanese.c
+generating ../enc/trans/japanese.c ...
+generating table from ../enc/trans/japanese_euc.c
+compiling ../enc/gbk.c
+generating ../enc/trans/emoji_sjis_softbank.c ...
+compiling ../enc/iso_8859_1.c
+compiling ../enc/iso_8859_2.c
+compiling ../enc/iso_8859_3.c
+generating table from ../enc/trans/japanese_sjis.c
+compiling ../enc/iso_8859_4.c
+generating table from ../enc/trans/korean.c
+generating ../enc/trans/gbk.c ...
+generating table from ../enc/trans/single_byte.c
+compiling ../enc/iso_8859_5.c
+compiling ../enc/iso_8859_6.c
+generating ../enc/trans/single_byte.c ...
+generating table from ../enc/trans/utf8_mac.c
+compiling ../enc/iso_8859_7.c
+generating ../enc/trans/japanese_sjis.c ...
+generating table from ../enc/trans/utf_16_32.c
+generating ../enc/trans/utf_16_32.c ...
+compiling ../enc/trans/transdb.c
+compiling ../enc/iso_8859_8.c
+compiling ../enc/trans/cesu_8.c
+compiling ../enc/iso_8859_9.c
+generating ../enc/trans/korean.c ...
+compiling ../enc/trans/chinese.c
+compiling ../enc/trans/ebcdic.c
+compiling ../enc/iso_8859_10.c
+generating ../enc/trans/gb18030.c ...
+compiling ../enc/trans/emoji.c
+compiling ../enc/trans/emoji_iso2022_kddi.c
+compiling ../enc/iso_8859_11.c
+compiling ../enc/trans/emoji_sjis_docomo.c
+compiling ../enc/iso_8859_13.c
+generating ../enc/trans/utf8_mac.c ...
+compiling ../enc/iso_8859_14.c
+generating ../enc/trans/japanese_euc.c ...
+compiling ../enc/iso_8859_15.c
+compiling ../enc/trans/emoji_sjis_kddi.c
+compiling ../enc/iso_8859_16.c
+compiling ../enc/koi8_r.c
+compiling ../enc/trans/emoji_sjis_softbank.c
+generating ../enc/trans/big5.c ...
+compiling ../enc/trans/escape.c
+compiling ../enc/trans/gb18030.c
+compiling ../enc/koi8_u.c
+compiling ../enc/shift_jis.c
+compiling ../enc/trans/gbk.c
+compiling ../enc/utf_16be.c
+compiling ../enc/trans/iso2022.c
+compiling ../enc/utf_16le.c
+compiling ../enc/trans/japanese.c
+compiling ../enc/utf_32be.c
+compiling ../enc/trans/japanese_euc.c
+compiling ../enc/utf_32le.c
+compiling ../enc/windows_31j.c
+compiling ../enc/trans/japanese_sjis.c
+compiling ../enc/windows_1250.c
+compiling ../enc/trans/korean.c
+compiling ../enc/windows_1251.c
+compiling ../enc/windows_1252.c
+compiling ../enc/windows_1253.c
+compiling ../enc/windows_1254.c
+compiling ../enc/windows_1257.c
+compiling ../enc/trans/single_byte.c
+linking encoding encdb.bundle
+compiling ../enc/trans/utf8_mac.c
+linking encoding big5.bundle
+compiling ../enc/trans/utf_16_32.c
+linking encoding cesu_8.bundle
+linking encoding cp949.bundle
+linking transcoder transdb.bundle
+compiling ../enc/trans/big5.c
+linking transcoder cesu_8.bundle
+linking encoding emacs_mule.bundle
+linking transcoder chinese.bundle
+linking transcoder ebcdic.bundle
+linking transcoder emoji.bundle
+linking encoding euc_jp.bundle
+linking transcoder emoji_iso2022_kddi.bundle
+linking encoding euc_kr.bundle
+linking encoding euc_tw.bundle
+linking transcoder emoji_sjis_docomo.bundle
+linking encoding gb2312.bundle
+linking transcoder emoji_sjis_kddi.bundle
+linking transcoder emoji_sjis_softbank.bundle
+linking transcoder escape.bundle
+linking encoding gb18030.bundle
+linking transcoder gb18030.bundle
+linking encoding gbk.bundle
+linking transcoder gbk.bundle
+linking encoding iso_8859_1.bundle
+linking transcoder iso2022.bundle
+linking transcoder japanese.bundle
+linking encoding iso_8859_2.bundle
+linking encoding iso_8859_3.bundle
+linking transcoder japanese_euc.bundle
+linking transcoder japanese_sjis.bundle
+linking encoding iso_8859_4.bundle
+linking encoding iso_8859_5.bundle
+linking transcoder korean.bundle
+linking encoding iso_8859_6.bundle
+linking encoding iso_8859_7.bundle
+linking transcoder single_byte.bundle
+linking encoding iso_8859_8.bundle
+linking encoding iso_8859_9.bundle
+linking encoding iso_8859_10.bundle
+linking transcoder utf8_mac.bundle
+linking encoding iso_8859_11.bundle
+linking transcoder utf_16_32.bundle
+linking encoding iso_8859_13.bundle
+linking encoding iso_8859_14.bundle
+linking encoding iso_8859_15.bundle
+linking encoding iso_8859_16.bundle
+linking encoding koi8_r.bundle
+linking encoding koi8_u.bundle
+linking encoding shift_jis.bundle
+linking encoding utf_16be.bundle
+linking encoding utf_16le.bundle
+linking encoding utf_32be.bundle
+linking encoding utf_32le.bundle
+linking encoding windows_31j.bundle
+linking encoding windows_1250.bundle
+linking encoding windows_1251.bundle
+linking encoding windows_1252.bundle
+linking encoding windows_1253.bundle
+linking encoding windows_1254.bundle
+linking encoding windows_1257.bundle
+linking transcoder big5.bundle
+making encs
+make[1]: Nothing to be done for `encs'.
+configuring continuation
+configuring cgi/escape
+configuring erb/escape
+configuring coverage
+configuring date
+configuring digest
+configuring etc
+configuring -test-/RUBY_ALIGNOF
+configuring digest/blake3
+configuring json
+configuring fcntl
+configuring io/console
+configuring json/generator
+configuring objspace
+configuring openssl
+configuring -test-/abi
+configuring -test-/arith_seq/beg_len_step
+configuring -test-/arith_seq/extract
+configuring -test-/array/concat
+configuring -test-/array/resize
+configuring -test-/bignum
+configuring -test-/box/yay1
+configuring -test-/box/yay2
+configuring digest/bubblebabble
+configuring -test-/bug-14834
+configuring -test-/bug-3571
+configuring digest/crc32
+configuring -test-/bug-5832
+configuring -test-/bug_reporter
+configuring -test-/class
+configuring -test-/cxxanyargs
+configuring -test-/debug
+configuring -test-/dln/empty
+configuring -test-/econv
+configuring -test-/ensure_and_callcc
+configuring -test-/enumerator_kw
+configuring -test-/eval
+configuring -test-/exception
+configuring -test-/fatal
+configuring -test-/file
+configuring digest/md5
+configuring digest/rmd160
+configuring digest/sha1
+configuring digest/sha2
+configuring psych
+configuring pty
+configuring -test-/float
+configuring -test-/funcall
+configuring -test-/gc/disable
+configuring -test-/gc/register
+configuring -test-/gc/tdata_non_thread_safe_free
+configuring -test-/gc/writebarrier
+configuring -test-/gvl/call_without_gvl
+configuring -test-/hash
+configuring -test-/integer
+configuring -test-/io_buffer
+configuring -test-/iseq_load
+configuring -test-/iter
+configuring -test-/load/dot.dot
+configuring -test-/load/protect
+configuring -test-/load/resolve_symbol_resolver
+configuring -test-/load/resolve_symbol_target
+configuring -test-/load/stringify_symbols
+configuring -test-/load/stringify_target
+configuring -test-/marshal/compat
+configuring -test-/marshal/internal_ivar
+configuring -test-/marshal/usr
+configuring -test-/memory_status
+configuring -test-/memory_view
+configuring -test-/method
+configuring -test-/notimplement
+configuring -test-/num2int
+configuring -test-/path_to_class
+configuring -test-/popen_deadlock
+configuring -test-/postponed_job
+configuring -test-/printf
+configuring -test-/proc
+configuring -test-/public_header_warnings
+configuring -test-/random
+configuring -test-/rational
+configuring -test-/rb_call_super_kw
+configuring -test-/recursion
+configuring -test-/regexp
+configuring -test-/sanitizers
+configuring -test-/scan_args
+configuring -test-/scheduler
+configuring -test-/st/foreach
+configuring -test-/st/numhash
+configuring -test-/st/update
+configuring -test-/stack
+configuring -test-/string
+configuring -test-/struct
+configuring -test-/symbol
+configuring rbconfig/sizeof
+configuring json/parser
+configuring -test-/thread/id
+configuring -test-/thread/instrumentation
+configuring -test-/thread/lock_native_thread
+configuring -test-/time
+configuring -test-/tracepoint
+configuring -test-/typeddata
+configuring -test-/vm
+configuring -test-/wait
+configuring -test-/warning
+configuring ripper
+configuring rubyvm
+configuring socket
+configuring stringio
+configuring strscan
+configuring zlib
+configuring bigdecimal-4.1.3/ext/bigdecimal
+configuring debug-1.11.1/ext/debug
+configuring fiddle-1.1.8/ext/fiddle
+configuring nkf-0.3.0/ext/nkf
+configuring prism-1.9.0/ext/prism
+libffi_version: 3.4.0
+configuring racc-1.8.1/ext/racc/cparse
+configuring rbs-4.2.0/ext/rbs_extension
+configuring syslog-0.4.0/ext/syslog
+configuring io/nonblock
+generating makefile exts.mk
+exts.mk updated
+compiling ../../../../ext/-test-/abi/abi.c
+compiling ../../../../../ext/-test-/box/yay1/yay1.c
+compiling ../../../../ext/-test-/RUBY_ALIGNOF/c.c
+compiling ../../../../../ext/-test-/arith_seq/extract/extract.c
+compiling ../../../../../ext/-test-/arith_seq/beg_len_step/beg_len_step.c
+compiling ../../../../../ext/-test-/array/concat/to_ary_concat.c
+compiling ../../../../../ext/-test-/array/resize/resize.c
+compiling ../../../../ext/-test-/bignum/big2str.c
+linking shared-object -test-/abi.bundle
+compiling ../../../../ext/-test-/RUBY_ALIGNOF/cpp.cpp
+linking shared-object -test-/array/to_ary_concat.bundle
+linking shared-object -test-/box/yay1.bundle
+linking shared-object -test-/arith_seq/extract.bundle
+linking shared-object -test-/arith_seq/beg_len_step.bundle
+linking shared-object -test-/array/resize.bundle
+compiling ../../../../ext/-test-/bignum/bigzero.c
+compiling ../../../../../ext/-test-/box/yay2/yay2.c
+compiling ../../../../ext/-test-/bignum/div.c
+compiling ../../../../ext/-test-/bignum/init.c
+compiling ../../../../ext/-test-/bug-3571/bug.c
+compiling ../../../../ext/-test-/bug-5832/bug.c
+compiling ../../../../ext/-test-/bug-14834/bug-14834.c
+compiling ../../../../ext/-test-/bignum/intpack.c
+linking shared-object -test-/box/yay2.bundle
+linking shared-object -test-/RUBY_ALIGNOF.bundle
+compiling ../../../../ext/-test-/bignum/mul.c
+compiling ../../../../ext/-test-/bignum/str2big.c
+linking shared-object -test-/bug_5832.bundle
+linking shared-object -test-/bug_3571.bundle
+linking shared-object -test-/bug_14834.bundle
+compiling ../../../../ext/-test-/bug_reporter/bug_reporter.c
+compiling ../../../../ext/-test-/class/class2name.c
+compiling ../../../../ext/-test-/cxxanyargs/cxxanyargs.cpp
+compiling ../../../../ext/-test-/debug/init.c
+compiling ../../../../../ext/-test-/dln/empty/empty.c
+compiling ../../../../ext/-test-/class/init.c
+compiling ../../../../ext/-test-/econv/append.c
+linking shared-object -test-/bug_reporter.bundle
+linking shared-object -test-/bignum.bundle
+compiling ../../../../ext/-test-/debug/inspector.c
+linking shared-object -test-/class.bundle
+linking shared-object -test-/dln/empty.bundle
+compiling ../../../../ext/-test-/econv/init.c
+compiling ../../../../ext/-test-/ensure_and_callcc/ensure_and_callcc.c
+compiling ../../../../ext/-test-/enumerator_kw/enumerator_kw.c
+compiling ../../../../ext/-test-/debug/profile_frames.c
+compiling ../../../../ext/-test-/eval/eval.c
+compiling ../../../../ext/-test-/exception/dataerror.c
+linking shared-object -test-/econv.bundle
+compiling ../../../../ext/-test-/fatal/init.c
+linking shared-object -test-/ensure_and_callcc.bundle
+linking shared-object -test-/enumerator_kw.bundle
+linking shared-object -test-/eval.bundle
+compiling ../../../../ext/-test-/exception/enc_raise.c
+linking shared-object -test-/debug.bundle
+linking shared-object -test-/cxxanyargs.bundle
+compiling ../../../../ext/-test-/file/fs.c
+compiling ../../../../ext/-test-/fatal/invalid.c
+compiling ../../../../ext/-test-/float/init.c
+compiling ../../../../ext/-test-/funcall/funcall.c
+compiling ../../../../../ext/-test-/gc/disable/disable.c
+compiling ../../../../../ext/-test-/gc/register/register.c
+compiling ../../../../../ext/-test-/gc/tdata_non_thread_safe_free/tdata_non_thread_safe_free.c
+compiling ../../../../ext/-test-/exception/ensured.c
+compiling ../../../../ext/-test-/file/init.c
+compiling ../../../../ext/-test-/fatal/rb_fatal.c
+compiling ../../../../ext/-test-/float/nextafter.c
+linking shared-object -test-/funcall.bundle
+compiling ../../../../ext/-test-/exception/init.c
+linking shared-object -test-/gc/disable.bundle
+linking shared-object -test-/gc/register.bundle
+compiling ../../../../ext/-test-/file/newline_conv.c
+compiling ../../../../ext/-test-/fatal/segv.c
+linking shared-object -test-/gc/tdata_non_thread_safe_free.bundle
+linking shared-object -test-/float.bundle
+compiling ../../../../../ext/-test-/gc/writebarrier/writebarrier.c
+linking shared-object -test-/exception.bundle
+compiling ../../../../ext/-test-/file/stat.c
+linking shared-object -test-/fatal.bundle
+compiling ../../../../../ext/-test-/gvl/call_without_gvl/call_without_gvl.c
+compiling ../../../../ext/-test-/hash/delete.c
+compiling ../../../../ext/-test-/integer/core_ext.c
+compiling ../../../../ext/-test-/io_buffer/io_buffer.c
+linking shared-object -test-/gc/writebarrier.bundle
+compiling ../../../../ext/-test-/hash/init.c
+compiling ../../../../ext/-test-/iseq_load/iseq_load.c
+linking shared-object -test-/file.bundle
+linking shared-object -test-/gvl/call_without_gvl.bundle
+compiling ../../../../ext/-test-/iter/break.c
+compiling ../../../../ext/-test-/integer/init.c
+compiling ../../../../../ext/-test-/load/dot.dot/dot.dot.c
+linking shared-object -test-/io_buffer.bundle
+linking shared-object -test-/hash.bundle
+linking shared-object -test-/iseq_load.bundle
+compiling ../../../../ext/-test-/iter/init.c
+compiling compiling ../../../../../ext/-test-/load/protect/protect.c
+../../../../../ext/-test-/load/resolve_symbol_resolver/resolve_symbol_resolver.c
+compiling ../../../../ext/-test-/integer/my_integer.c
+linking shared-object -test-/load/dot.dot.bundle
+compiling ../../../../ext/-test-/iter/yield.c
+compiling ../../../../../ext/-test-/load/resolve_symbol_target/resolve_symbol_target.c
+compiling ../../../../../ext/-test-/load/stringify_symbols/stringify_symbols.c
+linking shared-object -test-/load/resolve_symbol_resolver.bundle
+compiling ../../../../../ext/-test-/load/stringify_target/stringify_target.c
+linking shared-object -test-/load/protect.bundle
+compiling ../../../../../ext/-test-/marshal/compat/usrcompat.c
+linking shared-object -test-/integer.bundle
+linking shared-object -test-/iter.bundle
+linking shared-object -test-/load/resolve_symbol_target.bundle
+linking shared-object -test-/load/stringify_symbols.bundle
+linking shared-object -test-/load/stringify_target.bundle
+compiling ../../../../../ext/-test-/marshal/internal_ivar/internal_ivar.c
+compiling ../../../../../ext/-test-/marshal/usr/usrmarshal.c
+linking shared-object -test-/marshal/compat.bundle
+compiling ../../../../ext/-test-/memory_view/memory_view.c
+compiling ../../../../ext/-test-/method/arity.c
+compiling ../../../../ext/-test-/memory_status/memory_status.c
+compiling ../../../../ext/-test-/notimplement/bug.c
+compiling ../../../../ext/-test-/num2int/num2int.c
+linking shared-object -test-/marshal/usr.bundle
+linking shared-object -test-/marshal/internal_ivar.bundle
+compiling ../../../../ext/-test-/method/init.c
+compiling ../../../../ext/-test-/path_to_class/path_to_class.c
+linking shared-object -test-/notimplement.bundle
+linking shared-object -test-/memory_status.bundle
+compiling ../../../../ext/-test-/postponed_job/postponed_job.c
+compiling ../../../../ext/-test-/printf/printf.c
+linking shared-object -test-/num2int.bundle
+linking shared-object -test-/method.bundle
+linking shared-object -test-/path_to_class.bundle
+linking shared-object -test-/memory_view.bundle
+compiling ../../../../ext/-test-/proc/init.c
+compiling ../../../../ext/-test-/random/bad_version.c
+linking shared-object -test-/postponed_job.bundle
+compiling ../../../../ext/-test-/rational/rat.c
+linking shared-object -test-/printf.bundle
+compiling ../../../../ext/-test-/rb_call_super_kw/rb_call_super_kw.c
+compiling ../../../../ext/-test-/proc/receiver.c
+compiling ../../../../ext/-test-/recursion/recursion.c
+compiling ../../../../ext/-test-/regexp/init.c
+compiling ../../../../ext/-test-/random/init.c
+linking shared-object -test-/rational.bundle
+compiling ../../../../ext/-test-/sanitizers/sanitizers.c
+compiling ../../../../ext/-test-/proc/super.c
+linking shared-object -test-/rb_call_super_kw.bundle
+linking shared-object -test-/recursion.bundle
+compiling ../../../../ext/-test-/scan_args/scan_args.c
+compiling ../../../../ext/-test-/regexp/new.c
+compiling ../../../../ext/-test-/random/loop.c
+linking shared-object -test-/proc.bundle
+linking shared-object -test-/sanitizers.bundle
+compiling ../../../../ext/-test-/regexp/parse_depth_limit.c
+compiling ../../../../ext/-test-/scheduler/scheduler.c
+compiling ../../../../../ext/-test-/st/foreach/foreach.c
+compiling ../../../../../ext/-test-/st/numhash/numhash.c
+linking shared-object -test-/random.bundle
+linking shared-object -test-/regexp.bundle
+compiling ../../../../../ext/-test-/st/update/update.c
+compiling ../../../../ext/-test-/stack/stack.c
+linking shared-object -test-/scheduler.bundle
+linking shared-object -test-/scan_args.bundle
+linking shared-object -test-/st/foreach.bundle
+linking shared-object -test-/st/numhash.bundle
+compiling ../../../../ext/-test-/string/capacity.c
+compiling ../../../../ext/-test-/struct/data.c
+compiling ../../../../ext/-test-/string/coderange.c
+compiling ../../../../ext/-test-/string/cstr.c
+linking shared-object -test-/st/update.bundle
+compiling ../../../../ext/-test-/symbol/init.c
+linking shared-object -test-/stack.bundle
+compiling ../../../../ext/-test-/struct/duplicate.c
+compiling ../../../../ext/-test-/string/ellipsize.c
+compiling ../../../../ext/-test-/struct/init.c
+compiling ../../../../ext/-test-/string/enc_associate.c
+compiling ../../../../ext/-test-/symbol/type.c
+compiling ../../../../../ext/-test-/thread/instrumentation/instrumentation.c
+compiling ../../../../ext/-test-/string/enc_dummy.c
+compiling ../../../../ext/-test-/struct/len.c
+compiling ../../../../../ext/-test-/thread/lock_native_thread/lock_native_thread.c
+compiling ../../../../ext/-test-/string/enc_str_buf_cat.c
+compiling ../../../../ext/-test-/struct/member.c
+compiling ../../../../ext/-test-/string/fstring.c
+linking shared-object -test-/symbol.bundle
+compiling ../../../../ext/-test-/string/init.c
+compiling ../../../../ext/-test-/time/init.c
+linking shared-object -test-/thread/instrumentation.bundle
+linking shared-object -test-/thread/lock_native_thread.bundle
+compiling ../../../../ext/-test-/string/modify.c
+linking shared-object -test-/struct.bundle
+compiling ../../../../ext/-test-/string/new.c
+compiling ../../../../ext/-test-/tracepoint/gc_hook.c
+compiling ../../../../ext/-test-/typeddata/typeddata.c
+compiling ../../../../ext/-test-/time/new.c
+compiling ../../../../ext/-test-/vm/at_exit.c
+compiling ../../../../ext/-test-/wait/wait.c
+compiling ../../../../ext/-test-/string/nofree.c
+compiling ../../../../ext/-test-/warning/warning.c
+compiling linking shared-object -test-/time.bundle
+../../../../ext/-test-/tracepoint/tracepoint.c
+linking shared-object -test-/typeddata.bundle
+compiling ../../../../ext/-test-/string/normalize.c
+linking shared-object -test-/wait.bundle
+linking shared-object -test-/vm/at_exit.bundle
+compiling ../../../../ext/-test-/string/qsort.c
+linking shared-object -test-/warning.bundle
+linking shared-object -test-/tracepoint.bundle
+compiling ../../../../ext/cgi/escape/escape.c
+compiling ../../../ext/continuation/continuation.c
+compiling ../../../ext/coverage/coverage.c
+compiling ../../../ext/date/date_core.c
+compiling ../../../ext/digest/digest.c
+compiling ../../../../ext/erb/escape/escape.c
+compiling ../../../../ext/-test-/string/rb_interned_str.c
+linking shared-object continuation.bundle
+generating constant definitions
+compiling ../../../ext/etc/etc.c
+compiling ../../../../ext/-test-/string/rb_str_dup.c
+linking shared-object cgi/escape.bundle
+installing default coverage libraries
+linking shared-object coverage.bundle
+compiling ../../../ext/fcntl/fcntl.c
+linking shared-object digest.bundle
+compiling ../../../../ext/-test-/string/set_len.c
+compiling ../../../../ext/io/console/console.c
+compiling ../../../ext/date/date_parse.c
+linking shared-object erb/escape.bundle
+linking shared-object fcntl.bundle
+installing digest libraries
+linking shared-object etc.bundle
+installing default digest libraries
+linking shared-object -test-/string.bundle
+compiling ../../../../ext/io/nonblock/nonblock.c
+compiling ../../../ext/date/date_strftime.c
+compiling ../../../ext/date/date_strptime.c
+compiling ../../../ext/objspace/object_tracing.c
+linking shared-object io/nonblock.bundle
+compiling ../../../ext/openssl/ossl.c
+linking shared-object io/console.bundle
+compiling ../../../ext/psych/psych.c
+compiling ../../../ext/objspace/objspace.c
+compiling ../../../ext/psych/psych_emitter.c
+installing default console libraries
+compiling ../../../ext/openssl/ossl_asn1.c
+compiling ../../../ext/objspace/objspace_dump.c
+compiling ../../../ext/pty/pty.c
+compiling ../../../ext/psych/psych_emitter_fy.c
+installing default pty libraries
+compiling ../../../ext/psych/psych_parser.c
+installing default objspace libraries
+linking shared-object pty.bundle
+compiling ../../../ext/openssl/ossl_bio.c
+compiling ../../../ext/psych/psych_parser_fy.c
+sizes.c updated
+limits.c updated
+compiling ../../../ext/openssl/ossl_bn.c
+linking shared-object objspace.bundle
+compiling sizes.c
+compiling ../../../ext/psych/psych_to_ruby.c
+compiling ../../../ext/psych/psych_yaml_tree.c
+compiling ../../../ext/openssl/ossl_cipher.c
+compiling limits.c
+generating eventids1.c from ../../../parse.y
+compiling ../../../ext/openssl/ossl_config.c
+compiling ../../../ext/openssl/ossl_digest.c
+generating eventids1.h from ../../../parse.y
+generating eventids2table.c from ../../../ext/ripper/eventids2.c
+extracting ripper.y from ../../../parse.y
+linking shared-object rbconfig/sizeof.bundle
+compiling ../../../ext/openssl/ossl_engine.c
+compiling ../../../ext/openssl/ossl_hmac.c
+checking ../../../parse.y and ../../../ext/ripper/eventids2.c
+linking shared-object psych.bundle
+compiling eventids1.c
+compiling ../../../ext/openssl/ossl_hpke.c
+installing default libraries
+generating constant definitions
+compiling ../../../ext/openssl/ossl_kdf.c
+installing default socket libraries
+compiling ../../../ext/socket/init.c
+compiling ../../../ext/ripper/eventids2.c
+compiling ../../../ext/stringio/stringio.c
+compiling ../../../ext/openssl/ossl_ns_spki.c
+compiling compiler ripper.y
+compiling ../../../ext/openssl/ossl_ocsp.c
+compiling ../../../ext/openssl/ossl_pkcs12.c
+compiling ../../../ext/openssl/ossl_pkcs7.c
+compiling ../../../ext/socket/constants.c
+compiling ../../../ext/openssl/ossl_pkey.c
+linking shared-object date_core.bundle
+compiling ../../../ext/openssl/ossl_pkey_dh.c
+linking shared-object stringio.bundle
+compiling ../../../ext/strscan/strscan.c
+compiling ../../../ext/openssl/ossl_pkey_dsa.c
+compiling ../../../ext/zlib/zlib.c
+ln -sfT ../../../../.bundle/gems/bigdecimal-4.1.3/lib ../../../../../.bundle/gems/bigdecimal-4.1.3/lib
+compiling ../../../ext/openssl/ossl_pkey_ec.c
+compiling ../../../../../../.bundle/gems/bigdecimal-4.1.3/ext/bigdecimal/bigdecimal.c
+compiling ../../../ext/openssl/ossl_pkey_rsa.c
+compiling ../../../ext/openssl/ossl_provider.c
+compiling ../../../ext/socket/basicsocket.c
+linking shared-object strscan.bundle
+compiling ../../../ext/openssl/ossl_rand.c
+generating ripper_init.c from ../../../ext/ripper/ripper_init.c.tmpl
+installing default strscan libraries
+compiling ../../../../../../.bundle/gems/bigdecimal-4.1.3/ext/bigdecimal/missing.c
+installing default ripper libraries
+compiling ../../../ext/openssl/ossl_ssl.c
+compiling ripper_init.c
+compiling ../../../ext/socket/socket.c
+compiling ../../../ext/openssl/ossl_ssl_session.c
+ln -sfT ../../../../.bundle/gems/debug-1.11.1/lib ../../../../../.bundle/gems/debug-1.11.1/lib
+compiling ../../../../../../.bundle/gems/debug-1.11.1/ext/debug/debug.c
+compiling ../../../ext/socket/ipsocket.c
+linking shared-object zlib.bundle
+compiling ../../../ext/openssl/ossl_ts.c
+compiling ../../../ext/openssl/ossl_x509.c
+compiling ../../../../../../.bundle/gems/debug-1.11.1/ext/debug/iseq_collector.c
+ln -sfT ../../../../.bundle/gems/fiddle-1.1.8/lib ../../../../../.bundle/gems/fiddle-1.1.8/lib
+compiling ../../../../../../.bundle/gems/fiddle-1.1.8/ext/fiddle/closure.c
+linking shared-object debug/debug.bundle
+compiling ../../../ext/openssl/ossl_x509attr.c
+compiling ../../../ext/openssl/ossl_x509cert.c
+ln -sfT ../../../../.bundle/gems/nkf-0.3.0/lib ../../../../../.bundle/gems/nkf-0.3.0/lib
+compiling ../../../../../../.bundle/gems/nkf-0.3.0/ext/nkf/nkf.c
+compiling ../../../../../../.bundle/gems/fiddle-1.1.8/ext/fiddle/conversions.c
+compiling ../../../ext/socket/tcpsocket.c
+ln -sfT ../../../../.bundle/gems/prism-1.9.0/lib ../../../../../.bundle/gems/prism-1.9.0/lib
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/api_node.c
+compiling ../../../ext/openssl/ossl_x509crl.c
+compiling ../../../../../../.bundle/gems/fiddle-1.1.8/ext/fiddle/fiddle.c
+compiling ../../../ext/socket/tcpserver.c
+ln -sfT ../../../../.bundle/gems/racc-1.8.1/bin ../../../../../../.bundle/gems/racc-1.8.1/bin
+compiling ../../../../../../.bundle/gems/fiddle-1.1.8/ext/fiddle/function.c
+linking shared-object bigdecimal.bundle
+ln -sfT ../../../../.bundle/gems/racc-1.8.1/lib ../../../../../../.bundle/gems/racc-1.8.1/lib
+compiling ../../../../../../../.bundle/gems/racc-1.8.1/ext/racc/cparse/cparse.c
+compiling ../../../ext/socket/sockssocket.c
+compiling ripper.c
+compiling ../../../ext/openssl/ossl_x509ext.c
+compiling ../../../ext/socket/udpsocket.c
+compiling ../../../../../../.bundle/gems/fiddle-1.1.8/ext/fiddle/handle.c
+ln -sfT ../../../../.bundle/gems/rbs-4.2.0/lib ../../../../../.bundle/gems/rbs-4.2.0/lib
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/ast.c
+linking shared-object racc/cparse.bundle
+compiling ../../../ext/socket/unixsocket.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/extension.c
+compiling ../../../../../../.bundle/gems/fiddle-1.1.8/ext/fiddle/memory_view.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/lexer.c
+compiling ../../../ext/openssl/ossl_x509name.c
+compiling ../../../ext/socket/unixserver.c
+compiling ../../../../../../.bundle/gems/fiddle-1.1.8/ext/fiddle/pinned.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/lexstate.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/arena.c
+compiling ../../../../../../.bundle/gems/fiddle-1.1.8/ext/fiddle/pointer.c
+compiling ../../../ext/socket/option.c
+compiling ../../../ext/openssl/ossl_x509req.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/location.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/parser.c
+ln -sfT ../../../../.bundle/gems/syslog-0.4.0/bin ../../../../../.bundle/gems/syslog-0.4.0/bin
+ln -sfT ../../../../.bundle/gems/syslog-0.4.0/lib ../../../../../.bundle/gems/syslog-0.4.0/lib
+compiling ../../../../../../.bundle/gems/syslog-0.4.0/ext/syslog/syslog.c
+linking shared-object nkf.bundle
+linking shared-object fiddle.bundle
+compiling ../../../ext/socket/ancdata.c
+compiling ../../../ext/openssl/ossl_x509revoked.c
+linking shared-object syslog_ext.bundle
+ld: warning: ignoring duplicate libraries: '-lffi'
+compiling ../../../../ext/digest/blake3/blake3init.c
+compiling ../../../../ext/digest/bubblebabble/bubblebabble.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/serialize.c
+compiling ../../../../ext/digest/blake3/blake3.c
+compiling ../../../ext/openssl/ossl_x509store.c
+linking shared-object digest/bubblebabble.bundle
+compiling ../../../../ext/digest/crc32/crc32init.c
+compiling ../../../ext/socket/raddrinfo.c
+compiling ../../../../ext/digest/blake3/blake3_dispatch.c
+compiling ../../../../ext/digest/md5/md5init.c
+compiling ../../../../ext/digest/crc32/crc32.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/string.c
+compiling ../../../../ext/digest/blake3/blake3_portable.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/util/rbs_allocator.c
+linking shared-object digest/md5.bundle
+linking shared-object digest/crc32.bundle
+linking shared-object openssl.bundle
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/util/rbs_assert.c
+compiling ../../../../ext/digest/rmd160/rmd160init.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/util/rbs_buffer.c
+compiling ../../../../ext/digest/sha1/sha1init.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/util/rbs_constant_pool.c
+compiling ../../../../ext/digest/rmd160/rmd160.c
+compiling ../../../../ext/digest/blake3/blake3_neon.c
+installing default openssl libraries
+linking shared-object digest/sha1.bundle
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/util/rbs_encoding.c
+compiling ../../../../ext/digest/sha2/sha2init.c
+compiling ../../../../ext/json/generator/generator.c
+compiling ../../../ext/socket/ifaddr.c
+linking shared-object digest/rmd160.bundle
+linking shared-object digest/sha2.bundle
+linking shared-object digest/blake3.bundle
+compiling ../../../../ext/json/parser/parser.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/buffer.c
+installing default sha2 libraries
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/../../src/util/rbs_unescape.c
+linking shared-object socket.bundle
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/ast_translation.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/class_constants.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/char.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/legacy_location.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/constant_pool.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/main.c
+compiling ../../../../../../.bundle/gems/rbs-4.2.0/ext/rbs_extension/rbs_string_bridging.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/diagnostic.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/encoding.c
+linking shared-object rbs_extension.bundle
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/errors_format.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/integer.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/json.c
+linking shared-object json/ext/generator.bundle
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/line_offset_list.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/list.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/memchr.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/node.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/options.c
+linking shared-object json/ext/parser.bundle
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/parser.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/prettyprint.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/prism.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/regexp.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/serialize.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/source.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/static_literals.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/string_query.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/stringy.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/strncasecmp.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/strpbrk.c
+compiling ../../../../../../.bundle/gems/prism-1.9.0/ext/prism/../../src/tokens.c
+linking shared-object ripper.bundle
+linking shared-object prism/prism.bundle
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems "../tool/mkdepend.rb" --root=".." \
+	     --scope=core --output=.deps
+make[2]: `ruby' is up to date.
+make[1]: Nothing to be done for `note'.
+Run options:
+  --seed=37874
+  "--ruby=./miniruby -I../lib -I. -I.ext/common  ../tool/runruby.rb --extout=.ext  -- --disable-gems"
+  --excludes-dir=../test/.excludes
+  --name=!/memory_leak/
+
+# Running tests:
+
+[1/5] 54821=../test/ruby/test_sprintf_comb
+[2/5] 54820=../test/ruby/test_float
+[3/5] 54822=../test/ruby/test_sprintf
+[4/5] 54823=../test/ruby/test_marshal
+[5/5] 54825=../test/ruby/test_rational
+Finished tests in 3.763649s, 129.6614 tests/s, 21925.2646 assertions/s.
+488 tests, 82519 assertions, 0 failures, 0 errors, 1 skips
+
+ruby -v: ruby 4.1.0dev (2026-10-12T16:25:07Z codex/pr-19309-check 3bb2186c3a) +PRISM [arm64-darwin25]

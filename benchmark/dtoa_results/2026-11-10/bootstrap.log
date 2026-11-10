@@ -1,0 +1,107 @@
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems "../tool/mkdepend.rb" --root=".." \
+	     --scope=core --output=.deps
+	BASERUBY = /Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../include -I.. -I../prism -I../enc/unicode/17.0.0 -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT
+	DLDFLAGS = -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread
+	LANG = C.UTF-8
+	LC_ALL = C.UTF-8
+	LC_CTYPE = C.UTF-8
+	MFLAGS = - --jobserver-fds=3,4 -j
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/target/release/' '../yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/target/release/' '../zjit/src/lib.rs'
+compiling ../float_dtoa.c
+compiling ../float_zmij.c
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+linking miniruby
+ln -sf ../../rbconfig.rb .ext/arm64-darwin25/rbconfig.rb
+builtin_binary.rbbin updated
+de31beaaec20f42eb09bc3f9b6137d971a799eb7f413e966711684026a5fc6e4  builtin_binary.rbbin
+compiling ../builtin.c
+linking static-library libruby.4.1-static.a
+linking ruby
+2026-11-10 17:57:18 +0900
+Driver is ruby 4.1.0dev (2026-11-10T17:49:56Z codex/replace-dtoa-with-zmij d89b58e9d1) +PRISM [arm64-darwin25]
+Target is ruby 4.1.0dev (2026-11-10T17:49:56Z codex/replace-dtoa-with-zmij d89b58e9d1) +PRISM [arm64-darwin25]
+
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ ..............................................................................
+ .........................................
+Finished in 24.23 sec
+
+Fiber count: 10000 (skipping)
+PASS all 2147 tests
+exec ./miniruby -I../lib -I. -I.ext/common  ../tool/runruby.rb --extout=.ext  -- --disable-gems "../bootstraptest/runner.rb" --ruby="ruby --disable-gems"   ../KNOWNBUGS.rb
+2026-11-10 17:57:42 +0900
+Driver is ruby 4.1.0dev (2026-11-10T17:49:56Z codex/replace-dtoa-with-zmij d89b58e9d1) +PRISM [arm64-darwin25]
+Target is ruby 4.1.0dev (2026-11-10T17:49:56Z codex/replace-dtoa-with-zmij d89b58e9d1) +PRISM [arm64-darwin25]
+
+
+No tests, no problem
+Checking leaked global symbols...none
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:assignment ....................................................................................................................................................................................................................................................................................................................................................................................OK 372
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:condition ..OK 2
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:if/unless ...OK 3
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:case .....OK 5
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:while/until ........OK 8
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:exception ..........OK 10
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:array .......................................OK 39
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:hash ...........................OK 27
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:iterator ...........................................................................................................OK 107
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:float ................................................................................OK 80
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:bignum ...............................OK 31
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:string & char ..............................................................OK 62
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:assignment ..........OK 10
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:call ......OK 6
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:proc .........OK 9
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:signal ..OK 2
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:eval ...........................OK 27
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:system ........OK 8
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:const .....OK 5
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:clone .....OK 5
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:marshal ....OK 4
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:pack ....OK 4
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:math ..OK 2
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:struct ......OK 6
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:variable ............OK 12
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:trace ...OK 3
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:defined? ............OK 12
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:alias ......OK 6
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:path .......................OK 23
+/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/basictest/test.rb:gc ....OK 4
+
+test succeeded

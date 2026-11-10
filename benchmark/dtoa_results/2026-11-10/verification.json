@@ -1,0 +1,16 @@
+{
+  "ruby": "ruby 4.1.0dev (2026-11-10T18:14:59Z codex/dtoa-benchmark 209ce6a739) +PRISM [arm64-darwin25]",
+  "json_version": "3.1.0",
+  "checked_per_backend": {
+    "dtoa": 1801866,
+    "zmij": 1801866,
+    "fpconv": 1801866,
+    "schubfach": 1801866
+  },
+  "checks": [
+    "finite syntax",
+    "bitwise round trip including negative zero",
+    "Gay/Schubfach Ruby output equality",
+    "fpconv/json.gem output equality"
+  ]
+}
