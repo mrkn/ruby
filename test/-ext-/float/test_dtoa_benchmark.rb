@@ -5,6 +5,23 @@ require '-test-/float'
 class TestFloatDtoaBenchmark < Test::Unit::TestCase
   BACKENDS = [:dtoa, :zmij, :fpconv, :schubfach]
 
+  def test_schubfach_float_receiver
+    assert_separately([], <<-'RUBY')
+      require '-test-/float'
+      original = Float.instance_method(:to_s)
+      Bug::Float.use_schubfach_to_s
+      assert_equal(0, Float.instance_method(:to_s).arity)
+      assert_nil(Float.instance_method(:to_s).source_location)
+      values = [0.0, -0.0, 1.0, -1.25, 1e15, 1e15.next_float, 1e-4, 1e-5,
+                1e23, Float::MIN, Float::MIN.prev_float, 0.0.next_float, Float::MAX,
+                Float::INFINITY, -Float::INFINITY, Float::NAN, -Float::NAN]
+      values.each do |value|
+        assert_equal(original.bind_call(value), value.to_s)
+        assert_equal(Encoding::US_ASCII, value.to_s.encoding)
+      end
+    RUBY
+  end
+
   def test_matching_string_paths
     BACKENDS.each do |backend|
       method = "#{backend}_to_s"
