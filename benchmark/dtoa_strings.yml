@@ -1,0 +1,366 @@
+# Same C method signature, Ruby notation, and one String result for all backends.
+prelude: |
+  require '-test-/float'
+  require 'dtoa_benchmark'
+
+benchmark:
+  - name: dtoa_string_d01
+    prelude: |
+      values = DtoaBenchmark.values('d01')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d01
+    prelude: |
+      values = DtoaBenchmark.values('d01')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d01
+    prelude: |
+      values = DtoaBenchmark.values('d01')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d01
+    prelude: |
+      values = DtoaBenchmark.values('d01')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d02
+    prelude: |
+      values = DtoaBenchmark.values('d02')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d02
+    prelude: |
+      values = DtoaBenchmark.values('d02')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d02
+    prelude: |
+      values = DtoaBenchmark.values('d02')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d02
+    prelude: |
+      values = DtoaBenchmark.values('d02')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d03
+    prelude: |
+      values = DtoaBenchmark.values('d03')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d03
+    prelude: |
+      values = DtoaBenchmark.values('d03')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d03
+    prelude: |
+      values = DtoaBenchmark.values('d03')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d03
+    prelude: |
+      values = DtoaBenchmark.values('d03')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d04
+    prelude: |
+      values = DtoaBenchmark.values('d04')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d04
+    prelude: |
+      values = DtoaBenchmark.values('d04')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d04
+    prelude: |
+      values = DtoaBenchmark.values('d04')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d04
+    prelude: |
+      values = DtoaBenchmark.values('d04')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d05
+    prelude: |
+      values = DtoaBenchmark.values('d05')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d05
+    prelude: |
+      values = DtoaBenchmark.values('d05')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d05
+    prelude: |
+      values = DtoaBenchmark.values('d05')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d05
+    prelude: |
+      values = DtoaBenchmark.values('d05')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d06
+    prelude: |
+      values = DtoaBenchmark.values('d06')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d06
+    prelude: |
+      values = DtoaBenchmark.values('d06')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d06
+    prelude: |
+      values = DtoaBenchmark.values('d06')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d06
+    prelude: |
+      values = DtoaBenchmark.values('d06')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d07
+    prelude: |
+      values = DtoaBenchmark.values('d07')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d07
+    prelude: |
+      values = DtoaBenchmark.values('d07')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d07
+    prelude: |
+      values = DtoaBenchmark.values('d07')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d07
+    prelude: |
+      values = DtoaBenchmark.values('d07')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d08
+    prelude: |
+      values = DtoaBenchmark.values('d08')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d08
+    prelude: |
+      values = DtoaBenchmark.values('d08')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d08
+    prelude: |
+      values = DtoaBenchmark.values('d08')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d08
+    prelude: |
+      values = DtoaBenchmark.values('d08')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d09
+    prelude: |
+      values = DtoaBenchmark.values('d09')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d09
+    prelude: |
+      values = DtoaBenchmark.values('d09')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d09
+    prelude: |
+      values = DtoaBenchmark.values('d09')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d09
+    prelude: |
+      values = DtoaBenchmark.values('d09')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d10
+    prelude: |
+      values = DtoaBenchmark.values('d10')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d10
+    prelude: |
+      values = DtoaBenchmark.values('d10')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d10
+    prelude: |
+      values = DtoaBenchmark.values('d10')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d10
+    prelude: |
+      values = DtoaBenchmark.values('d10')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d11
+    prelude: |
+      values = DtoaBenchmark.values('d11')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d11
+    prelude: |
+      values = DtoaBenchmark.values('d11')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d11
+    prelude: |
+      values = DtoaBenchmark.values('d11')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d11
+    prelude: |
+      values = DtoaBenchmark.values('d11')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d12
+    prelude: |
+      values = DtoaBenchmark.values('d12')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d12
+    prelude: |
+      values = DtoaBenchmark.values('d12')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d12
+    prelude: |
+      values = DtoaBenchmark.values('d12')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d12
+    prelude: |
+      values = DtoaBenchmark.values('d12')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d13
+    prelude: |
+      values = DtoaBenchmark.values('d13')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d13
+    prelude: |
+      values = DtoaBenchmark.values('d13')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d13
+    prelude: |
+      values = DtoaBenchmark.values('d13')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d13
+    prelude: |
+      values = DtoaBenchmark.values('d13')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d14
+    prelude: |
+      values = DtoaBenchmark.values('d14')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d14
+    prelude: |
+      values = DtoaBenchmark.values('d14')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d14
+    prelude: |
+      values = DtoaBenchmark.values('d14')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d14
+    prelude: |
+      values = DtoaBenchmark.values('d14')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d15
+    prelude: |
+      values = DtoaBenchmark.values('d15')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d15
+    prelude: |
+      values = DtoaBenchmark.values('d15')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d15
+    prelude: |
+      values = DtoaBenchmark.values('d15')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d15
+    prelude: |
+      values = DtoaBenchmark.values('d15')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d16
+    prelude: |
+      values = DtoaBenchmark.values('d16')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d16
+    prelude: |
+      values = DtoaBenchmark.values('d16')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d16
+    prelude: |
+      values = DtoaBenchmark.values('d16')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d16
+    prelude: |
+      values = DtoaBenchmark.values('d16')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_d17
+    prelude: |
+      values = DtoaBenchmark.values('d17')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_d17
+    prelude: |
+      values = DtoaBenchmark.values('d17')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_d17
+    prelude: |
+      values = DtoaBenchmark.values('d17')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_d17
+    prelude: |
+      values = DtoaBenchmark.values('d17')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
+  - name: dtoa_string_mixed
+    prelude: |
+      values = DtoaBenchmark.values('mixed')
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_mixed
+    prelude: |
+      values = DtoaBenchmark.values('mixed')
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_mixed
+    prelude: |
+      values = DtoaBenchmark.values('mixed')
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_mixed
+    prelude: |
+      values = DtoaBenchmark.values('mixed')
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}
