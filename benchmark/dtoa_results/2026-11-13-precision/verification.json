@@ -1,0 +1,840 @@
+{
+  "master": {
+    "ruby": "ruby 4.1.0dev (2026-11-10T15:48:51Z codex/replace-dtoa-with-zmij f1c7762d0b) +PRISM [arm64-darwin25]",
+    "sprintf": [
+      {
+        "name": "sprintf_f6_typical",
+        "values": 1000,
+        "sha256": "ad5041088263379750a7fe681105cd573703ec1a2635290d36be5219391c4ac3",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e6_typical",
+        "values": 1000,
+        "sha256": "a63c239342829e476f9d375a0baab1854e174ff0fd3eff9def8d55ef8ed99d31",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g6_typical",
+        "values": 1000,
+        "sha256": "e4f543db96bab69ebc58f2f900c8c89d7c70a6902bd8564880d67f6c4befc561",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f0_typical",
+        "values": 1000,
+        "sha256": "8cd450eb87d489641ea8a30958b4d654d3d2389dc7a587bc6ae4e04414a63317",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f2_typical",
+        "values": 1000,
+        "sha256": "32b05d2b6d619c04e096cd28a49445add1ce7aad9482b5f580d67d327c14b871",
+        "oracle_differences": 3,
+        "examples": [
+          {
+            "bits": "6666666666660540",
+            "actual": "2.68",
+            "expected": "2.67",
+            "actual_length": 4,
+            "expected_length": 4
+          },
+          {
+            "bits": "8fc2f5285c0f1440",
+            "actual": "5.02",
+            "expected": "5.01",
+            "actual_length": 4,
+            "expected_length": 4
+          },
+          {
+            "bits": "9a99999999191440",
+            "actual": "5.02",
+            "expected": "5.03",
+            "actual_length": 4,
+            "expected_length": 4
+          }
+        ]
+      },
+      {
+        "name": "sprintf_g17_typical",
+        "values": 1000,
+        "sha256": "6424d8c541e6ce9a81a8cb51d61bece65b414dafdd40d121e087dbb9313f0139",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e17_typical",
+        "values": 1000,
+        "sha256": "8bb0f08435d00c0f4cec62b524e591d84bdf5fae6e2572fac95eeb81458b7d24",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g50_typical",
+        "values": 1000,
+        "sha256": "b3cb31f05e34fb506d67505f1b180e8c414492a371e4137da75c9f5d60bf9401",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f50_typical",
+        "values": 1000,
+        "sha256": "7351bf16ab80cba1f7c2d418a84cc3bc3d00fc28bf087f5714d88c129e5603ee",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g200_typical",
+        "values": 1000,
+        "sha256": "aa5fd612b8f826dcb1568ad9d632bb0d4273b2ffcdd86aee26e0110f66584580",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f1000_typical",
+        "values": 1000,
+        "sha256": "a5e3a5d8bd91ad5c8b1ac1c0d727e3b22001f6bf900679c44e8e82a4edf90df2",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_a_typical",
+        "values": 1000,
+        "sha256": "d183a03f65b71d3edfb73942af45503a63f277b2002ff977d91bb09caf4406b8",
+        "oracle_differences": null,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f6_wide",
+        "values": 1000,
+        "sha256": "6a20ae886e70737e6d699dea800677502a7be2aa8b2e168ec8795f31827b6d5c",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e6_wide",
+        "values": 1000,
+        "sha256": "45f53003d037d1f95321f1324dd49df4c5ca0dd89451b4bf1e164e8fe715e462",
+        "oracle_differences": 5,
+        "examples": [
+          {
+            "bits": "40189d8a0527c62a",
+            "actual": "1.236326e-102",
+            "expected": "1.236325e-102",
+            "actual_length": 13,
+            "expected_length": 13
+          },
+          {
+            "bits": "52a0d8c779522be5",
+            "actual": "-2.214332e+179",
+            "expected": "-2.214331e+179",
+            "actual_length": 14,
+            "expected_length": 14
+          },
+          {
+            "bits": "b7e418a1f9659d77",
+            "actual": "1.516698e+268",
+            "expected": "1.516697e+268",
+            "actual_length": 13,
+            "expected_length": 13
+          }
+        ]
+      },
+      {
+        "name": "sprintf_g6_wide",
+        "values": 1000,
+        "sha256": "0cceae8872351469ab9ccbdca034af44410b81b717dabe34cea9882022f151cc",
+        "oracle_differences": 1,
+        "examples": [
+          {
+            "bits": "db82553d311ce955",
+            "actual": "7.19876e+105",
+            "expected": "7.19875e+105",
+            "actual_length": 12,
+            "expected_length": 12
+          }
+        ]
+      },
+      {
+        "name": "sprintf_f0_wide",
+        "values": 1000,
+        "sha256": "fa8179a269321ec0a22c08e2f22840975aad68808167cf3671efdff7c0b90635",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f2_wide",
+        "values": 1000,
+        "sha256": "552213049ea15d85596913c6481711cae1872f5157351e1dcc414422c47ca781",
+        "oracle_differences": 3,
+        "examples": [
+          {
+            "bits": "6666666666660540",
+            "actual": "2.68",
+            "expected": "2.67",
+            "actual_length": 4,
+            "expected_length": 4
+          },
+          {
+            "bits": "8fc2f5285c0f1440",
+            "actual": "5.02",
+            "expected": "5.01",
+            "actual_length": 4,
+            "expected_length": 4
+          },
+          {
+            "bits": "9a99999999191440",
+            "actual": "5.02",
+            "expected": "5.03",
+            "actual_length": 4,
+            "expected_length": 4
+          }
+        ]
+      },
+      {
+        "name": "sprintf_g17_wide",
+        "values": 1000,
+        "sha256": "1ae5e10140f831a3b5b7ca2943a41169d4a3d3a0810afd2b8e2011c545d71a37",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e17_wide",
+        "values": 1000,
+        "sha256": "7e6244d37aaade6b27412b9a550586990cb3b61eb62c96f2e31999814d1b20c9",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g50_wide",
+        "values": 1000,
+        "sha256": "85a37a85e76f1de5d0a87518c1639a595e647f47e543d33961c7adcff2ec0408",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f50_wide",
+        "values": 1000,
+        "sha256": "9932cb59811ebf1572e95f71aa3fb5c6333b083dbdb03bdf347e42506e35025c",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g200_wide",
+        "values": 1000,
+        "sha256": "47453b5be7744967fdbb227a4f6ebf9f0bb14a15b961d52a541e389a84afaf4e",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f1000_wide",
+        "values": 1000,
+        "sha256": "b0d57a08fd4f6d187d00056ebef9e9d013ba85e905423b8ba9abcb3c4b20dbaa",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_a_wide",
+        "values": 1000,
+        "sha256": "aad15f3a945ad1ccf9407f7c42e8c284477426d728d5b986b813bedba73f4d5b",
+        "oracle_differences": null,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g19_wide",
+        "values": 1000,
+        "sha256": "2aa35f0db50e8e4456852f8602011028376ca867a383d1e1d16d6410bb2f1e7b",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g34_wide",
+        "values": 1000,
+        "sha256": "284624bb899bfcc9badca76f550a78f6ea8ba3758c39cb6ccc93e9cd384ea546",
+        "oracle_differences": 0,
+        "examples": []
+      }
+    ],
+    "marshal_values": 10000,
+    "marshal_bytes": 163906,
+    "marshal_sha256": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+    "marshal_scalar_and_array_round_trip": true
+  },
+  "before": {
+    "ruby": "ruby 4.1.0dev (2026-11-12T23:49:57Z codex/replace-dtoa-with-zmij 4b970e75e9) +PRISM [arm64-darwin25]",
+    "sprintf": [
+      {
+        "name": "sprintf_f6_typical",
+        "values": 1000,
+        "sha256": "ad5041088263379750a7fe681105cd573703ec1a2635290d36be5219391c4ac3",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e6_typical",
+        "values": 1000,
+        "sha256": "a63c239342829e476f9d375a0baab1854e174ff0fd3eff9def8d55ef8ed99d31",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g6_typical",
+        "values": 1000,
+        "sha256": "e4f543db96bab69ebc58f2f900c8c89d7c70a6902bd8564880d67f6c4befc561",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f0_typical",
+        "values": 1000,
+        "sha256": "8cd450eb87d489641ea8a30958b4d654d3d2389dc7a587bc6ae4e04414a63317",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f2_typical",
+        "values": 1000,
+        "sha256": "cd51b0ecacc75266639aaebb9df2a7415b1a5d43af0d8968dc1f8aa1fc82a8ac",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g17_typical",
+        "values": 1000,
+        "sha256": "6424d8c541e6ce9a81a8cb51d61bece65b414dafdd40d121e087dbb9313f0139",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e17_typical",
+        "values": 1000,
+        "sha256": "8bb0f08435d00c0f4cec62b524e591d84bdf5fae6e2572fac95eeb81458b7d24",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g50_typical",
+        "values": 1000,
+        "sha256": "b3cb31f05e34fb506d67505f1b180e8c414492a371e4137da75c9f5d60bf9401",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f50_typical",
+        "values": 1000,
+        "sha256": "7351bf16ab80cba1f7c2d418a84cc3bc3d00fc28bf087f5714d88c129e5603ee",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g200_typical",
+        "values": 1000,
+        "sha256": "aa5fd612b8f826dcb1568ad9d632bb0d4273b2ffcdd86aee26e0110f66584580",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f1000_typical",
+        "values": 1000,
+        "sha256": "a5e3a5d8bd91ad5c8b1ac1c0d727e3b22001f6bf900679c44e8e82a4edf90df2",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_a_typical",
+        "values": 1000,
+        "sha256": "d183a03f65b71d3edfb73942af45503a63f277b2002ff977d91bb09caf4406b8",
+        "oracle_differences": null,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f6_wide",
+        "values": 1000,
+        "sha256": "6a20ae886e70737e6d699dea800677502a7be2aa8b2e168ec8795f31827b6d5c",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e6_wide",
+        "values": 1000,
+        "sha256": "ff49977b755fb2de912b868e94f54436de0ff636b4076f3cbbe4251f51ef1eac",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g6_wide",
+        "values": 1000,
+        "sha256": "a40a7611128864b2f133352a76720d822296027648af8a01ad9f824835527f26",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f0_wide",
+        "values": 1000,
+        "sha256": "fa8179a269321ec0a22c08e2f22840975aad68808167cf3671efdff7c0b90635",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f2_wide",
+        "values": 1000,
+        "sha256": "e715d6f9a1f37e583e6d4bea363b8ef8155706626c4e83d06a58e027ddd80a7f",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g17_wide",
+        "values": 1000,
+        "sha256": "1ae5e10140f831a3b5b7ca2943a41169d4a3d3a0810afd2b8e2011c545d71a37",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e17_wide",
+        "values": 1000,
+        "sha256": "7e6244d37aaade6b27412b9a550586990cb3b61eb62c96f2e31999814d1b20c9",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g50_wide",
+        "values": 1000,
+        "sha256": "85a37a85e76f1de5d0a87518c1639a595e647f47e543d33961c7adcff2ec0408",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f50_wide",
+        "values": 1000,
+        "sha256": "9932cb59811ebf1572e95f71aa3fb5c6333b083dbdb03bdf347e42506e35025c",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g200_wide",
+        "values": 1000,
+        "sha256": "47453b5be7744967fdbb227a4f6ebf9f0bb14a15b961d52a541e389a84afaf4e",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f1000_wide",
+        "values": 1000,
+        "sha256": "b0d57a08fd4f6d187d00056ebef9e9d013ba85e905423b8ba9abcb3c4b20dbaa",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_a_wide",
+        "values": 1000,
+        "sha256": "aad15f3a945ad1ccf9407f7c42e8c284477426d728d5b986b813bedba73f4d5b",
+        "oracle_differences": null,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g19_wide",
+        "values": 1000,
+        "sha256": "2aa35f0db50e8e4456852f8602011028376ca867a383d1e1d16d6410bb2f1e7b",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g34_wide",
+        "values": 1000,
+        "sha256": "284624bb899bfcc9badca76f550a78f6ea8ba3758c39cb6ccc93e9cd384ea546",
+        "oracle_differences": 0,
+        "examples": []
+      }
+    ],
+    "marshal_values": 10000,
+    "marshal_bytes": 163906,
+    "marshal_sha256": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+    "marshal_scalar_and_array_round_trip": true
+  },
+  "off": {
+    "ruby": "ruby 4.1.0dev (2026-11-13T02:42:45Z codex/replace-dtoa-with-zmij 448ed3f9e2) +PRISM [arm64-darwin25]",
+    "sprintf": [
+      {
+        "name": "sprintf_f6_typical",
+        "values": 1000,
+        "sha256": "ad5041088263379750a7fe681105cd573703ec1a2635290d36be5219391c4ac3",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e6_typical",
+        "values": 1000,
+        "sha256": "a63c239342829e476f9d375a0baab1854e174ff0fd3eff9def8d55ef8ed99d31",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g6_typical",
+        "values": 1000,
+        "sha256": "e4f543db96bab69ebc58f2f900c8c89d7c70a6902bd8564880d67f6c4befc561",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f0_typical",
+        "values": 1000,
+        "sha256": "8cd450eb87d489641ea8a30958b4d654d3d2389dc7a587bc6ae4e04414a63317",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f2_typical",
+        "values": 1000,
+        "sha256": "cd51b0ecacc75266639aaebb9df2a7415b1a5d43af0d8968dc1f8aa1fc82a8ac",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g17_typical",
+        "values": 1000,
+        "sha256": "6424d8c541e6ce9a81a8cb51d61bece65b414dafdd40d121e087dbb9313f0139",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e17_typical",
+        "values": 1000,
+        "sha256": "8bb0f08435d00c0f4cec62b524e591d84bdf5fae6e2572fac95eeb81458b7d24",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g50_typical",
+        "values": 1000,
+        "sha256": "b3cb31f05e34fb506d67505f1b180e8c414492a371e4137da75c9f5d60bf9401",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f50_typical",
+        "values": 1000,
+        "sha256": "7351bf16ab80cba1f7c2d418a84cc3bc3d00fc28bf087f5714d88c129e5603ee",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g200_typical",
+        "values": 1000,
+        "sha256": "aa5fd612b8f826dcb1568ad9d632bb0d4273b2ffcdd86aee26e0110f66584580",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f1000_typical",
+        "values": 1000,
+        "sha256": "a5e3a5d8bd91ad5c8b1ac1c0d727e3b22001f6bf900679c44e8e82a4edf90df2",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_a_typical",
+        "values": 1000,
+        "sha256": "d183a03f65b71d3edfb73942af45503a63f277b2002ff977d91bb09caf4406b8",
+        "oracle_differences": null,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f6_wide",
+        "values": 1000,
+        "sha256": "6a20ae886e70737e6d699dea800677502a7be2aa8b2e168ec8795f31827b6d5c",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e6_wide",
+        "values": 1000,
+        "sha256": "ff49977b755fb2de912b868e94f54436de0ff636b4076f3cbbe4251f51ef1eac",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g6_wide",
+        "values": 1000,
+        "sha256": "a40a7611128864b2f133352a76720d822296027648af8a01ad9f824835527f26",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f0_wide",
+        "values": 1000,
+        "sha256": "fa8179a269321ec0a22c08e2f22840975aad68808167cf3671efdff7c0b90635",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f2_wide",
+        "values": 1000,
+        "sha256": "e715d6f9a1f37e583e6d4bea363b8ef8155706626c4e83d06a58e027ddd80a7f",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g17_wide",
+        "values": 1000,
+        "sha256": "1ae5e10140f831a3b5b7ca2943a41169d4a3d3a0810afd2b8e2011c545d71a37",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e17_wide",
+        "values": 1000,
+        "sha256": "7e6244d37aaade6b27412b9a550586990cb3b61eb62c96f2e31999814d1b20c9",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g50_wide",
+        "values": 1000,
+        "sha256": "85a37a85e76f1de5d0a87518c1639a595e647f47e543d33961c7adcff2ec0408",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f50_wide",
+        "values": 1000,
+        "sha256": "9932cb59811ebf1572e95f71aa3fb5c6333b083dbdb03bdf347e42506e35025c",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g200_wide",
+        "values": 1000,
+        "sha256": "47453b5be7744967fdbb227a4f6ebf9f0bb14a15b961d52a541e389a84afaf4e",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f1000_wide",
+        "values": 1000,
+        "sha256": "b0d57a08fd4f6d187d00056ebef9e9d013ba85e905423b8ba9abcb3c4b20dbaa",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_a_wide",
+        "values": 1000,
+        "sha256": "aad15f3a945ad1ccf9407f7c42e8c284477426d728d5b986b813bedba73f4d5b",
+        "oracle_differences": null,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g19_wide",
+        "values": 1000,
+        "sha256": "2aa35f0db50e8e4456852f8602011028376ca867a383d1e1d16d6410bb2f1e7b",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g34_wide",
+        "values": 1000,
+        "sha256": "284624bb899bfcc9badca76f550a78f6ea8ba3758c39cb6ccc93e9cd384ea546",
+        "oracle_differences": 0,
+        "examples": []
+      }
+    ],
+    "marshal_values": 10000,
+    "marshal_bytes": 163906,
+    "marshal_sha256": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+    "marshal_scalar_and_array_round_trip": true
+  },
+  "zmij": {
+    "ruby": "ruby 4.1.0dev (2026-11-13T02:42:45Z codex/replace-dtoa-with-zmij 448ed3f9e2) +PRISM [arm64-darwin25]",
+    "sprintf": [
+      {
+        "name": "sprintf_f6_typical",
+        "values": 1000,
+        "sha256": "ad5041088263379750a7fe681105cd573703ec1a2635290d36be5219391c4ac3",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e6_typical",
+        "values": 1000,
+        "sha256": "a63c239342829e476f9d375a0baab1854e174ff0fd3eff9def8d55ef8ed99d31",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g6_typical",
+        "values": 1000,
+        "sha256": "e4f543db96bab69ebc58f2f900c8c89d7c70a6902bd8564880d67f6c4befc561",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f0_typical",
+        "values": 1000,
+        "sha256": "8cd450eb87d489641ea8a30958b4d654d3d2389dc7a587bc6ae4e04414a63317",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f2_typical",
+        "values": 1000,
+        "sha256": "cd51b0ecacc75266639aaebb9df2a7415b1a5d43af0d8968dc1f8aa1fc82a8ac",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g17_typical",
+        "values": 1000,
+        "sha256": "6424d8c541e6ce9a81a8cb51d61bece65b414dafdd40d121e087dbb9313f0139",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e17_typical",
+        "values": 1000,
+        "sha256": "8bb0f08435d00c0f4cec62b524e591d84bdf5fae6e2572fac95eeb81458b7d24",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g50_typical",
+        "values": 1000,
+        "sha256": "b3cb31f05e34fb506d67505f1b180e8c414492a371e4137da75c9f5d60bf9401",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f50_typical",
+        "values": 1000,
+        "sha256": "7351bf16ab80cba1f7c2d418a84cc3bc3d00fc28bf087f5714d88c129e5603ee",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g200_typical",
+        "values": 1000,
+        "sha256": "aa5fd612b8f826dcb1568ad9d632bb0d4273b2ffcdd86aee26e0110f66584580",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f1000_typical",
+        "values": 1000,
+        "sha256": "a5e3a5d8bd91ad5c8b1ac1c0d727e3b22001f6bf900679c44e8e82a4edf90df2",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_a_typical",
+        "values": 1000,
+        "sha256": "d183a03f65b71d3edfb73942af45503a63f277b2002ff977d91bb09caf4406b8",
+        "oracle_differences": null,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f6_wide",
+        "values": 1000,
+        "sha256": "6a20ae886e70737e6d699dea800677502a7be2aa8b2e168ec8795f31827b6d5c",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e6_wide",
+        "values": 1000,
+        "sha256": "ff49977b755fb2de912b868e94f54436de0ff636b4076f3cbbe4251f51ef1eac",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g6_wide",
+        "values": 1000,
+        "sha256": "a40a7611128864b2f133352a76720d822296027648af8a01ad9f824835527f26",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f0_wide",
+        "values": 1000,
+        "sha256": "fa8179a269321ec0a22c08e2f22840975aad68808167cf3671efdff7c0b90635",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f2_wide",
+        "values": 1000,
+        "sha256": "e715d6f9a1f37e583e6d4bea363b8ef8155706626c4e83d06a58e027ddd80a7f",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g17_wide",
+        "values": 1000,
+        "sha256": "1ae5e10140f831a3b5b7ca2943a41169d4a3d3a0810afd2b8e2011c545d71a37",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_e17_wide",
+        "values": 1000,
+        "sha256": "7e6244d37aaade6b27412b9a550586990cb3b61eb62c96f2e31999814d1b20c9",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g50_wide",
+        "values": 1000,
+        "sha256": "85a37a85e76f1de5d0a87518c1639a595e647f47e543d33961c7adcff2ec0408",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f50_wide",
+        "values": 1000,
+        "sha256": "9932cb59811ebf1572e95f71aa3fb5c6333b083dbdb03bdf347e42506e35025c",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g200_wide",
+        "values": 1000,
+        "sha256": "47453b5be7744967fdbb227a4f6ebf9f0bb14a15b961d52a541e389a84afaf4e",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_f1000_wide",
+        "values": 1000,
+        "sha256": "b0d57a08fd4f6d187d00056ebef9e9d013ba85e905423b8ba9abcb3c4b20dbaa",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_a_wide",
+        "values": 1000,
+        "sha256": "aad15f3a945ad1ccf9407f7c42e8c284477426d728d5b986b813bedba73f4d5b",
+        "oracle_differences": null,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g19_wide",
+        "values": 1000,
+        "sha256": "2aa35f0db50e8e4456852f8602011028376ca867a383d1e1d16d6410bb2f1e7b",
+        "oracle_differences": 0,
+        "examples": []
+      },
+      {
+        "name": "sprintf_g34_wide",
+        "values": 1000,
+        "sha256": "284624bb899bfcc9badca76f550a78f6ea8ba3758c39cb6ccc93e9cd384ea546",
+        "oracle_differences": 0,
+        "examples": []
+      }
+    ],
+    "marshal_values": 10000,
+    "marshal_bytes": 163906,
+    "marshal_sha256": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+    "marshal_scalar_and_array_round_trip": true
+  }
+}

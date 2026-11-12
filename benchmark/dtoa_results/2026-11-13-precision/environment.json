@@ -1,0 +1,98 @@
+{
+  "captured_at_utc": "2026-11-12T17:44:32.200234+00:00",
+  "parent_commit": "ccf225f66ed341b6066dcca5a67eba9c0043e2d2",
+  "commits": {
+    "master": "f1c7762d0b4cb3cccbc754f6c5015791bf2a0547",
+    "before": "4b970e75e99b4fbe1e6faa89869ba1636c18ef5a",
+    "off": "448ed3f9e2c6c2fe17621b0c3d94df8e6a258b9e",
+    "zmij": "448ed3f9e2c6c2fe17621b0c3d94df8e6a258b9e"
+  },
+  "builds": {
+    "master": {
+      "version": "ruby 4.1.0dev (2026-11-10T15:48:51Z codex/replace-dtoa-with-zmij f1c7762d0b) +PRISM [arm64-darwin25]",
+      "config": {
+        "CC": "clang -std=gnu23",
+        "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+        "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+        "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+        "arch": "arm64-darwin25",
+        "host": "arm64-apple-darwin25"
+      },
+      "source_root": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby",
+      "build_dir": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master",
+      "sha256": "95cad27ac82e71e649f44691110292833ea4d2ffc8a6faf24b207af4200b289b",
+      "dynamic_dependencies": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby:\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.0.69)\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n"
+    },
+    "before": {
+      "version": "ruby 4.1.0dev (2026-11-12T23:49:57Z codex/replace-dtoa-with-zmij 4b970e75e9) +PRISM [arm64-darwin25]",
+      "config": {
+        "CC": "clang -std=gnu23",
+        "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+        "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+        "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+        "arch": "arm64-darwin25",
+        "host": "arm64-apple-darwin25"
+      },
+      "source_root": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby",
+      "build_dir": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-sprintf-fixed-20261112",
+      "sha256": "642230f8db7a95c0e2d03e7e82ab014b3fc3487fdb11608cdff6493a0624725d",
+      "dynamic_dependencies": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-sprintf-fixed-20261112/ruby:\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.0.69)\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n"
+    },
+    "off": {
+      "build_dir": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-g50-20261113-off",
+      "version": "ruby 4.1.0dev (2026-11-13T02:42:45Z codex/replace-dtoa-with-zmij 448ed3f9e2) +PRISM [arm64-darwin25]",
+      "sha256": "f8b3ca27bddce9674d6f3bf8a79b1bc1870a3dbc27697dd67a349f193b6e240c",
+      "ZMIJ_RUBY_PRECISION": 0,
+      "effective_cppflags": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT   -DZMIJ_RUBY_PRECISION=0",
+      "source_root": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby",
+      "config": {
+        "CC": "clang -std=gnu23",
+        "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+        "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+        "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+        "arch": "arm64-darwin25",
+        "host": "arm64-apple-darwin25"
+      },
+      "dynamic_dependencies": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-g50-20261113-off/ruby:\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.0.69)\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n"
+    },
+    "zmij": {
+      "build_dir": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-g50-20261113-on",
+      "version": "ruby 4.1.0dev (2026-11-13T02:42:45Z codex/replace-dtoa-with-zmij 448ed3f9e2) +PRISM [arm64-darwin25]",
+      "sha256": "84f9b71a84905513c36eb3518acc8b5dd27b94bc79dacc3baa2c31a2a387665b",
+      "ZMIJ_RUBY_PRECISION": 1,
+      "effective_cppflags": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+      "source_root": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby",
+      "config": {
+        "CC": "clang -std=gnu23",
+        "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+        "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+        "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+        "arch": "arm64-darwin25",
+        "host": "arm64-apple-darwin25"
+      },
+      "dynamic_dependencies": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-g50-20261113-on/ruby:\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.0.69)\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n"
+    }
+  },
+  "data_dir": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-sprintf-g50-20261113/data",
+  "driver_ruby": "/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby",
+  "target_cpu_seconds": 1.0,
+  "repetitions": 7,
+  "warmup_passes": 2,
+  "machine": "Mac16,12",
+  "cpu": "Apple M4",
+  "memory_bytes": "34359738368",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "uptime": "2:44  5 users, load averages: 9.29 14.86 15.26",
+  "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t100%; charged; 0:00 remaining present: true",
+  "measurement": "fresh process per sample; two untimed passes and GC.start; repeat full input passes until one second process CPU time; rotate executable order, reversing after four rounds; rotate/reverse case order; 7 rounds",
+  "measurement_contexts": [
+    "master",
+    "before",
+    "off",
+    "zmij"
+  ],
+  "finished_at_utc": "2026-11-12T17:52:09.427257+00:00",
+  "uptime_after": "2:52  5 users, load averages: 10.04 15.96 16.83",
+  "power_after": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t100%; charged; 0:00 remaining present: true"
+}

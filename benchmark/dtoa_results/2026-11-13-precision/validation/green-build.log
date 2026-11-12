@@ -1,0 +1,55 @@
+	BASERUBY = /Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../include -I.. -I../prism -I../enc/unicode/17.0.0 -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT   
+	DLDFLAGS = -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = C.UTF-8
+	LC_CTYPE = C.UTF-8
+	MFLAGS = - --jobserver-fds=3,4 -j
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-history-rewrite/target/release/' '../yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-history-rewrite/target/release/' '../zjit/src/lib.rs'
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+compiling ../float_zmij.c
+generating encdb.h
+generating arm64-darwin25-fake.rb
+Update debug to 6510cfbc7496c55ebbefa437a25c17ca58f7c5eb
+echo 6510cfbc7496c55ebbefa437a25c17ca58f7c5eb | /bin/sh ../tool/ifchange ../.bundle/.timestamp/debug.revision -
+encdb.h unchanged
+../.bundle/.timestamp/debug.revision unchanged
+rm -rf .bundle/gems/win32ole-1.9.3/
+arm64-darwin25-fake.rb updated
+generating enc.mk
+making srcs under enc
+make[1]: Nothing to be done for `srcs'.
+generating transdb.h
+transdb.h unchanged
+linking miniruby
+builtin_binary.rbbin updated
+de31beaaec20f42eb09bc3f9b6137d971a799eb7f413e966711684026a5fc6e4  builtin_binary.rbbin
+compiling ../builtin.c
+linking static-library libruby.4.1-static.a
+generating makefiles ext/configure-ext.mk
+making enc
+making trans
+make[1]: Nothing to be done for `trans'.
+make[1]: Nothing to be done for `enc'.
+making encs
+ext/configure-ext.mk updated
+make[1]: Nothing to be done for `encs'.
+configuring -test-/float
+generating makefile exts.mk
+exts.mk unchanged
+compiling ../../../../ext/-test-/float/zmij_precision.c
+linking shared-object -test-/float.bundle
+ln -sf ../../rbconfig.rb .ext/arm64-darwin25/rbconfig.rb
+linking ruby
+make[1]: Nothing to be done for `note'.
