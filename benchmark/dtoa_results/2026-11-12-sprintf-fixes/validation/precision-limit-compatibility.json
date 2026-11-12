@@ -1,0 +1,7 @@
+{
+  "precision_limit_in_existing_sprintf": 1026,
+  "cases": 16,
+  "before_after_bytes_equal": true,
+  "output_sha256": "5e73e792b996964dfb613438e6b3dd578688f362375bf0f32aaaf1180aa105c7",
+  "note": "vsnprintf.c limits conversion to MAXFRACT=MAXEXP*10/3 and pads the remaining requested digits; preserve existing behavior."
+}
