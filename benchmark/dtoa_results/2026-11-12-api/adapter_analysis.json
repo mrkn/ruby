@@ -1,0 +1,34 @@
+{
+  "kind": "static adapter analysis plus input/output properties; no optimized production implementation measured",
+  "adapter": "ruby_zmij_dtoa mode 3 writes ndigits fractional digits, removes point/exponent and trims zeros, allocates digits; sprintf then formats digits again",
+  "requested_fractional_digits": 1000,
+  "typical_exact_fractional_digits": {
+    "min": 0,
+    "median": 18.0,
+    "max": 55
+  },
+  "typical_trailing_fractional_zeros": {
+    "min": 945,
+    "median": 982.0,
+    "max": 1000
+  },
+  "optimization_candidate": "Cap mode-3 writer precision at the exact fractional decimal length of the binary64 value, preserving ties-to-even and dtoa digit/decpt behavior; not implemented or validated here.",
+  "typical_exact_fractional_digits_at_most_18": 994,
+  "source_references": {
+    "adapter": "float_dtoa.c:19-108",
+    "precision_dispatch": "missing/zmij/zmij-c.h:161-169",
+    "sprintf_hook": "sprintf.c:1034"
+  },
+  "wide_exact_significant_digits": {
+    "min": 1,
+    "median": 248.5,
+    "max": 767,
+    "above_50": 918
+  },
+  "scientific_precision_path": {
+    "source": "missing/zmij/zmij-c.h:76-84; missing/zmij/zmij.c:2490-2607",
+    "mode_2_for_g50": "requests 49 fractional digits in scientific notation; dispatches to big-integer writer at precision >= 18",
+    "observation": "write_big constructs the complete exact decimal coefficient and converts it to decimal before rounding to requested significant digits",
+    "limitation": "Source path is established; contribution to measured time has not been separated by profiling or a controlled implementation change."
+  }
+}
