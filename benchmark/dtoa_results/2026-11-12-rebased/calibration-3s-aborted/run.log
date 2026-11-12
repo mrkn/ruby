@@ -1,0 +1,35 @@
+2026-11-12T18:17:50.721216+09:00 starting verification
+2026-11-12T18:18:10.535914+09:00 starting public_samples/r0_master
+0/master: 1317.85 ns/value; loops=1
+2026-11-12T18:18:29.791232+09:00 starting public_samples/r0_zmij
+0/zmij: 159.04 ns/value; loops=9
+2026-11-12T18:18:35.859902+09:00 starting public_samples/r0_pr19309
+0/pr19309: 186.28 ns/value; loops=9
+2026-11-12T18:18:42.841866+09:00 starting public_samples/r1_master
+1/master: 1549.20 ns/value; loops=1
+2026-11-12T18:19:02.047047+09:00 starting public_samples/r1_pr19309
+1/pr19309: 150.61 ns/value; loops=12
+2026-11-12T18:19:08.533362+09:00 starting public_samples/r1_zmij
+1/zmij: 111.90 ns/value; loops=13
+2026-11-12T18:19:13.958457+09:00 starting public_samples/r2_pr19309
+2/pr19309: 115.15 ns/value; loops=11
+2026-11-12T18:19:19.281069+09:00 starting public_samples/r2_master
+Traceback (most recent call last):
+  File "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/dtoa_results/2026-11-12-rebased/run.py", line 113, in <module>
+    stages[stage]()
+    ~~~~~~~~~~~~~^^
+  File "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/dtoa_results/2026-11-12-rebased/run.py", line 72, in public
+    data = driver_run(root / 'benchmark/dtoa_public_steady.yml',
+                      f'public_samples/r{repetition}_{name}', name, repeats=1)
+  File "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/dtoa_results/2026-11-12-rebased/run.py", line 48, in driver_run
+    run_logged(cmd, stem, {'RUBY_DTOA_RESULT': str(path)})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/dtoa_results/2026-11-12-rebased/run.py", line 36, in run_logged
+    subprocess.run(cmd, cwd=root, env=dict(env, **(extra_env or {})),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   stdout=log, stderr=subprocess.STDOUT, check=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby', '-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/benchmark-driver/lib', '-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib', '/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/benchmark-driver/exe/benchmark-driver', '/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/dtoa_public_steady.yml', '--output=dtoa_json', '--run-duration=3', '--repeat-count=1', '--repeat-result=median', '--executables=master::/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby --disable-gems -I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib -I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/common -I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/arm64-darwin25 -I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib'] returned non-zero exit status 1.

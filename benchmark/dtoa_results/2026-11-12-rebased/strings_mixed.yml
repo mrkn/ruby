@@ -1,0 +1,34 @@
+# Fixed passes avoid stale calibration under changing host load.
+prelude: |
+  require '-test-/float'
+  require 'dtoa_benchmark'
+
+benchmark:
+  - name: dtoa_string_mixed
+    loop_count: 2
+    prelude: |
+      values = DtoaBenchmark.values('mixed')
+      2.times {values.each {|value| Bug::Float.dtoa_to_s(value)}}
+      GC.start
+    script: values.each {|value| Bug::Float.dtoa_to_s(value)}
+  - name: zmij_string_mixed
+    loop_count: 16
+    prelude: |
+      values = DtoaBenchmark.values('mixed')
+      2.times {values.each {|value| Bug::Float.zmij_to_s(value)}}
+      GC.start
+    script: values.each {|value| Bug::Float.zmij_to_s(value)}
+  - name: fpconv_string_mixed
+    loop_count: 16
+    prelude: |
+      values = DtoaBenchmark.values('mixed')
+      2.times {values.each {|value| Bug::Float.fpconv_to_s(value)}}
+      GC.start
+    script: values.each {|value| Bug::Float.fpconv_to_s(value)}
+  - name: schubfach_string_mixed
+    loop_count: 16
+    prelude: |
+      values = DtoaBenchmark.values('mixed')
+      2.times {values.each {|value| Bug::Float.schubfach_to_s(value)}}
+      GC.start
+    script: values.each {|value| Bug::Float.schubfach_to_s(value)}

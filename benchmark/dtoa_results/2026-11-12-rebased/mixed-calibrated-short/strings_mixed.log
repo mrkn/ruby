@@ -1,0 +1,4 @@
+dtoa_string_mixed/bench: 0.293824 datasets/s
+zmij_string_mixed/bench: 4.136483 datasets/s
+fpconv_string_mixed/bench: 3.622568 datasets/s
+schubfach_string_mixed/bench: 4.135051 datasets/s

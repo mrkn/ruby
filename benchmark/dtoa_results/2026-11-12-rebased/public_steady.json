@@ -1,0 +1,447 @@
+{
+  "started_at": "2026-11-12T09:20:09.975761+00:00",
+  "finished_at": "2026-11-12T09:24:59Z",
+  "results": [
+    {
+      "job": "to_s_mixed",
+      "context": "master",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 0.3412508652868165,
+      "all_datasets_per_second": [
+        0.3412508652868165
+      ],
+      "duration_seconds": 5.860790999955498,
+      "loop_count": 2,
+      "repetition": 0,
+      "started_at": "2026-11-12T09:20:21Z",
+      "finished_at": "2026-11-12T09:20:33Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 3.8875118713401786,
+      "all_datasets_per_second": [
+        3.8875118713401786
+      ],
+      "duration_seconds": 4.372976999846287,
+      "loop_count": 17,
+      "repetition": 0,
+      "started_at": "2026-11-12T09:20:37Z",
+      "finished_at": "2026-11-12T09:20:43Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "pr19309",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 3.5460477348047843,
+      "all_datasets_per_second": [
+        3.5460477348047843
+      ],
+      "duration_seconds": 5.640081999939866,
+      "loop_count": 20,
+      "repetition": 0,
+      "started_at": "2026-11-12T09:20:47Z",
+      "finished_at": "2026-11-12T09:20:54Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "master",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 0.4701847614588178,
+      "all_datasets_per_second": [
+        0.4701847614588178
+      ],
+      "duration_seconds": 4.253646999946795,
+      "loop_count": 2,
+      "repetition": 1,
+      "started_at": "2026-11-12T09:21:07Z",
+      "finished_at": "2026-11-12T09:21:15Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "pr19309",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 3.908769816874944,
+      "all_datasets_per_second": [
+        3.908769816874944
+      ],
+      "duration_seconds": 7.930883999913931,
+      "loop_count": 31,
+      "repetition": 1,
+      "started_at": "2026-11-12T09:21:19Z",
+      "finished_at": "2026-11-12T09:21:28Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 3.0212927114897123,
+      "all_datasets_per_second": [
+        3.0212927114897123
+      ],
+      "duration_seconds": 6.619682999909855,
+      "loop_count": 20,
+      "repetition": 1,
+      "started_at": "2026-11-12T09:21:32Z",
+      "finished_at": "2026-11-12T09:21:40Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "pr19309",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 3.3177781921710205,
+      "all_datasets_per_second": [
+        3.3177781921710205
+      ],
+      "duration_seconds": 5.7267240000655875,
+      "loop_count": 19,
+      "repetition": 2,
+      "started_at": "2026-11-12T09:21:44Z",
+      "finished_at": "2026-11-12T09:21:51Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "master",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 0.4803670388591835,
+      "all_datasets_per_second": [
+        0.4803670388591835
+      ],
+      "duration_seconds": 4.163482999894768,
+      "loop_count": 2,
+      "repetition": 2,
+      "started_at": "2026-11-12T09:22:03Z",
+      "finished_at": "2026-11-12T09:22:13Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 4.996227848042756,
+      "all_datasets_per_second": [
+        4.996227848042756
+      ],
+      "duration_seconds": 7.205435999901965,
+      "loop_count": 36,
+      "repetition": 2,
+      "started_at": "2026-11-12T09:22:17Z",
+      "finished_at": "2026-11-12T09:22:25Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "pr19309",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 4.059271452134288,
+      "all_datasets_per_second": [
+        4.059271452134288
+      ],
+      "duration_seconds": 5.912390999961644,
+      "loop_count": 24,
+      "repetition": 3,
+      "started_at": "2026-11-12T09:22:29Z",
+      "finished_at": "2026-11-12T09:22:36Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 5.263827061484911,
+      "all_datasets_per_second": [
+        5.263827061484911
+      ],
+      "duration_seconds": 4.939371999935247,
+      "loop_count": 26,
+      "repetition": 3,
+      "started_at": "2026-11-12T09:22:39Z",
+      "finished_at": "2026-11-12T09:22:45Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "master",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 0.4479890332384177,
+      "all_datasets_per_second": [
+        0.4479890332384177
+      ],
+      "duration_seconds": 4.464394999900833,
+      "loop_count": 2,
+      "repetition": 3,
+      "started_at": "2026-11-12T09:22:54Z",
+      "finished_at": "2026-11-12T09:23:03Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 5.685795505024027,
+      "all_datasets_per_second": [
+        5.685795505024027
+      ],
+      "duration_seconds": 4.572799000074156,
+      "loop_count": 26,
+      "repetition": 4,
+      "started_at": "2026-11-12T09:23:06Z",
+      "finished_at": "2026-11-12T09:23:12Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "pr19309",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 4.604294463832468,
+      "all_datasets_per_second": [
+        4.604294463832468
+      ],
+      "duration_seconds": 5.212524999980815,
+      "loop_count": 24,
+      "repetition": 4,
+      "started_at": "2026-11-12T09:23:16Z",
+      "finished_at": "2026-11-12T09:23:21Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "master",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 0.46792896744943996,
+      "all_datasets_per_second": [
+        0.46792896744943996
+      ],
+      "duration_seconds": 4.27415299997665,
+      "loop_count": 2,
+      "repetition": 4,
+      "started_at": "2026-11-12T09:23:31Z",
+      "finished_at": "2026-11-12T09:23:39Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 5.272658218971071,
+      "all_datasets_per_second": [
+        5.272658218971071
+      ],
+      "duration_seconds": 6.069044999894686,
+      "loop_count": 32,
+      "repetition": 5,
+      "started_at": "2026-11-12T09:23:44Z",
+      "finished_at": "2026-11-12T09:23:50Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "master",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 0.4634674129233554,
+      "all_datasets_per_second": [
+        0.4634674129233554
+      ],
+      "duration_seconds": 4.315297999884933,
+      "loop_count": 2,
+      "repetition": 5,
+      "started_at": "2026-11-12T09:23:59Z",
+      "finished_at": "2026-11-12T09:24:09Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "pr19309",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 4.259421693897073,
+      "all_datasets_per_second": [
+        4.259421693897073
+      ],
+      "duration_seconds": 6.8084360000211746,
+      "loop_count": 29,
+      "repetition": 5,
+      "started_at": "2026-11-12T09:24:13Z",
+      "finished_at": "2026-11-12T09:24:20Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "master",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 0.4658998576037022,
+      "all_datasets_per_second": [
+        0.4658998576037022
+      ],
+      "duration_seconds": 4.292768000159413,
+      "loop_count": 2,
+      "repetition": 6,
+      "started_at": "2026-11-12T09:24:29Z",
+      "finished_at": "2026-11-12T09:24:38Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 4.939054710835814,
+      "all_datasets_per_second": [
+        4.939054710835814
+      ],
+      "duration_seconds": 5.669100999948569,
+      "loop_count": 28,
+      "repetition": 6,
+      "started_at": "2026-11-12T09:24:42Z",
+      "finished_at": "2026-11-12T09:24:48Z"
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "pr19309",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 4.329644177864648,
+      "all_datasets_per_second": [
+        4.329644177864648
+      ],
+      "duration_seconds": 6.698010000050999,
+      "loop_count": 29,
+      "repetition": 6,
+      "started_at": "2026-11-12T09:24:52Z",
+      "finished_at": "2026-11-12T09:24:59Z"
+    }
+  ]
+}

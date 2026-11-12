@@ -1,0 +1,46 @@
+2026-11-12T18:20:09.976355+09:00 starting public_samples/r0_master
+0/master: 1723.76 ns/value; loops=2
+2026-11-12T18:20:33.442705+09:00 starting public_samples/r0_zmij
+0/zmij: 151.31 ns/value; loops=17
+2026-11-12T18:20:43.745311+09:00 starting public_samples/r0_pr19309
+0/pr19309: 165.88 ns/value; loops=20
+2026-11-12T18:20:54.349775+09:00 starting public_samples/r1_master
+1/master: 1251.07 ns/value; loops=2
+2026-11-12T18:21:15.736196+09:00 starting public_samples/r1_pr19309
+1/pr19309: 150.49 ns/value; loops=31
+2026-11-12T18:21:28.438904+09:00 starting public_samples/r1_zmij
+1/zmij: 194.70 ns/value; loops=20
+2026-11-12T18:21:40.160852+09:00 starting public_samples/r2_pr19309
+2/pr19309: 177.30 ns/value; loops=19
+2026-11-12T18:21:51.467891+09:00 starting public_samples/r2_master
+2/master: 1224.55 ns/value; loops=2
+2026-11-12T18:22:13.440634+09:00 starting public_samples/r2_zmij
+2/zmij: 117.74 ns/value; loops=36
+2026-11-12T18:22:25.260032+09:00 starting public_samples/r3_pr19309
+3/pr19309: 144.91 ns/value; loops=24
+2026-11-12T18:22:36.230970+09:00 starting public_samples/r3_zmij
+3/zmij: 111.75 ns/value; loops=26
+2026-11-12T18:22:45.514150+09:00 starting public_samples/r3_master
+3/master: 1313.06 ns/value; loops=2
+2026-11-12T18:23:03.056318+09:00 starting public_samples/r4_zmij
+4/zmij: 103.46 ns/value; loops=26
+2026-11-12T18:23:12.040448+09:00 starting public_samples/r4_pr19309
+4/pr19309: 127.76 ns/value; loops=24
+2026-11-12T18:23:21.805567+09:00 starting public_samples/r4_master
+4/master: 1257.10 ns/value; loops=2
+2026-11-12T18:23:39.883530+09:00 starting public_samples/r5_zmij
+5/zmij: 111.56 ns/value; loops=32
+2026-11-12T18:23:50.940963+09:00 starting public_samples/r5_master
+5/master: 1269.21 ns/value; loops=2
+2026-11-12T18:24:09.071124+09:00 starting public_samples/r5_pr19309
+5/pr19309: 138.10 ns/value; loops=29
+2026-11-12T18:24:20.719227+09:00 starting public_samples/r6_master
+6/master: 1262.58 ns/value; loops=2
+2026-11-12T18:24:38.295541+09:00 starting public_samples/r6_zmij
+6/zmij: 119.10 ns/value; loops=28
+2026-11-12T18:24:48.271022+09:00 starting public_samples/r6_pr19309
+6/pr19309: 135.86 ns/value; loops=29
+2026-11-12T18:24:59.529959+09:00 starting same_binary
+2026-11-12T18:26:09.057412+09:00 starting strings_digits
+2026-11-12T18:30:10.492042+09:00 starting strings_mixed
+2026-11-12T18:34:19.368898+09:00 starting paired

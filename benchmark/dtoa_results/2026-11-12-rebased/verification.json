@@ -1,0 +1,45 @@
+{
+  "ruby": "ruby 4.1.0dev (2026-11-12T18:05:51Z codex/dtoa-benchmark 292554d455) +PRISM [arm64-darwin25]",
+  "checked_per_backend": {
+    "dtoa": 1801866,
+    "zmij": 1801866,
+    "fpconv": 1801866,
+    "schubfach": 1801866
+  },
+  "text_differences_from_dtoa": {
+    "fpconv": 3330
+  },
+  "fpconv_difference_examples": [
+    {
+      "value_bits": "f64ae1c7022db544",
+      "dtoa": "1.0e+23",
+      "fpconv": "9.999999999999999e+22"
+    },
+    {
+      "value_bits": "f64ae1c7022db544",
+      "dtoa": "1.0e+23",
+      "fpconv": "9.999999999999999e+22"
+    },
+    {
+      "value_bits": "3fa014c4eca2175a",
+      "dtoa": "1.0e+126",
+      "fpconv": "9.999999999999999e+125"
+    },
+    {
+      "value_bits": "a812a7080950f4ee",
+      "dtoa": "-3.007482314726229e+226",
+      "fpconv": "-3.0074823147262293e+226"
+    },
+    {
+      "value_bits": "9a9afa7f63c5eb7a",
+      "dtoa": "1.2905006303149734e+284",
+      "fpconv": "1.2905006303149735e+284"
+    }
+  ],
+  "checks": [
+    "Ruby notation",
+    "US-ASCII",
+    "bitwise round trip including negative zero",
+    "Gay/zmij/Schubfach exact output equality"
+  ]
+}

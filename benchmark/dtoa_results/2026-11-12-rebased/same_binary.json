@@ -1,0 +1,55 @@
+{
+  "started_at": "2026-11-12T09:24:59Z",
+  "finished_at": "2026-11-12T09:26:09Z",
+  "driver_ruby": "ruby 4.0.5 (2026-05-20 revision 64336ffd0e) +PRISM [arm64-darwin25]",
+  "results": [
+    {
+      "job": "zmij_receiver",
+      "context": "bench",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-benchmark/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-benchmark/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-benchmark/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 5.069446666483063,
+      "all_datasets_per_second": [
+        5.069446666483063,
+        5.191644696761151,
+        4.982921038142682,
+        5.594307792015284,
+        4.959075231669686,
+        4.940130252675955,
+        5.22274859533354
+      ],
+      "duration_seconds": 3.1561630001524463,
+      "loop_count": 16
+    },
+    {
+      "job": "schubfach_receiver",
+      "context": "bench",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-benchmark/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-benchmark/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-benchmark/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 2.670528696225961,
+      "all_datasets_per_second": [
+        4.73303465889441,
+        4.807739980651009,
+        2.459848734630789,
+        3.1133953055228685,
+        2.593752816592921,
+        2.532087482970157,
+        2.670528696225961
+      ],
+      "duration_seconds": 5.991323000052944,
+      "loop_count": 16
+    }
+  ]
+}

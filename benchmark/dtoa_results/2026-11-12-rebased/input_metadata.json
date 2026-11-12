@@ -1,0 +1,87 @@
+{
+  "ruby": "ruby 4.1.0dev (2026-11-10T18:14:59Z codex/dtoa-benchmark 209ce6a739) +PRISM [arm64-darwin25]",
+  "per_digit": 100000,
+  "lcg_seed": 0,
+  "shuffle_seed": 0,
+  "packing": "native double (d*)",
+  "rounding": "libc snprintf %.*g followed by libc strtod; retry nonfinite results",
+  "source": "fmtlib/dtoa-benchmark@5c3e325f9b100d4207fbee105fbd704588dcd87e",
+  "pools": {
+    "d01": {
+      "count": 100000,
+      "sha256": "d0fe4eaadf44efddddda65d8483e2ba05f82dbbb865d31a0244a183e6a4ef475"
+    },
+    "d02": {
+      "count": 100000,
+      "sha256": "195f2b53dd14df45c3e9f3a9d1366253fe8cec55feed37a1fdd10e6a980542c7"
+    },
+    "d03": {
+      "count": 100000,
+      "sha256": "bff9cbb9480fb9f35d4b637a64171ecbef949960fcbe754e14420cb7a61af9ef"
+    },
+    "d04": {
+      "count": 100000,
+      "sha256": "c97a9f9c147a5cf8460cb3d35ea6799d3666e5bb0bcb24e1ac5e0abf2830ce01"
+    },
+    "d05": {
+      "count": 100000,
+      "sha256": "590b49254433e806880c407ad5a008e12df7a6d5979161d62aef821739aa8c27"
+    },
+    "d06": {
+      "count": 100000,
+      "sha256": "d1eebff47967d820a3dc067dc6d9d6da2386a42ab568b304879b107fbdb713d1"
+    },
+    "d07": {
+      "count": 100000,
+      "sha256": "2f281458ec6e7ede0dbabd27eb3b12820ce6a585c52b0799134c276b7fce58ca"
+    },
+    "d08": {
+      "count": 100000,
+      "sha256": "58da3ce88ee7b3142cf14b470aa4d805430bdec4fc4e2a0fd3831e1062f7b1ef"
+    },
+    "d09": {
+      "count": 100000,
+      "sha256": "923bcad4fffef6184dd42c020e4f9af43050052f812ed0e34dc7822c8e66432c"
+    },
+    "d10": {
+      "count": 100000,
+      "sha256": "42420498deabbe38e51a833acb22b4f1b80611081314937ac496e0db7e3e082c"
+    },
+    "d11": {
+      "count": 100000,
+      "sha256": "0b909fc87099e1be17af9d7953f02b12fe84bb4f051079cd5efd1c50f5a22815"
+    },
+    "d12": {
+      "count": 100000,
+      "sha256": "5f71a00e3627b191a301f3c1d8c3b57425ca05c7b4d969aac6a1062f89064353"
+    },
+    "d13": {
+      "count": 100000,
+      "sha256": "4cbf205c98598ba38110205c94742f1f41dd95ccd84a85d3059a300694c27c46"
+    },
+    "d14": {
+      "count": 100000,
+      "sha256": "c453f1db1ae3d0959761725b0c6eb0c5a3f56ae3be7b01354bae32b72a0640e8"
+    },
+    "d15": {
+      "count": 100000,
+      "sha256": "490429227a85081a55cf1550b1ee2eebbee82b6fe9aeaaa7dc9b745d10fc9912"
+    },
+    "d16": {
+      "count": 100000,
+      "sha256": "8946c62ed3d0a2458178d592b2b17ba98c24bd33f2745cccf282623e066747da"
+    },
+    "d17": {
+      "count": 100000,
+      "sha256": "dca4af3572afe094a20fed94015127f18ef97c883b270143606aa389689de8f2"
+    },
+    "mixed": {
+      "count": 1700000,
+      "sha256": "3fa1219dde197cc36813b7fca78ddc7b6ef2c8a3a8fb901a4649e936abef1e3b"
+    },
+    "precision": {
+      "count": 1000,
+      "sha256": "d7124640b7bda939174f4cffab5c948173a34daa1826ae439760683bae3aa1e6"
+    }
+  }
+}
