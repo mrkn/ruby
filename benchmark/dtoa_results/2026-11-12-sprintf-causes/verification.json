@@ -1,0 +1,437 @@
+{
+  "reference": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-remeasure-20261112-zmij/ruby",
+  "results": [
+    {
+      "variant": "native",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "native",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "native",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "native",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "native",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "native",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    },
+    {
+      "variant": "gay",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "gay",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "gay",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "gay",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "gay",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "gay",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    },
+    {
+      "variant": "digits",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "digits",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "digits",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "digits",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "digits",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "digits",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    },
+    {
+      "variant": "coeff_cache",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "coeff_cache",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "coeff_cache",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "coeff_cache",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "coeff_cache",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "coeff_cache",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    },
+    {
+      "variant": "early_zero",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "early_zero",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "early_zero",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "early_zero",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "early_zero",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "early_zero",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    },
+    {
+      "variant": "cap_big",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "cap_big",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "cap_big",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "cap_big",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "cap_big",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "cap_big",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    },
+    {
+      "variant": "cap_fixed",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "cap_fixed",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "cap_fixed",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "cap_fixed",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "cap_fixed",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "cap_fixed",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    },
+    {
+      "variant": "digits_early",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "digits_early",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "digits_early",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "digits_early",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "digits_early",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "digits_early",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    },
+    {
+      "variant": "coeff_digits",
+      "case": "g50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "bd28099bba096add5ed7e67758e7a69c4bf0b124a7a7503ba6c7d4fb2127ad64"
+    },
+    {
+      "variant": "coeff_digits",
+      "case": "f50",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "3c841180ae5f7e2c70f1bcf09c730896750ee1426b31c8573ba554f507a363f3"
+    },
+    {
+      "variant": "coeff_digits",
+      "case": "f1000",
+      "values": 1000,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "976b02aa6583bc031844bdc8fdb8c069b80ee66d4eb5e5dbe5193b600674361f"
+    },
+    {
+      "variant": "coeff_digits",
+      "case": "edge_g50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "9c30179527cb1ae06f1f42f5bb91d7f59727e9fca08f6f68b0a710732d0d92d7"
+    },
+    {
+      "variant": "coeff_digits",
+      "case": "edge_f50",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c565825625f64b05525b19592e98da8a7f618c0622feb67166a8fa5bc5b8d7a3"
+    },
+    {
+      "variant": "coeff_digits",
+      "case": "edge_f1000",
+      "values": 28,
+      "formatted_text_equal": true,
+      "raw_tuple_equal": true,
+      "sha256": "c40e90034cd8ec72a308471badca636348b1faf59d72f34d25bdc36aaab928dd"
+    }
+  ]
+}

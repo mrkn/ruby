@@ -1,0 +1,332 @@
+--- a/float_dtoa.c
++++ b/float_dtoa.c
+@@ -6,6 +6,7 @@
+ 
+ #include "ruby/ruby.h"
+ #include "internal/util.h"
++#include "internal/dtoa_probe.h"
+ 
+ #if SIZEOF_DOUBLE == 8 && DBL_MANT_DIG == 53 && DBL_MAX_EXP == 1024 && FLT_RADIX == 2
+ # include "internal/zmij.h"
+@@ -17,6 +18,10 @@
+ char *
+ ruby_zmij_dtoa(double value, int mode, int ndigits, int *decpt, int *sign, char **rve)
+ {
++    int probe = ruby_dtoa_probe_mode();
++    ruby_probe_counts[0]++;
++    if (probe == RUBY_PROBE_GAY)
++        return ruby_dtoa(value, mode, ndigits, decpt, sign, rve);
+     char buffer[DTOA_BUFFER_SIZE], *end, *p, *out, *first;
+     int before_point = 0, exponent = 0, exponent_sign = 1;
+     size_t length;
+@@ -38,6 +43,35 @@
+     }
+ 
+     double magnitude = fabs(value);
++    memcpy(&ruby_probe_bits, &magnitude, sizeof(magnitude));
++    if ((probe == RUBY_PROBE_ZERO || probe == RUBY_PROBE_DIGITS_ZERO) &&
++        mode == 3 && ndigits == 50 && magnitude > 0.0 && magnitude <= 0x1.dee7a4ad4b81ep-168) {
++        ruby_probe_counts[1]++;
++        out = malloc(1);
++        if (!out) rb_memerror();
++        out[0] = '\0';
++        *decpt = -ndigits;
++        if (rve) *rve = out;
++        return out;
++    }
++    if ((probe == RUBY_PROBE_DIGITS || probe == RUBY_PROBE_DIGITS_ZERO ||
++         probe == RUBY_PROBE_CACHE_DIGITS) && (mode == 2 || mode == 3)) {
++        struct ruby_probe_capture capture = {buffer, -1, 0, mode, ndigits, magnitude};
++        ruby_probe_capture = &capture;
++        if (mode == 2) {
++            int precision = ndigits <= 1 ? 0 : ndigits - 1;
++            ruby_zmij_detail_write_scientific_big(buffer, sizeof(buffer), magnitude, precision);
++        }
++        else {
++            ruby_zmij_detail_write_fixed_big(buffer, sizeof(buffer), magnitude, ndigits);
++        }
++        ruby_probe_capture = NULL;
++        if (capture.length < 0) abort();
++        *decpt = capture.decpt;
++        first = buffer;
++        length = (size_t)capture.length;
++        goto allocate_digits;
++    }
+     if (mode == 0) {
+         end = zmij_write(buffer, sizeof(buffer), magnitude);
+     }
+@@ -49,7 +83,20 @@
+     else {
+         int precision = ndigits;
+         if (precision > DTOA_EXACT_PRECISION) precision = DTOA_EXACT_PRECISION;
+-        end = zmij_write_fixed(buffer, sizeof(buffer), magnitude, precision);
++        if (probe == RUBY_PROBE_CAP || probe == RUBY_PROBE_CAP_BIG) {
++            int exact = ruby_dtoa_probe_fractional_digits(magnitude);
++            if (precision > exact) {
++                precision = exact;
++                ruby_probe_counts[6]++;
++            }
++        }
++        if (probe == RUBY_PROBE_CAP_BIG) {
++            size_t size = ruby_zmij_detail_write_fixed_big(buffer, sizeof(buffer), magnitude, precision);
++            end = buffer + size;
++        }
++        else {
++            end = zmij_write_fixed(buffer, sizeof(buffer), magnitude, precision);
++        }
+     }
+ 
+     /* Convert the formatted result to dtoa's digits and decimal-point position. */
+@@ -83,6 +130,7 @@
+         }
+     }
+     length = (size_t)(out - first);
++  allocate_digits:
+     out = malloc(length + 1);
+     if (!out) rb_memerror();
+     memcpy(out, first, length);
+@@ -97,3 +145,5 @@
+     return ruby_dtoa(value, mode, ndigits, decpt, sign, rve);
+ }
+ #endif
++
++#include "internal/dtoa_probe_support.c"
+--- a/numeric.c
++++ b/numeric.c
+@@ -6496,9 +6496,12 @@
+  * - #step: Invokes the given block with the sequence of specified numbers.
+  *
+  */
++void ruby_dtoa_probe_init(void);
++
+ void
+ Init_Numeric(void)
+ {
++    ruby_dtoa_probe_init();
+     id_coerce = rb_intern_const("coerce");
+     id_to = rb_intern_const("to");
+     id_by = rb_intern_const("by");
+--- a/missing/zmij/zmij.c
++++ b/missing/zmij/zmij.c
+@@ -7,6 +7,8 @@
+ #if __has_include("zmij-c.h")
+ #  include "zmij-c.h"
+ #endif
++
++#include "internal/dtoa_probe.h"
+ 
+ #include <assert.h>   // assert
+ #include <float.h>    // DBL_MANT_DIG
+@@ -2499,6 +2501,14 @@
+   int lead_exp = 0;  // exponent of the leading digit
+ 
+   if (num.num_limbs != 0) {
++    int probe_mode = ruby_dtoa_probe_mode();
++    const char* cached = NULL;
++    if (probe_mode == RUBY_PROBE_CACHE || probe_mode == RUBY_PROBE_CACHE_DIGITS)
++      cached = ruby_dtoa_probe_cache_get(&num_digits, &lead_exp);
++    if (cached) {
++      p = digits + digits_size - num_digits;
++      memcpy(p, cached, (size_t)num_digits);
++    } else {
+     // Represent the value exactly as an integer num times a power of ten:
+     // value = sig * 2**bin_exp = num * 10**base_exp, so its decimal digits are
+     // num's. For bin_exp < 0 the identity 2**bin_exp = 5**-bin_exp *
+@@ -2514,6 +2524,12 @@
+     p = write_bigint_digits(num, digits + digits_size);
+     num_digits = (int)(digits + digits_size - p);
+     lead_exp = num_digits - 1 + base_exp;
++      ruby_probe_counts[7]++;
++      ruby_probe_counts[4] += (uint64_t)num_digits;
++      if ((uint64_t)num_digits > ruby_probe_counts[5]) ruby_probe_counts[5] = (uint64_t)num_digits;
++      if (probe_mode == RUBY_PROBE_CACHE || probe_mode == RUBY_PROBE_CACHE_DIGITS)
++        ruby_dtoa_probe_cache_put(p, num_digits, lead_exp);
++    }
+ 
+     // Significant digits to keep: precision for %g. For %e/%f it counts
+     // fractional digits, so add one leading digit; %f adds lead_exp more.
+@@ -2553,6 +2569,20 @@
+         }
+       }
+     }
++  }
++
++  if (ruby_probe_capture) {
++    struct ruby_probe_capture* capture = ruby_probe_capture;
++    while (num_digits > 1 && p[num_digits - 1] == '0') --num_digits;
++    capture->decpt = lead_exp + 1;
++    if (capture->mode == 3 && capture->magnitude != 0.0 && num_digits == 1 && p[0] == '0') {
++      capture->length = 0;
++      capture->decpt = -capture->precision;
++    } else {
++      capture->length = num_digits;
++      memcpy(capture->buffer, p, (size_t)num_digits);
++    }
++    return 0;
+   }
+ 
+   int decimal_places = precision;  // fractional digit positions to emit
+--- /dev/null
++++ b/internal/dtoa_probe.h
+@@ -0,0 +1,22 @@
++#ifndef RUBY_DTOA_PROBE_H
++#define RUBY_DTOA_PROBE_H
++#include <stdint.h>
++
++enum ruby_probe_mode {
++    RUBY_PROBE_NATIVE, RUBY_PROBE_GAY, RUBY_PROBE_DIGITS,
++    RUBY_PROBE_CACHE, RUBY_PROBE_ZERO, RUBY_PROBE_CAP_BIG,
++    RUBY_PROBE_CAP, RUBY_PROBE_DIGITS_ZERO, RUBY_PROBE_CACHE_DIGITS
++};
++struct ruby_probe_capture {
++    char *buffer;
++    int length, decpt, mode, precision;
++    double magnitude;
++};
++extern _Thread_local struct ruby_probe_capture *ruby_probe_capture;
++extern _Thread_local uint64_t ruby_probe_bits;
++extern _Thread_local uint64_t ruby_probe_counts[8];
++int ruby_dtoa_probe_mode(void);
++int ruby_dtoa_probe_fractional_digits(double value);
++const char *ruby_dtoa_probe_cache_get(int *length, int *lead_exp);
++void ruby_dtoa_probe_cache_put(const char *digits, int length, int lead_exp);
++#endif
+--- /dev/null
++++ b/internal/dtoa_probe_support.c
+@@ -0,0 +1,136 @@
++/* Diagnostic-only support, included at the end of float_dtoa.c. */
++_Thread_local struct ruby_probe_capture *ruby_probe_capture;
++_Thread_local uint64_t ruby_probe_bits;
++_Thread_local uint64_t ruby_probe_counts[8];
++
++int
++ruby_dtoa_probe_mode(void)
++{
++    static int selected = -1;
++    static const char *names[] = {
++        "native", "gay", "digits", "coeff_cache", "early_zero",
++        "cap_big", "cap_fixed", "digits_early", "coeff_digits"
++    };
++    if (selected >= 0) return selected;
++    const char *name = getenv("RUBY_DTOA_PROBE");
++    if (!name) return selected = RUBY_PROBE_NATIVE;
++    for (int i = 0; i < (int)(sizeof(names) / sizeof(names[0])); i++) {
++        if (strcmp(name, names[i]) == 0) return selected = i;
++    }
++    abort();
++}
++
++int
++ruby_dtoa_probe_fractional_digits(double value)
++{
++    uint64_t bits, sig;
++    memcpy(&bits, &value, sizeof(bits));
++    int exponent = (int)((bits >> 52) & 2047);
++    sig = bits & ((UINT64_C(1) << 52) - 1);
++    if (exponent) sig |= UINT64_C(1) << 52;
++    if (!sig) return 0;
++    int power = exponent ? exponent - 1023 - 52 : -1074;
++    int needed = -power - __builtin_ctzll(sig);
++    return needed > 0 ? needed : 0;
++}
++
++struct ruby_probe_cache_entry {
++    uint64_t bits;
++    char *digits;
++    int length, lead_exp;
++};
++static _Thread_local struct ruby_probe_cache_entry ruby_probe_cache[8192];
++
++static struct ruby_probe_cache_entry *
++ruby_probe_cache_slot(void)
++{
++    uint64_t hash = ruby_probe_bits ^ (ruby_probe_bits >> 32);
++    unsigned slot = (unsigned)(hash * UINT64_C(11400714819323198485)) & 8191;
++    while (ruby_probe_cache[slot].digits && ruby_probe_cache[slot].bits != ruby_probe_bits)
++        slot = (slot + 1) & 8191;
++    return &ruby_probe_cache[slot];
++}
++
++const char *
++ruby_dtoa_probe_cache_get(int *length, int *lead_exp)
++{
++    struct ruby_probe_cache_entry *slot = ruby_probe_cache_slot();
++    if (!slot->digits) {
++        ruby_probe_counts[3]++;
++        return NULL;
++    }
++    ruby_probe_counts[2]++;
++    *length = slot->length;
++    *lead_exp = slot->lead_exp;
++    return slot->digits;
++}
++
++void
++ruby_dtoa_probe_cache_put(const char *digits, int length, int lead_exp)
++{
++    struct ruby_probe_cache_entry *slot = ruby_probe_cache_slot();
++    slot->bits = ruby_probe_bits;
++    slot->digits = malloc((size_t)length);
++    if (!slot->digits) rb_memerror();
++    memcpy(slot->digits, digits, (size_t)length);
++    slot->length = length;
++    slot->lead_exp = lead_exp;
++}
++
++static VALUE
++ruby_probe_raw(VALUE klass, VALUE number, VALUE mode, VALUE precision)
++{
++    int decpt, sign;
++    char *end, *digits = ruby_zmij_dtoa(NUM2DBL(number), NUM2INT(mode), NUM2INT(precision),
++                                      &decpt, &sign, &end);
++    VALUE string = rb_str_new(digits, end - digits);
++    free(digits);
++    return rb_ary_new_from_args(3, string, INT2NUM(decpt), INT2NUM(sign));
++}
++
++static VALUE
++ruby_probe_batch(VALUE klass, VALUE packed, VALUE mode, VALUE precision)
++{
++    int conversion_mode = NUM2INT(mode), p = NUM2INT(precision);
++    Check_Type(packed, T_STRING);
++    long length = RSTRING_LEN(packed);
++    if (length % 8) rb_raise(rb_eArgError, "invalid binary64 pool");
++    const char *bytes = RSTRING_PTR(packed);
++    uint64_t checksum = 0;
++    for (long i = 0; i < length; i += 8) {
++        double value;
++        int decpt, sign;
++        char *end;
++        memcpy(&value, bytes + i, 8);
++        char *digits = ruby_zmij_dtoa(value, conversion_mode, p, &decpt, &sign, &end);
++        checksum += (uint64_t)(end - digits) + (unsigned char)digits[0] + (unsigned)decpt + sign;
++        free(digits);
++    }
++    RB_GC_GUARD(packed);
++    return ULL2NUM(checksum);
++}
++
++static VALUE
++ruby_probe_reset(VALUE klass)
++{
++    memset(ruby_probe_counts, 0, sizeof(ruby_probe_counts));
++    return Qnil;
++}
++
++static VALUE
++ruby_probe_stats(VALUE klass)
++{
++    VALUE array = rb_ary_new_capa(8);
++    for (int i = 0; i < 8; i++) rb_ary_push(array, ULL2NUM(ruby_probe_counts[i]));
++    return array;
++}
++
++void
++ruby_dtoa_probe_init(void)
++{
++    VALUE probe = rb_define_module("DtoaProbe");
++    rb_define_singleton_method(probe, "raw", ruby_probe_raw, 3);
++    rb_define_singleton_method(probe, "batch", ruby_probe_batch, 3);
++    rb_define_singleton_method(probe, "reset", ruby_probe_reset, 0);
++    rb_define_singleton_method(probe, "stats", ruby_probe_stats, 0);
++}

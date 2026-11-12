@@ -1,0 +1,202 @@
+file2lastrev.rb: does not seem to be under a vcs: .
+sed -f ../src/tool/prereq.status ../src/common.mk ../src/prism/srcs.mk ../src/coroutine/test.mk > uncommon.mk
+file2lastrev.rb: does not seem to be under a vcs: .
+	BASERUBY = /Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../src/include -I../src -I../src/prism -I../src/enc/unicode/17.0.0 -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT   
+	DLDFLAGS = -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = C.UTF-8
+	LC_CTYPE = C.UTF-8
+	MFLAGS = - --jobserver-fds=4,5 -j
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-sprintf-diagnosis-20261112/build/target/release/' '../src/yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-sprintf-diagnosis-20261112/build/target/release/' '../src/zjit/src/lib.rs'
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems ../src/tool/generic_erb.rb -c -tprism/.srcs.mk.time -o ../src/prism/srcs.mk ../src/prism/srcs.mk.in
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+revision.h updated
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems "../src/tool/mkdepend.rb" --root="../src" \
+	     --scope=core --output=.deps
+../src/prism/srcs.mk unchanged
+compiling ../src/main.c
+compiling ../src/dmydln.c
+generating id.h
+generating miniprelude.c
+/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems ../src/tool/gen_dummy_probes.rb ../src/probes.d > probes.dmyh
+translating probes ../src/probes.d
+id.h updated
+generating optunifs.inc
+generating insns.inc
+. /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json
+. ../src/vm_opts.h
+generating insns_info.inc
+generating optinsn.inc
+miniprelude.c updated
+compiling ../src/complex.c
+compiling ../src/concurrent_set.c
+compiling ../src/cont.c
+compiling ../src/debug.c
+compiling ../src/debug_counter.c
+compiling ../src/dln_find.c
+compiling ../src/encoding.c
+compiling ../src/enum.c
+compiling ../src/enumerator.c
+generating known_errors.inc
+compiling ../src/eval.c
+compiling ../src/file.c
+known_errors.inc updated
+compiling ../src/float_conv.c
+compiling ../src/float_dtoa.c
+compiling ../src/float_zmij.c
+compiling ../src/imemo.c
+compiling ../src/io_buffer.c
+compiling ../src/iseq.c
+compiling ../src/load.c
+compiling ../src/math.c
+compiling ../src/memory_view.c
+generating node_name.inc
+compiling ../src/node_dump.c
+generating parse.c
+copying lex.c
+compiling ../src/parser_st.c
+compiling ../src/proc.c
+compiling ../src/process.c
+compiling ../src/random.c
+compiling ../src/range.c
+compiling ../src/rational.c
+compiling ../src/re.c
+compiling ../src/regcomp.c
+compiling ../src/regenc.c
+compiling ../src/regerror.c
+compiling ../src/regexec.c
+compiling ../src/regparse.c
+compiling ../src/regsyntax.c
+compiling ../src/ruby.c
+compiling ../src/ruby_parser.c
+compiling ../src/scheduler.c
+compiling ../src/set.c
+compiling ../src/shape.c
+compiling ../src/signal.c
+compiling ../src/sprintf.c
+compiling ../src/st.c
+compiling ../src/strftime.c
+compiling ../src/struct.c
+generating id.c
+compiling ../src/transcode.c
+compiling ../src/util.c
+id.c updated
+compiling ../src/variable.c
+compiling ../src/version.c
+generating vm.inc
+generating vm_call_iseq_optimized.inc
+generating vmtc.inc
+vm_call_iseq_optimized.inc updated
+compiling ../src/vm_backtrace.c
+compiling ../src/vm_dump.c
+compiling ../src/vm_sync.c
+compiling ../src/weakmap.c
+compiling ../src/prism/api_node.c
+compiling ../src/prism/extension.c
+compiling ../src/prism_init.c
+compiling ../src/missing/explicit_bzero.c
+generating enc/trans/newline.c ...
+compiling ../src/missing/memrchr.c
+compiling ../src/missing/setproctitle.c
+compiling ../src/addr2line.c
+compiling ../src/miniinit.c
+compiling ../src/prism/arena.c
+compiling ../src/prism/bignum.c
+compiling ../src/prism/buffer.c
+compiling ../src/prism/char.c
+compiling ../src/prism/comments.c
+compiling ../src/prism/constant_pool.c
+compiling ../src/prism/diagnostic.c
+compiling ../src/prism/double.c
+compiling ../src/prism/encoding.c
+compiling ../src/prism/errors_format.c
+compiling ../src/prism/integer.c
+compiling ../src/prism/json.c
+compiling ../src/prism/line_offset_list.c
+compiling ../src/prism/list.c
+compiling ../src/prism/memchr.c
+compiling ../src/prism/node.c
+compiling ../src/prism/options.c
+compiling ../src/prism/parser.c
+compiling ../src/prism/prettyprint.c
+compiling ../src/prism/prism.c
+compiling ../src/prism/regexp.c
+compiling ../src/prism/serialize.c
+compiling ../src/prism/source.c
+compiling ../src/prism/static_literals.c
+compiling ../src/prism/string_query.c
+compiling ../src/prism/stringy.c
+compiling ../src/prism/strncasecmp.c
+compiling ../src/prism/strpbrk.c
+compiling ../src/prism/tokens.c
+compiling ../src/prism/xxh3.c
+compiling ../src/bignum.c
+compiling ../src/box.c
+compiling ../src/class.c
+compiling ../src/compar.c
+compiling ../src/compile.c
+compiling ../src/node.c
+compiling parse.c
+assembling ../src/coroutine/arm64/Context.S
+compiling ../src/enc/ascii.c
+compiling ../src/enc/us_ascii.c
+compiling ../src/enc/unicode.c
+compiling ../src/enc/utf_8.c
+compiling enc/trans/newline.c
+compiling dump_ast
+making ../src/array.rbinc
+making ../src/ast.rbinc
+making ../src/dir.rbinc
+making ../src/warning.rbinc
+making ../src/gc.rbinc
+making ../src/hash.rbinc
+making ../src/prelude.rbinc
+making ../src/io.rbinc
+making ../src/marshal.rbinc
+making ../src/numeric.rbinc
+making ../src/basic_object.rbinc
+making ../src/kernel.rbinc
+making ../src/nilclass.rbinc
+making ../src/pack.rbinc
+making ../src/pathname_builtin.rbinc
+making ../src/ractor.rbinc
+making ../src/string.rbinc
+making ../src/symbol.rbinc
+making ../src/thread_sync.rbinc
+making ../src/timev.rbinc
+making ../src/jit_hook.rbinc
+making ../src/jit_undef.rbinc
+making ../src/trace_point.rbinc
+compiling ../src/array.c
+compiling ../src/ast.c
+compiling ../src/dir.c
+compiling ../src/error.c
+compiling ../src/gc.c
+compiling ../src/hash.c
+compiling ../src/inits.c
+compiling ../src/io.c
+compiling ../src/marshal.c
+compiling ../src/numeric.c
+compiling ../src/object.c
+compiling ../src/pack.c
+compiling ../src/pathname.c
+compiling ../src/ractor.c
+compiling ../src/string.c
+compiling ../src/symbol.c
+compiling ../src/thread.c
+compiling ../src/time.c
+compiling ../src/vm.c
+compiling ../src/vm_trace.c
+linking miniruby

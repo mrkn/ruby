@@ -1,0 +1,26 @@
+{
+  "25": {
+    "count": 124352,
+    "zero_count": 31088,
+    "other_count": 93264,
+    "complete_zero_pool_repeats": 67,
+    "complete_other_pool_repeats": 174,
+    "sha256": "c2093084fbd96429fd9941b76f84c77eecd091beddc73bd69ab482a59be2cc31"
+  },
+  "50": {
+    "count": 124352,
+    "zero_count": 62176,
+    "other_count": 62176,
+    "complete_zero_pool_repeats": 134,
+    "complete_other_pool_repeats": 116,
+    "sha256": "40b65ffe985db93ca1448cea4f6e131747eea4502bc6e6e60f629223fa7dffb9"
+  },
+  "75": {
+    "count": 124352,
+    "zero_count": 93264,
+    "other_count": 31088,
+    "complete_zero_pool_repeats": 201,
+    "complete_other_pool_repeats": 58,
+    "sha256": "39d98be09574643b2d52113ee7281fdc9a76677389e616ed699f19b6ccaca354"
+  }
+}
