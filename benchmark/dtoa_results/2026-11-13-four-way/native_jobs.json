@@ -1,0 +1,15 @@
+{
+  "prelude": "require 'dtoa_benchmark'",
+  "benchmark": [
+    {
+      "name": "public_to_s",
+      "prelude": "values = DtoaBenchmark.values('mixed'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| value.to_s} }\nGC.start",
+      "script": "values.each {|value| value.to_s}"
+    },
+    {
+      "name": "bench_pr_to_s",
+      "prelude": "require '-test-/float'; Bug::Float.use_schubfach_to_s\nvalues = DtoaBenchmark.values('mixed'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| value.to_s} }\nGC.start",
+      "script": "values.each {|value| value.to_s}"
+    }
+  ]
+}

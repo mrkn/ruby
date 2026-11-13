@@ -1,0 +1,365 @@
+{
+  "prelude": "require '-test-/float'\nrequire 'dtoa_benchmark'",
+  "benchmark": [
+    {
+      "name": "dtoa_string_d01",
+      "prelude": "values = DtoaBenchmark.values('d01'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d01",
+      "prelude": "values = DtoaBenchmark.values('d01'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d01",
+      "prelude": "values = DtoaBenchmark.values('d01'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d01",
+      "prelude": "values = DtoaBenchmark.values('d01'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d02",
+      "prelude": "values = DtoaBenchmark.values('d02'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d02",
+      "prelude": "values = DtoaBenchmark.values('d02'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d02",
+      "prelude": "values = DtoaBenchmark.values('d02'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d02",
+      "prelude": "values = DtoaBenchmark.values('d02'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d03",
+      "prelude": "values = DtoaBenchmark.values('d03'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d03",
+      "prelude": "values = DtoaBenchmark.values('d03'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d03",
+      "prelude": "values = DtoaBenchmark.values('d03'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d03",
+      "prelude": "values = DtoaBenchmark.values('d03'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d04",
+      "prelude": "values = DtoaBenchmark.values('d04'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d04",
+      "prelude": "values = DtoaBenchmark.values('d04'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d04",
+      "prelude": "values = DtoaBenchmark.values('d04'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d04",
+      "prelude": "values = DtoaBenchmark.values('d04'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d05",
+      "prelude": "values = DtoaBenchmark.values('d05'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d05",
+      "prelude": "values = DtoaBenchmark.values('d05'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d05",
+      "prelude": "values = DtoaBenchmark.values('d05'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d05",
+      "prelude": "values = DtoaBenchmark.values('d05'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d06",
+      "prelude": "values = DtoaBenchmark.values('d06'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d06",
+      "prelude": "values = DtoaBenchmark.values('d06'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d06",
+      "prelude": "values = DtoaBenchmark.values('d06'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d06",
+      "prelude": "values = DtoaBenchmark.values('d06'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d07",
+      "prelude": "values = DtoaBenchmark.values('d07'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d07",
+      "prelude": "values = DtoaBenchmark.values('d07'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d07",
+      "prelude": "values = DtoaBenchmark.values('d07'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d07",
+      "prelude": "values = DtoaBenchmark.values('d07'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d08",
+      "prelude": "values = DtoaBenchmark.values('d08'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d08",
+      "prelude": "values = DtoaBenchmark.values('d08'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d08",
+      "prelude": "values = DtoaBenchmark.values('d08'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d08",
+      "prelude": "values = DtoaBenchmark.values('d08'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d09",
+      "prelude": "values = DtoaBenchmark.values('d09'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d09",
+      "prelude": "values = DtoaBenchmark.values('d09'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d09",
+      "prelude": "values = DtoaBenchmark.values('d09'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d09",
+      "prelude": "values = DtoaBenchmark.values('d09'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d10",
+      "prelude": "values = DtoaBenchmark.values('d10'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d10",
+      "prelude": "values = DtoaBenchmark.values('d10'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d10",
+      "prelude": "values = DtoaBenchmark.values('d10'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d10",
+      "prelude": "values = DtoaBenchmark.values('d10'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d11",
+      "prelude": "values = DtoaBenchmark.values('d11'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d11",
+      "prelude": "values = DtoaBenchmark.values('d11'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d11",
+      "prelude": "values = DtoaBenchmark.values('d11'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d11",
+      "prelude": "values = DtoaBenchmark.values('d11'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d12",
+      "prelude": "values = DtoaBenchmark.values('d12'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d12",
+      "prelude": "values = DtoaBenchmark.values('d12'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d12",
+      "prelude": "values = DtoaBenchmark.values('d12'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d12",
+      "prelude": "values = DtoaBenchmark.values('d12'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d13",
+      "prelude": "values = DtoaBenchmark.values('d13'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d13",
+      "prelude": "values = DtoaBenchmark.values('d13'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d13",
+      "prelude": "values = DtoaBenchmark.values('d13'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d13",
+      "prelude": "values = DtoaBenchmark.values('d13'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d14",
+      "prelude": "values = DtoaBenchmark.values('d14'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d14",
+      "prelude": "values = DtoaBenchmark.values('d14'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d14",
+      "prelude": "values = DtoaBenchmark.values('d14'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d14",
+      "prelude": "values = DtoaBenchmark.values('d14'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d15",
+      "prelude": "values = DtoaBenchmark.values('d15'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d15",
+      "prelude": "values = DtoaBenchmark.values('d15'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d15",
+      "prelude": "values = DtoaBenchmark.values('d15'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d15",
+      "prelude": "values = DtoaBenchmark.values('d15'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d16",
+      "prelude": "values = DtoaBenchmark.values('d16'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d16",
+      "prelude": "values = DtoaBenchmark.values('d16'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d16",
+      "prelude": "values = DtoaBenchmark.values('d16'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d16",
+      "prelude": "values = DtoaBenchmark.values('d16'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_d17",
+      "prelude": "values = DtoaBenchmark.values('d17'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_d17",
+      "prelude": "values = DtoaBenchmark.values('d17'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_d17",
+      "prelude": "values = DtoaBenchmark.values('d17'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_d17",
+      "prelude": "values = DtoaBenchmark.values('d17'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    },
+    {
+      "name": "dtoa_string_mixed",
+      "prelude": "values = DtoaBenchmark.values('mixed'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.dtoa_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.dtoa_to_s(value)}"
+    },
+    {
+      "name": "zmij_string_mixed",
+      "prelude": "values = DtoaBenchmark.values('mixed'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.zmij_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.zmij_to_s(value)}"
+    },
+    {
+      "name": "pr19309_string_mixed",
+      "prelude": "values = DtoaBenchmark.values('mixed'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.schubfach_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.schubfach_to_s(value)}"
+    },
+    {
+      "name": "fpconv_string_mixed",
+      "prelude": "values = DtoaBenchmark.values('mixed'); values_per_pass = operations_per_pass = values.length\n2.times { values.each {|value| Bug::Float.fpconv_to_s(value)} }\nGC.start",
+      "script": "values.each {|value| Bug::Float.fpconv_to_s(value)}"
+    }
+  ]
+}

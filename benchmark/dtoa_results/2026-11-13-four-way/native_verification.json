@@ -1,0 +1,32 @@
+{
+  "master": {
+    "ruby": "ruby 4.1.0dev (2026-11-10T15:48:51Z codex/replace-dtoa-with-zmij f1c7762d0b) +PRISM [arm64-darwin25]",
+    "values": 1700012,
+    "sha256": "ef375ac8934bd35a73e7a7d4ad45578677b105b29f7f35f769d3dc707ea931fc",
+    "zero_argument_native_receiver": true
+  },
+  "zmij": {
+    "ruby": "ruby 4.1.0dev (2026-11-13T02:42:45Z codex/replace-dtoa-with-zmij 448ed3f9e2) +PRISM [arm64-darwin25]",
+    "values": 1700012,
+    "sha256": "ef375ac8934bd35a73e7a7d4ad45578677b105b29f7f35f769d3dc707ea931fc",
+    "zero_argument_native_receiver": true
+  },
+  "pr19309": {
+    "ruby": "ruby 4.1.0dev (2026-10-12T16:25:07Z codex/pr-19309-check 3bb2186c3a) +PRISM [arm64-darwin25]",
+    "values": 1700012,
+    "sha256": "ef375ac8934bd35a73e7a7d4ad45578677b105b29f7f35f769d3dc707ea931fc",
+    "zero_argument_native_receiver": true
+  },
+  "bench_zmij": {
+    "ruby": "ruby 4.1.0dev (2026-11-13T03:06:07Z codex/dtoa-benchmark 96498cd087) +PRISM [arm64-darwin25]",
+    "values": 1700012,
+    "sha256": "ef375ac8934bd35a73e7a7d4ad45578677b105b29f7f35f769d3dc707ea931fc",
+    "zero_argument_native_receiver": true
+  },
+  "bench_pr19309": {
+    "ruby": "ruby 4.1.0dev (2026-11-13T03:06:07Z codex/dtoa-benchmark 96498cd087) +PRISM [arm64-darwin25]",
+    "values": 1700012,
+    "sha256": "ef375ac8934bd35a73e7a7d4ad45578677b105b29f7f35f769d3dc707ea931fc",
+    "zero_argument_native_receiver": true
+  }
+}
