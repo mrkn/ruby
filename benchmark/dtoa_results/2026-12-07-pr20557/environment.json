@@ -1,0 +1,188 @@
+{
+  "recorded_utc": "2026-12-07T09:01:42.076973+00:00",
+  "cpu": "Apple M4",
+  "memory_bytes": "34359738368",
+  "cores": "10",
+  "system": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342",
+  "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=35324003)\t80%; AC attached; not charging present: true",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "python": "3.15.2",
+  "rounds": 7,
+  "target_process_cpu_seconds": 1.0,
+  "worker_sha256": "44fc0da49d750e023e01e86033eea9632f8c1b72adf0ed24a9545632908224ce",
+  "comparator_bundle_sha256": "1340754ba986b4cff6ea2c6280c45f396dda2cdefe267e4ee2fee0549044eef2",
+  "symbols": "0000000000000590 T _Init_pr20557\n0000000000000588 T _ruby_abi_version",
+  "inputs": {
+    "d01": {
+      "count": 100000,
+      "sha256": "d0fe4eaadf44efddddda65d8483e2ba05f82dbbb865d31a0244a183e6a4ef475"
+    },
+    "d02": {
+      "count": 100000,
+      "sha256": "195f2b53dd14df45c3e9f3a9d1366253fe8cec55feed37a1fdd10e6a980542c7"
+    },
+    "d03": {
+      "count": 100000,
+      "sha256": "bff9cbb9480fb9f35d4b637a64171ecbef949960fcbe754e14420cb7a61af9ef"
+    },
+    "d04": {
+      "count": 100000,
+      "sha256": "c97a9f9c147a5cf8460cb3d35ea6799d3666e5bb0bcb24e1ac5e0abf2830ce01"
+    },
+    "d05": {
+      "count": 100000,
+      "sha256": "590b49254433e806880c407ad5a008e12df7a6d5979161d62aef821739aa8c27"
+    },
+    "d06": {
+      "count": 100000,
+      "sha256": "d1eebff47967d820a3dc067dc6d9d6da2386a42ab568b304879b107fbdb713d1"
+    },
+    "d07": {
+      "count": 100000,
+      "sha256": "2f281458ec6e7ede0dbabd27eb3b12820ce6a585c52b0799134c276b7fce58ca"
+    },
+    "d08": {
+      "count": 100000,
+      "sha256": "58da3ce88ee7b3142cf14b470aa4d805430bdec4fc4e2a0fd3831e1062f7b1ef"
+    },
+    "d09": {
+      "count": 100000,
+      "sha256": "923bcad4fffef6184dd42c020e4f9af43050052f812ed0e34dc7822c8e66432c"
+    },
+    "d10": {
+      "count": 100000,
+      "sha256": "42420498deabbe38e51a833acb22b4f1b80611081314937ac496e0db7e3e082c"
+    },
+    "d11": {
+      "count": 100000,
+      "sha256": "0b909fc87099e1be17af9d7953f02b12fe84bb4f051079cd5efd1c50f5a22815"
+    },
+    "d12": {
+      "count": 100000,
+      "sha256": "5f71a00e3627b191a301f3c1d8c3b57425ca05c7b4d969aac6a1062f89064353"
+    },
+    "d13": {
+      "count": 100000,
+      "sha256": "4cbf205c98598ba38110205c94742f1f41dd95ccd84a85d3059a300694c27c46"
+    },
+    "d14": {
+      "count": 100000,
+      "sha256": "c453f1db1ae3d0959761725b0c6eb0c5a3f56ae3be7b01354bae32b72a0640e8"
+    },
+    "d15": {
+      "count": 100000,
+      "sha256": "490429227a85081a55cf1550b1ee2eebbee82b6fe9aeaaa7dc9b745d10fc9912"
+    },
+    "d16": {
+      "count": 100000,
+      "sha256": "8946c62ed3d0a2458178d592b2b17ba98c24bd33f2745cccf282623e066747da"
+    },
+    "d17": {
+      "count": 100000,
+      "sha256": "dca4af3572afe094a20fed94015127f18ef97c883b270143606aa389689de8f2"
+    },
+    "mixed": {
+      "count": 1700000,
+      "sha256": "3fa1219dde197cc36813b7fca78ddc7b6ef2c8a3a8fb901a4649e936abef1e3b"
+    },
+    "precision": {
+      "count": 1000,
+      "sha256": "d7124640b7bda939174f4cffab5c948173a34daa1826ae439760683bae3aa1e6"
+    },
+    "typical": {
+      "count": 1000,
+      "sha256": "7550d8c4537706e1383b08a98128590ff9ea2f13d087a90921acbbb1f5c22d69"
+    },
+    "wide": {
+      "count": 1000,
+      "sha256": "d7124640b7bda939174f4cffab5c948173a34daa1826ae439760683bae3aa1e6"
+    },
+    "marshal": {
+      "count": 10000,
+      "sha256": "5f519f4cb063455188581a0f2de3ab94a85d88e432683de8ff65d8e5d5100f22"
+    },
+    "marshal.dump": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+    "parsing": {
+      "decimal17.bits": "f1dace30205e651e80719e011557c0f5c0b9428084f79d678d907e426955cea1",
+      "decimal17.txt": "5c18c64ca6b9509f6ee9877f166cb049de05aadf444be551859a46a03c298a7e",
+      "formats.json": "caeab6210fc974fdda3bc42c153a814db6a82376fd6ac775675abe45ea1551b7",
+      "halfway.bits": "c7bbcf17fff60f199b9ecc314dea15cfab6e46cb199cc8cd7af14164ea34f996",
+      "halfway.txt": "ae740efe612cb152bf27b7642d0c0f6e3ae0bbfec9f1dfaae43bdf83319fcbda",
+      "hex.bits": "f1dace30205e651e80719e011557c0f5c0b9428084f79d678d907e426955cea1",
+      "hex.txt": "ed9309f399298a16b2f7b38cabe91085f5d40ee45822b9822d0902ed524b16d8"
+    }
+  },
+  "builds": {
+    "bench": {
+      "revision": "a671341522f7d57f23d274a300c4db1580fd485a",
+      "ruby_sha256": "e43464f3b268805284679dff75d7ed3c3123d84b7d46e1ef46a37f72bd0a4016",
+      "config": [
+        "ruby 4.1.0dev (2026-12-07T18:01:38Z codex/dtoa-benchmark a671341522) +PRISM [arm64-darwin25]",
+        "3.2.0",
+        [
+          "clang -std=c99",
+          "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+          "-O3 -fno-fast-math",
+          " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--disable-dtrace' '--with-openssl-dir=/opt/homebrew/opt/openssl@3' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp' 'CC=clang -std=c99' 'ac_cv_prog_cc_c23=no' 'ac_cv_prog_cc_c11=no'"
+        ]
+      ]
+    },
+    "master": {
+      "revision": "511e1841c83e9a933b1086c3d0608bb44157a27d",
+      "ruby_sha256": "955df63a997c3879f6b5c9f1618869ca6b89bd4231382abcdca3b128c3483fcb",
+      "config": [
+        "ruby 4.1.0dev (2026-12-07T16:27:32Z HEAD 511e1841c8) +PRISM [arm64-darwin25]",
+        "3.2.0",
+        [
+          "clang -std=c99",
+          "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+          "-O3 -fno-fast-math",
+          " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--disable-dtrace' '--with-openssl-dir=/opt/homebrew/opt/openssl@3' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp' 'CC=clang -std=c99' 'ac_cv_prog_cc_c23=no' 'ac_cv_prog_cc_c11=no'"
+        ]
+      ]
+    },
+    "zmij": {
+      "revision": "416a65c3b86d5b66b9c8a6dbc38fe03b61c72f1d",
+      "ruby_sha256": "593db050afa8300672e747f581e8341e948375080d2cf2a17c0bb1f47d4d25a6",
+      "config": [
+        "ruby 4.1.0dev (2026-12-07T17:05:09Z HEAD 416a65c3b8) +PRISM [arm64-darwin25]",
+        "3.2.0",
+        [
+          "clang -std=c99",
+          "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+          "-O3 -fno-fast-math",
+          " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--disable-dtrace' '--with-openssl-dir=/opt/homebrew/opt/openssl@3' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp' 'CC=clang -std=c99' 'ac_cv_prog_cc_c23=no' 'ac_cv_prog_cc_c11=no'"
+        ]
+      ]
+    },
+    "pr20557": {
+      "revision": "511e1841c83e9a933b1086c3d0608bb44157a27d",
+      "ruby_sha256": "3cbd849929f46744e902fc14b91a5b06f9263ef815742a68a715f685dde609c7",
+      "config": [
+        "ruby 4.1.0dev (2026-12-07T16:27:32Z HEAD 511e1841c8) +PRISM [arm64-darwin25]",
+        "3.2.0",
+        [
+          "clang -std=c99",
+          "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+          "-O3 -fno-fast-math",
+          " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--disable-dtrace' '--with-openssl-dir=/opt/homebrew/opt/openssl@3' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp' 'CC=clang -std=c99' 'ac_cv_prog_cc_c23=no' 'ac_cv_prog_cc_c11=no'"
+        ]
+      ],
+      "index": {
+        "LEGAL": "9628b3468391beed51808fbcc688de81a2307787625a19063ac54179b1951ba8",
+        "fpfmt.c": "4fd8fea675d0f557a7b561bd65860591e2b7522debeb5ae95ea9979231a426ee",
+        "fpfmt_pow10.h": "38af1a0083ec4ebf04cb48ff8a88b07760a9cc7afb2894dd6b5198bdd30e430a",
+        "internal/util.h": "bd91ccb50a7557d87dc60c44e2752499e933a37b1db237b608bda2a626883cf7",
+        "marshal.c": "e8aaebcf54f205e4dfffc2363394a279e362f78b880f5de5dc645d89ea063add",
+        "missing/dtoa.c": null,
+        "numeric.c": "1a2bbc2dada3c8d18551abe2ee8c8e0832d818e28f0d8b6c461862ba8ca8b8d3",
+        "test/ruby/test_float.rb": "7f82f92fb53eacc681dde890a6d48253d752b94e81936df1f0ae9904d5d5c604",
+        "test/ruby/test_sprintf.rb": "cf3e173f59c94a6ffb68a0ac84c18a816fc8295a84982fecb6251f325507e074",
+        "tool/gen-fpfmt-pow10.rb": "68080e1d3b45fd30f00f2a9c7a851d6ec4f9842b5c9a087328ccfa0e98df4e1a",
+        "util.c": "046ded56d5321019145cb0dcbee6c69a7f3687c9539f2bf9a1f6c2b37f6fb59d",
+        "vsnprintf.c": "f3ebabd3fb4e4cd997e1dd320965ce49e9ecdaabf8d011d7b874e725a440d726"
+      },
+      "upstream_pr": "8dfcb44c7ccfd89d41108b6b91f62524966655c9"
+    }
+  }
+}

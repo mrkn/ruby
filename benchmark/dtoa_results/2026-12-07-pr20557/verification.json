@@ -1,0 +1,398 @@
+{
+  "bench": {
+    "before": {
+      "dtoa_to_s": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+      "zmij_to_s": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+      "schubfach_to_s": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+      "fpconv_to_s": "205d8bf9896213e29674ac07dadb6914b675589b3b6668188c1ed4766288f00c"
+    },
+    "after": {
+      "dtoa_to_s": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+      "zmij_to_s": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+      "schubfach_to_s": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+      "fpconv_to_s": "205d8bf9896213e29674ac07dadb6914b675589b3b6668188c1ed4766288f00c"
+    },
+    "shortest_verified": 1700000,
+    "allocations_per_1000": 1000,
+    "precision": [
+      {
+        "mode": 2,
+        "n": 0,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 2,
+        "n": 6,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 2,
+        "n": 17,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 2,
+        "n": 18,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 2,
+        "n": 19,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 2,
+        "n": 50,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 2,
+        "n": 200,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 2,
+        "n": 1000,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 3,
+        "n": 0,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 3,
+        "n": 6,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 3,
+        "n": 17,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 3,
+        "n": 18,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 3,
+        "n": 19,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 3,
+        "n": 50,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 3,
+        "n": 200,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      },
+      {
+        "mode": 3,
+        "n": 1000,
+        "count": 1000,
+        "different": 0,
+        "equivalent": 0
+      }
+    ],
+    "parse": {
+      "decimal17": {
+        "count": 1000,
+        "mismatches": 0
+      },
+      "halfway": {
+        "count": 3000,
+        "mismatches": 0
+      },
+      "hex": {
+        "count": 1000,
+        "mismatches": 0
+      }
+    }
+  },
+  "master": {
+    "shortest_sha256": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+    "marshal_array_sha256": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+    "marshal_scalar_sha256": "df7dc69dee99f7b779be0e29a8a4f563bf0410514c32dba96e8d98068dad4190",
+    "parse": {
+      "decimal17": {
+        "count": 1000,
+        "mismatches": 0
+      },
+      "halfway": {
+        "count": 3000,
+        "mismatches": 2
+      },
+      "hex": {
+        "count": 1000,
+        "mismatches": 0
+      }
+    },
+    "formats": [
+      {
+        "pool": "wide",
+        "format": "%.16e",
+        "count": 1000,
+        "sha256": "aa0997eb1616f92aa8d5c6c31966b28bc9fffd6166cdd471fadfbb6f2450b972",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.6f",
+        "count": 1000,
+        "sha256": "9d37e0489c7af0b56d99a9feff608a79e308edeb201fd0777cd3c95e6819a5d4",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.6f",
+        "count": 1000,
+        "sha256": "7087ff9b5edf19c0bdb92d5513378083037b5984ec1436178a851ba1093948ed",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.18g",
+        "count": 1000,
+        "sha256": "a1adde13d3b9e679cfa0d5698d1983c96270a146c2e76357321ec1596bd71231",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.19g",
+        "count": 1000,
+        "sha256": "23487eed1f5c43c2a174676f621eb70ec42c190595400c230d9efdbef0d4477b",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.50g",
+        "count": 1000,
+        "sha256": "a4c6270489a64a741b1fe3e7eef418e211df1e44ea1c33f3411c64bee74a529d",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.50g",
+        "count": 1000,
+        "sha256": "dead41977b151781553541d81f9138e208f51d115b7f42b5e530ebb248988d17",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.1000f",
+        "count": 1000,
+        "sha256": "d21570e52ebbf0e0dd7e671bb37425ef14cf676d7b9691bbb16d3b4794525f81",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.13a",
+        "count": 1000,
+        "sha256": "43621973b1c2128543b113330a689c435f8d9c4e8c315783cd67a342d5f23e80",
+        "different_from_python": null
+      }
+    ]
+  },
+  "zmij": {
+    "shortest_sha256": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+    "marshal_array_sha256": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+    "marshal_scalar_sha256": "df7dc69dee99f7b779be0e29a8a4f563bf0410514c32dba96e8d98068dad4190",
+    "parse": {
+      "decimal17": {
+        "count": 1000,
+        "mismatches": 0
+      },
+      "halfway": {
+        "count": 3000,
+        "mismatches": 2
+      },
+      "hex": {
+        "count": 1000,
+        "mismatches": 0
+      }
+    },
+    "formats": [
+      {
+        "pool": "wide",
+        "format": "%.16e",
+        "count": 1000,
+        "sha256": "aa0997eb1616f92aa8d5c6c31966b28bc9fffd6166cdd471fadfbb6f2450b972",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.6f",
+        "count": 1000,
+        "sha256": "9d37e0489c7af0b56d99a9feff608a79e308edeb201fd0777cd3c95e6819a5d4",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.6f",
+        "count": 1000,
+        "sha256": "7087ff9b5edf19c0bdb92d5513378083037b5984ec1436178a851ba1093948ed",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.18g",
+        "count": 1000,
+        "sha256": "a1adde13d3b9e679cfa0d5698d1983c96270a146c2e76357321ec1596bd71231",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.19g",
+        "count": 1000,
+        "sha256": "23487eed1f5c43c2a174676f621eb70ec42c190595400c230d9efdbef0d4477b",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.50g",
+        "count": 1000,
+        "sha256": "a4c6270489a64a741b1fe3e7eef418e211df1e44ea1c33f3411c64bee74a529d",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.50g",
+        "count": 1000,
+        "sha256": "dead41977b151781553541d81f9138e208f51d115b7f42b5e530ebb248988d17",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.1000f",
+        "count": 1000,
+        "sha256": "d21570e52ebbf0e0dd7e671bb37425ef14cf676d7b9691bbb16d3b4794525f81",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.13a",
+        "count": 1000,
+        "sha256": "43621973b1c2128543b113330a689c435f8d9c4e8c315783cd67a342d5f23e80",
+        "different_from_python": null
+      }
+    ]
+  },
+  "pr20557": {
+    "shortest_sha256": "bbb293a4a4376181126c1515111318f0baa131965ec2662fc954e6821de8366f",
+    "marshal_array_sha256": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+    "marshal_scalar_sha256": "df7dc69dee99f7b779be0e29a8a4f563bf0410514c32dba96e8d98068dad4190",
+    "parse": {
+      "decimal17": {
+        "count": 1000,
+        "mismatches": 0
+      },
+      "halfway": {
+        "count": 3000,
+        "mismatches": 0
+      },
+      "hex": {
+        "count": 1000,
+        "mismatches": 0
+      }
+    },
+    "formats": [
+      {
+        "pool": "wide",
+        "format": "%.16e",
+        "count": 1000,
+        "sha256": "aa0997eb1616f92aa8d5c6c31966b28bc9fffd6166cdd471fadfbb6f2450b972",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.6f",
+        "count": 1000,
+        "sha256": "9d37e0489c7af0b56d99a9feff608a79e308edeb201fd0777cd3c95e6819a5d4",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.6f",
+        "count": 1000,
+        "sha256": "7087ff9b5edf19c0bdb92d5513378083037b5984ec1436178a851ba1093948ed",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.18g",
+        "count": 1000,
+        "sha256": "a1adde13d3b9e679cfa0d5698d1983c96270a146c2e76357321ec1596bd71231",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.19g",
+        "count": 1000,
+        "sha256": "23487eed1f5c43c2a174676f621eb70ec42c190595400c230d9efdbef0d4477b",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.50g",
+        "count": 1000,
+        "sha256": "a4c6270489a64a741b1fe3e7eef418e211df1e44ea1c33f3411c64bee74a529d",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.50g",
+        "count": 1000,
+        "sha256": "dead41977b151781553541d81f9138e208f51d115b7f42b5e530ebb248988d17",
+        "different_from_python": 0
+      },
+      {
+        "pool": "wide",
+        "format": "%.1000f",
+        "count": 1000,
+        "sha256": "d21570e52ebbf0e0dd7e671bb37425ef14cf676d7b9691bbb16d3b4794525f81",
+        "different_from_python": 0
+      },
+      {
+        "pool": "typical",
+        "format": "%.13a",
+        "count": 1000,
+        "sha256": "86b6fb935b895fb26c43e48bef1bb78ab0e62e47d08206ea05e74829ce0a875e",
+        "different_from_python": null
+      }
+    ]
+  }
+}
