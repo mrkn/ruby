@@ -30,6 +30,7 @@ Sources:
   unit renames its entry points to coexist with Ruby. Its parser is not wired
   into this branch's Ruby input conversion.
 * fpconv: `ruby/json@v3.1.0`, `ext/json/ext/vendor/fpconv.c`, unmodified, BSL-1.0.
+  The copy bundled with json.gem 3.2.0 is byte-identical.
   The matched comparison calls its `grisu2` digit generator and writes those
   digits directly in Ruby notation; it does not call the JSON serializer.
 * Dataset procedure: [fmtlib/dtoa-benchmark](https://github.com/fmtlib/dtoa-benchmark/blob/5c3e325f9b100d4207fbee105fbd704588dcd87e/src/benchmark.cc),

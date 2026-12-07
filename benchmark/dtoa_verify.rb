@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 require '-test-/float'
 require 'dtoa_benchmark'
-require 'json'
+DtoaBenchmark.check_json_version
 
 counts = Hash.new(0)
 verify = lambda do |values|
@@ -22,7 +22,6 @@ verify = lambda do |values|
     end
   end
 end
-raise "expected json.gem 3.1.0" unless JSON::VERSION == '3.1.0'
 values = [0.0, -0.0, Float::MIN, Float::MAX, 0.0.next_float, Float::MIN.prev_float,
           0.1, 1.0 / 3, 2.675, 5.015, 5.025, 1e23]
 (-323..308).each do |exponent|

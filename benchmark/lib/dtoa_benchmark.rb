@@ -6,6 +6,13 @@ module DtoaBenchmark
     File.expand_path('../../build-benchmark/dtoa-data', __dir__)
   }
 
+  def self.check_json_version
+    require 'json'
+    return if %w[3.1.0 3.2.0].include?(JSON::VERSION)
+
+    raise "untested json.gem #{JSON::VERSION} for the fpconv comparison"
+  end
+
   def self.packed(name)
     File.binread(File.join(DATA_DIR, "#{name}.bin"))
   end
