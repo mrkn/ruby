@@ -1,0 +1,2 @@
+pr20557.o: $(srcdir)/vendor/fpfmt.c $(srcdir)/vendor/fpfmt_pow10.h
+pr20557.o: $(srcdir)/vendor/parse_hex_float.inc $(srcdir)/matched.h
