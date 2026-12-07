@@ -51,7 +51,7 @@ class BenchmarkDriver::Output::DtoaJson
       'context' => @context.name,
       'command' => @context.executable.command,
       'datasets_per_second' => rate,
-      'all_datasets_per_second' => result.all_values.fetch(metric),
+      'all_datasets_per_second' => result.all_values ? result.all_values.fetch(metric) : [rate],
       'duration_seconds' => result.duration,
       'loop_count' => result.loop_count,
     }
