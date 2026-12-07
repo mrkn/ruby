@@ -16,13 +16,19 @@ def generate(directory, api_data):
     }
     expected = {"decimal17": wide, "hex": wide, "halfway": []}
     with localcontext() as ctx:
-        ctx.prec = 256
+        # A midpoint next to zero needs over 750 significant decimal digits.
+        ctx.prec = 2048
         for v in typical:
+            if v == 0.0:
+                v = 0.0  # Both signed zeros approach the positive subnormal here.
             hi = math.nextafter(v, math.inf)
             mid = (Decimal.from_float(v) + Decimal.from_float(hi)) / 2
             delta = Decimal(1).scaleb(mid.as_tuple().exponent - 60)
-            for literal, rounded in [(mid - delta, v), (mid, float(mid)), (mid + delta, hi)]:
-                strings["halfway"].append(format(literal, "f"))
+            tie = hi if struct.unpack(">Q", struct.pack(">d", v))[0] & 1 else v
+            for literal, rounded in [(mid - delta, v), (mid, tie), (mid + delta, hi)]:
+                text = format(literal, "f")
+                assert struct.pack(">d", float(text)) == struct.pack(">d", rounded)
+                strings["halfway"].append(text)
                 expected["halfway"].append(rounded)
     for name, rows in strings.items():
         (directory / (name + ".txt")).write_text("\n".join(rows) + "\n", encoding="ascii")
