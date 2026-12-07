@@ -1081,6 +1081,7 @@ diff(Bigint *a, Bigint *b)
     return c;
 }
 
+#ifndef RUBY_BINARY64
 static double
 ulp(double x_)
 {
@@ -1183,6 +1184,8 @@ ret_d:
 #endif
     return dval(d);
 }
+
+#endif /* !RUBY_BINARY64 */
 
 static Bigint *
 d2b(double d_, int *e, int *bits)
@@ -1322,6 +1325,7 @@ d2b(double d_, int *e, int *bits)
 #undef d0
 #undef d1
 
+#ifndef RUBY_BINARY64
 static double
 ratio(Bigint *a, Bigint *b)
 {
@@ -1357,6 +1361,7 @@ ratio(Bigint *a, Bigint *b)
 #endif
     return dval(da) / dval(db);
 }
+#endif /* !RUBY_BINARY64 */
 
 static const double
 tens[] = {
@@ -1475,6 +1480,117 @@ hexnan(double *rvp, const char **sp)
 #endif /*No_Hex_NaN*/
 #endif /* INFNAN_CHECK */
 
+#ifdef RUBY_BINARY64
+/* For at most DBL_DIG digits and |e| <= Ten_pmax, n and 10**|e|
+ * are exact doubles. A single multiply or divide gives one of the two
+ * adjacent candidates in every rounding mode. Check its signed error in
+ * integer units. Its magnitude is less than one spacing (at most 5**22
+ * or 2**49 units), so the low 64 bits determine it, even when the two
+ * products before subtraction need more than 64 bits. */
+NO_SANITIZE("unsigned-integer-overflow", static double short_decimal(double n, int e));
+static double
+short_decimal(double n, int e)
+{
+    int k = e < 0 ? -e : e;
+    double factor = tens[k];
+    double candidate = e < 0 ? n / factor : n * factor;
+    uint64_t bits = binary64_bits(candidate);
+    int unit = binary64_exponent(bits);
+    uint64_t m = binary64_significand(bits);
+    uint64_t factor_bits = binary64_bits(factor);
+    uint64_t five = binary64_significand(factor_bits) >> (k - binary64_exponent(factor_bits));
+    uint64_t error, spacing;
+
+    if (e < 0) {
+        /* n / 10**k: compare n * 2**(-k-unit) with m * 5**k. */
+        unsigned int shift = (unsigned int)(-k - unit);
+        error = (shift < 64 ? (uint64_t)n << shift : 0) - m * five;
+        spacing = five;
+    }
+    else {
+        /* n * 10**k: compare n * 5**k with m * 2**(unit-k). */
+        if (unit <= k) return candidate;
+        spacing = UINT64_C(1) << (unit - k);
+        error = (uint64_t)n * five - m * spacing;
+    }
+    int below = (int)(error >> 63);
+    if (below) error = 0 - error;
+    error <<= 1;
+    if (below && m == BINARY64_IMPLICIT) error <<= 1;
+    if (error > spacing || (error == spacing && (bits & 1))) {
+        bits = below ? bits - 1 : bits + 1;
+    }
+    return binary64_from_bits(bits);
+}
+
+static int
+binary64_hex_digit(unsigned char c)
+{
+    int d = ruby_digit36_to_number_table[c];
+    return d < 16 ? d : -1;
+}
+
+/* Keep the first hex digit that crosses binary64 precision. The old reader
+ * rounded each addition to the significand separately. Any following digit
+ * is less than half a unit in its last place and cannot affect that sum. */
+static double
+binary64_read_hex(const char *s, const char **end)
+{
+    uint64_t m = 0;
+    int64_t scale = 0, exponent = 0;
+    int digit, negative_exp;
+
+    if (binary64_hex_digit(*s) < 0 && *s != '.') goto invalid;
+    while ((digit = binary64_hex_digit(*s)) >= 0) {
+        if (m < 2 * BINARY64_IMPLICIT) m = m * 16 + digit;
+        else scale += 4;
+        s++;
+    }
+    if (*s == '.') {
+        s++;
+        while ((digit = binary64_hex_digit(*s)) >= 0) {
+            if (m < 2 * BINARY64_IMPLICIT) {
+                m = m * 16 + digit;
+                scale -= 4;
+            }
+            s++;
+        }
+    }
+    if (*s == 'p' || *s == 'P') {
+        s++;
+        negative_exp = *s == '-';
+        if (negative_exp || *s == '+') s++;
+        if (!ISDIGIT(*s)) goto invalid;
+        do {
+            int n = *s++ - '0';
+            if (exponent <= (INT64_MAX - n) / 10) exponent = exponent * 10 + n;
+            else exponent = INT64_MAX;
+        } while (ISDIGIT(*s));
+        if (negative_exp) exponent = -exponent;
+    }
+    *end = s;
+    if (!m) return 0.0;
+    if (m >= 2 * BINARY64_IMPLICIT) {
+        int shift = 11 - (int)nlz_int64(m);
+        m = binary64_rshift(m, (unsigned)shift);
+        scale += shift;
+    }
+    /* Clamp before adding an arbitrarily large explicit exponent. */
+    uint64_t bits;
+    if (exponent > 1023 - scale) bits = BINARY64_INFINITY;
+    else if (exponent < -1138 - scale) bits = 0;
+    else bits = binary64_scaled(m, scale + exponent);
+#if defined(math_errhandling) && defined(MATH_ERRNO)
+    if ((math_errhandling & MATH_ERRNO) && (bits == 0 || bits == BINARY64_INFINITY)) errno = ERANGE;
+#endif
+    return binary64_from_bits(bits);
+
+  invalid:
+    *end = NULL;
+    return 0.0;
+}
+#endif
+
 NO_SANITIZE("unsigned-integer-overflow", double strtod(const char *s00, char **se));
 double
 strtod(const char *s00, char **se)
@@ -1485,8 +1601,11 @@ strtod(const char *s00, char **se)
     int bb2, bb5, bbe, bd2, bd5, bbbits, bs2, c, dsign,
          e, e1, esign, i, j, k, nd, nd0, nf, nz, nz0, sign;
     const char *s, *s0, *s1;
+#ifndef RUBY_BINARY64
     double aadj, adj;
-    double_u aadj1, rv, rv0;
+    double_u aadj1;
+#endif
+    double_u rv, rv0;
     Long L;
     ULong y, z;
     Bigint *bb, *bb1, *bd, *bd0, *bs, *delta;
@@ -1527,6 +1646,10 @@ strtod(const char *s00, char **se)
 break2:
     if (*s == '0') {
 	if (s[1] == 'x' || s[1] == 'X') {
+#ifdef RUBY_BINARY64
+            dval(rv) = binary64_read_hex(s + 2, &s);
+            if (!s) goto ret0;
+#else
 	    s0 = ++s;
 	    adj = 0;
 	    aadj = 1.0;
@@ -1584,6 +1707,7 @@ break2:
 		nd0 += nd * dsign;
 	    }
 	    dval(rv) = ldexp(adj, nd0);
+#endif
 	    goto ret;
 	}
         nz0 = 1;
@@ -1674,8 +1798,9 @@ dig_done:
             if (c > '0' && c <= '9') {
                 L = c - '0';
                 s1 = s;
-                while ((c = *++s) >= '0' && c <= '9')
-                    L = 10*L + c - '0';
+                while ((c = *++s) >= '0' && c <= '9') {
+                    if (L < 19999) L = 10*L + c - '0';
+                }
                 if (s - s1 > 8 || L > 19999)
                     /* Avoid confusion from exponents
                      * so large that e might overflow.
@@ -1727,6 +1852,17 @@ ret0:
         }
         goto ret;
     }
+#ifdef RUBY_BINARY64
+    /* Entirely outside the two boundary decades; no candidate is needed. */
+    int64_t decpt = (int64_t)e - nf + nd;
+    if (decpt > DBL_MAX_10_EXP + 1 || decpt < -323) {
+        dval(rv) = decpt > 0 ? HUGE_VAL : 0.0;
+#ifndef NO_ERRNO
+        errno = ERANGE;
+#endif
+        goto ret;
+    }
+#endif
     e1 = e -= nf;
 
     /* Now we have nd0 digits, starting at s0, followed by a
@@ -1746,6 +1882,17 @@ ret0:
         dval(rv) = tens[k - 9] * dval(rv) + z;
     }
     bd0 = bb = bd = bs = delta = 0;
+#ifdef RUBY_BINARY64
+    if (nd <= DBL_DIG && e >= -Ten_pmax && e <= Ten_pmax + DBL_DIG - nd) {
+        if (e > Ten_pmax) {
+            /* The first product still has at most DBL_DIG decimal digits. */
+            dval(rv) *= tens[e - Ten_pmax];
+            e = Ten_pmax;
+        }
+        if (e) dval(rv) = short_decimal(dval(rv), e);
+        goto ret;
+    }
+#else
     if (nd <= DBL_DIG
 #ifndef RND_PRODQUOT
 #ifndef Honor_FLT_ROUNDS
@@ -1816,6 +1963,7 @@ vax_ovfl_check:
         }
 #endif
     }
+#endif /* RUBY_BINARY64 */
     e1 += nd - k;
 
 #ifdef IEEE_Arith
@@ -1828,6 +1976,9 @@ vax_ovfl_check:
     scale = 0;
 #endif
 #ifdef Honor_FLT_ROUNDS
+#ifdef RUBY_BINARY64
+    rounding = 1;
+#else
     if ((rounding = Flt_Rounds) >= 2) {
         if (sign)
             rounding = rounding == 2 ? 0 : 2;
@@ -1835,6 +1986,7 @@ vax_ovfl_check:
             if (rounding != 2)
                 rounding = 0;
     }
+#endif
 #endif
 #endif /*IEEE_Arith*/
 
@@ -1846,6 +1998,10 @@ vax_ovfl_check:
         if (e1 &= ~15) {
             if (e1 > DBL_MAX_10_EXP) {
 ovfl:
+#ifdef RUBY_BINARY64
+                dval(rv) = DBL_MAX;
+                goto refine;
+#else
 #ifndef NO_ERRNO
                 errno = ERANGE;
 #endif
@@ -1878,6 +2034,7 @@ ovfl:
                 if (bd0)
                     goto retfree;
                 goto ret;
+#endif /* RUBY_BINARY64 */
             }
             e1 >>= 4;
             for (j = 0; e1 > 1; j++, e1 >>= 1)
@@ -1938,6 +2095,13 @@ ovfl:
 #endif
                 if (!dval(rv)) {
 undfl:
+#ifdef RUBY_BINARY64
+#ifdef Avoid_Underflow
+                    scale = 0;
+#endif
+                    dval(rv) = binary64_from_bits(1);
+                    goto refine;
+#else
                     dval(rv) = 0.;
 #ifndef NO_ERRNO
                     errno = ERANGE;
@@ -1945,6 +2109,7 @@ undfl:
                     if (bd0)
                         goto retfree;
                     goto ret;
+#endif /* RUBY_BINARY64 */
                 }
 #ifndef Avoid_Underflow
                 word0(rv) = Tiny0;
@@ -1957,6 +2122,18 @@ undfl:
         }
     }
 
+#ifdef RUBY_BINARY64
+  refine:
+#ifdef Avoid_Underflow
+    if (scale) {
+        uint64_t b = binary64_bits(dval(rv));
+        b = binary64_scaled(binary64_significand(b), binary64_exponent(b) - scale);
+        /* d2b needs a nonzero candidate even when the answer may be zero. */
+        dval(rv) = binary64_from_bits(b ? b : 1);
+        scale = 0;
+    }
+#endif
+#endif
     /* Now the hard part -- adjusting rv to the correct value.*/
 
     /* Put digits into bd: true value = bd * 10^e */
@@ -2054,6 +2231,36 @@ undfl:
         if (!delta) goto retfree;
         dsign = delta->sign;
         delta->sign = 0;
+#ifdef RUBY_BINARY64
+        uint64_t bits = binary64_bits(dval(rv));
+        /* Above the smallest normal, the gap below a power of two is
+         * half the gap above it. bs measures half of the upper gap. */
+        if (!dsign && !(bits & (BINARY64_IMPLICIT - 1)) && bits > BINARY64_IMPLICIT) {
+            delta = lshift(delta, 1);
+            if (!delta) goto retfree;
+        }
+        i = cmp(delta, bs);
+        if (i < 0 || (i == 0 && !(bits & 1))) break;
+        bits = dsign ? bits + 1 : bits - 1;
+        dval(rv) = binary64_from_bits(bits);
+        if (!bits || bits == BINARY64_INFINITY) {
+#ifndef NO_ERRNO
+            errno = ERANGE;
+#endif
+            break;
+        }
+        if (i == 0) break; /* The even neighbor wins the tie. */
+        /* Unless the neighbor is a power of two, the gap on its far
+         * side is the same. Its far midpoint is three half-ulps away
+         * from the original candidate. */
+        if (bits & (BINARY64_IMPLICIT - 1)) {
+            bs = multadd(bs, 3, 0);
+            if (!bs) goto retfree;
+            i = cmp(delta, bs);
+            if (i < 0 || (i == 0 && !(bits & 1))) break;
+        }
+        /* Rebuild the exact comparison at the new candidate. */
+#else
         i = cmp(delta, bs);
 #ifdef Honor_FLT_ROUNDS
         if (rounding != 1) {
@@ -2398,6 +2605,7 @@ drop_down:
         }
 #endif
 cont:
+#endif /* RUBY_BINARY64 */
         Bfree(bb);
         Bfree(bd);
         Bfree(bs);

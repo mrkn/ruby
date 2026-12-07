@@ -603,6 +603,8 @@ ruby_each_words(const char *str, void (*func)(const char*, int, void*), void *ar
     }
 }
 
+#include "internal/binary64.h"
+
 #undef strtod
 #define strtod ruby_strtod
 #undef dtoa
