@@ -24,6 +24,7 @@
 #include "internal.h"
 #include "internal/array.h"
 #include "internal/bignum.h"
+#include "internal/binary64.h"
 #include "internal/class.h"
 #include "internal/encoding.h"
 #include "internal/error.h"
@@ -406,11 +407,71 @@ ruby_marshal_write_long(rb_len_t x, char *buf)
 #define MANT_BITS 8
 #endif
 
+#ifdef RUBY_BINARY64
+/* Add two nonnegative finite values. Keep guard bits and fold the discarded
+ * part into the low bit so each chunk rounds as it did in the old reader. */
+static uint64_t
+add_mantissa_chunk(uint64_t sum, uint64_t chunk)
+{
+    if (sum < chunk) {
+        uint64_t tmp = sum;
+        sum = chunk;
+        chunk = tmp;
+    }
+    if (!chunk) return sum;
+    int e = binary64_exponent(sum);
+    unsigned int shift = (unsigned int)(e - binary64_exponent(chunk));
+    uint64_t low = binary64_significand(chunk) << 3;
+    if (shift >= 64) low = 1;
+    else if (shift) low = (low >> shift) | ((low << (64 - shift)) != 0);
+    return binary64_scaled((binary64_significand(sum) << 3) + low, e - 3);
+}
+
+static double
+load_binary64_mantissa(double d, const unsigned char *buf, rb_len_t len)
+{
+    const uint64_t sign_bit = UINT64_C(1) << 63;
+    uint64_t bits = binary64_bits(d);
+    uint64_t mag = bits & ~sign_bit;
+    if (mag >= BINARY64_INFINITY) return d;
+
+    /* The decimal prefix supplies the leading 37 bits of frexp(abs(d)).
+     * With a zero prefix the old reader started with exponent and sign zero. */
+    int exponent = 0;
+    uint64_t m = binary64_significand(mag);
+    if (m) {
+        int shift = (int)nlz_int64(m) - 11;
+        exponent = binary64_exponent(mag) + 53 - shift;
+        m <<= shift;
+    }
+    uint64_t sum = binary64_scaled(m >> (53 - DECIMAL_MANT), 0);
+    int dig = 0;
+    do {
+        uint32_t chunk = 0;
+        int n = len < 4 ? (int)len : 4;
+        for (int i = 0; i < n; i++) chunk = (chunk << 8) | *buf++;
+        dig -= 8 * n;
+        sum = add_mantissa_chunk(sum, binary64_scaled(chunk, dig));
+        /* All following chunks are smaller than half an ulp of this sum. */
+        if (dig < binary64_exponent(sum)) break;
+        len -= n;
+    } while (len > 0);
+
+    m = binary64_scaled(binary64_significand(sum),
+                        binary64_exponent(sum) + exponent - DECIMAL_MANT);
+    if (mag) m |= bits & sign_bit;
+    return binary64_from_bits(m);
+}
+#endif
+
 static double
 load_mantissa(double d, const char *buf, rb_len_t len)
 {
     if (!len) return d;
     if (--len > 0 && !*buf++) {	/* binary mantissa mark */
+#ifdef RUBY_BINARY64
+        return load_binary64_mantissa(d, (const unsigned char *)buf, len);
+#else
         int e, s = d < 0, dig = 0;
         unsigned long m;
 
@@ -434,6 +495,7 @@ load_mantissa(double d, const char *buf, rb_len_t len)
         } while ((len -= MANT_BITS / 8) > 0);
         d = ldexp(d, e - DECIMAL_MANT);
         if (s) d = -d;
+#endif
     }
     return d;
 }
