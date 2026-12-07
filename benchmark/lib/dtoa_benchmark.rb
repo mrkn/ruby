@@ -6,6 +6,17 @@ module DtoaBenchmark
     File.expand_path('../../build-benchmark/dtoa-data', __dir__)
   }
 
+  # Select a zero-argument C method once, before preparing inputs and timing.
+  def self.use_float_to_s(backend)
+    if backend == :fpfmt
+      require '-test-/pr20557'
+      Bug::PR20557.use_float_to_s
+    else
+      require '-test-/float'
+      Bug::Float.use_float_to_s(backend)
+    end
+  end
+
   def self.check_json_version
     require 'json'
     return if %w[3.1.0 3.2.0].include?(JSON::VERSION)

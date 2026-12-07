@@ -28,7 +28,7 @@ Sources:
   generator, and table test are copied intact. A test-extension translation
   unit renames its entry points to coexist with Ruby. Its parser is not wired
   into this branch's Ruby input conversion.
-* fpfmt: `ruby/ruby` PR #20557 at `8dfcb44c7c`. Its digit generator is
+* fpfmt: `ruby/ruby` PR #20557 at `dfb5c582b9`, including the fast path for integer-valued Floats below 2**53. Its digit generator is
   local to the comparison extension.
 * fpconv: `ruby/json@v3.1.0`, `ext/json/ext/vendor/fpconv.c`, unmodified, BSL-1.0.
   The copy bundled with json.gem 3.2.0 is byte-identical.
@@ -120,3 +120,8 @@ The binary datasets are generated artifacts and are not committed. Set
 `RUBY_DTOA_DATA` to use another dataset directory, and `RUBY_DTOA_RESULT` to
 choose the output JSON path. Timing runs must execute sequentially on an
 otherwise quiet machine.
+
+To compare real receiver calls, load `benchmark/lib/dtoa_benchmark.rb` and
+call `DtoaBenchmark.use_float_to_s(backend)` in a fresh interpreter before
+preparing inputs. Choose `:dtoa`, `:zmij`, `:schubfach`, `:fpconv` or `:fpfmt`.
+Each selector installs a zero-argument C implementation of `Float#to_s`.

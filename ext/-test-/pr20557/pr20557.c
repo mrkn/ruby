@@ -1,4 +1,4 @@
-/* Comparison-only copy of ruby/ruby#20557, 8dfcb44c7c. */
+/* Comparison-only copy of ruby/ruby#20557, dfb5c582b9. */
 #include <errno.h>
 #include <float.h>
 #include <limits.h>
@@ -31,9 +31,22 @@ write_shortest(double value, char *buffer)
 }
 
 static VALUE
-matched_to_s(VALUE self, VALUE number)
+fpfmt_float_to_s(VALUE number)
 {
     return string_from_writer(number, write_shortest);
+}
+
+static VALUE
+matched_to_s(VALUE self, VALUE number)
+{
+    return fpfmt_float_to_s(number);
+}
+
+static VALUE
+use_float_to_s(VALUE self)
+{
+    rb_define_method(rb_cFloat, "to_s", fpfmt_float_to_s, 0);
+    return Qnil;
 }
 
 static void
@@ -99,6 +112,7 @@ Init_pr20557(void)
 {
 #if SIZEOF_DOUBLE == 8 && DBL_MANT_DIG == 53 && DBL_MAX_EXP == 1024 && FLT_RADIX == 2
     VALUE mod = rb_define_module_under(rb_define_module("Bug"), "PR20557");
+    rb_define_singleton_method(mod, "use_float_to_s", use_float_to_s, 0);
     rb_define_singleton_method(mod, "matched_to_s", matched_to_s, 1);
     rb_define_singleton_method(mod, "precision_digits", precision_digits, 3);
     rb_define_singleton_method(mod, "precision_batch", precision_batch, 3);

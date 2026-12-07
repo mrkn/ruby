@@ -72,27 +72,65 @@ convert_zmij_ruby(double value, char *buffer)
 }
 
 static VALUE
-zmij_to_s(VALUE klass, VALUE number)
+zmij_float_to_s(VALUE number)
 {
     return string_from_writer(number, convert_zmij_ruby);
 }
 
 static VALUE
-dtoa_to_s(VALUE klass, VALUE number)
+zmij_to_s(VALUE klass, VALUE number)
+{
+    return zmij_float_to_s(number);
+}
+
+static VALUE
+dtoa_float_to_s(VALUE number)
 {
     return string_from_writer(number, convert_dtoa);
 }
 
 static VALUE
-fpconv_to_s(VALUE klass, VALUE number)
+dtoa_to_s(VALUE klass, VALUE number)
+{
+    return dtoa_float_to_s(number);
+}
+
+static VALUE
+fpconv_float_to_s(VALUE number)
 {
     return string_from_writer(number, convert_fpconv_ruby);
 }
 
 static VALUE
-schubfach_to_s(VALUE klass, VALUE number)
+fpconv_to_s(VALUE klass, VALUE number)
+{
+    return fpconv_float_to_s(number);
+}
+
+static VALUE
+schubfach_float_to_s(VALUE number)
 {
     return string_from_writer(number, convert_schubfach);
+}
+
+static VALUE
+schubfach_to_s(VALUE klass, VALUE number)
+{
+    return schubfach_float_to_s(number);
+}
+
+static VALUE
+use_float_to_s(VALUE klass, VALUE backend)
+{
+    ID id = SYM2ID(backend);
+    VALUE (*method)(VALUE);
+    if (id == rb_intern("dtoa")) method = dtoa_float_to_s;
+    else if (id == rb_intern("zmij")) method = zmij_float_to_s;
+    else if (id == rb_intern("schubfach")) method = schubfach_float_to_s;
+    else if (id == rb_intern("fpconv")) method = fpconv_float_to_s;
+    else rb_raise(rb_eArgError, "unknown Float#to_s backend");
+    rb_define_method(rb_cFloat, "to_s", method, 0);
+    return Qnil;
 }
 
 static dtoa_function
@@ -209,6 +247,7 @@ dtoa_generate(VALUE klass, VALUE per_digit)
 void
 Init_dtoa_benchmark(VALUE klass)
 {
+    rb_define_singleton_method(klass, "use_float_to_s", use_float_to_s, 1);
     rb_define_singleton_method(klass, "zmij_to_s", zmij_to_s, 1);
     rb_define_singleton_method(klass, "dtoa_to_s", dtoa_to_s, 1);
     rb_define_singleton_method(klass, "fpconv_to_s", fpconv_to_s, 1);
