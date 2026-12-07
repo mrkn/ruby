@@ -1,6 +1,8 @@
 # for FreeBSD make
 nextafter.o: nextafter.c $(top_srcdir)/missing/nextafter.c
 dtoa.o: $(top_srcdir)/float_dtoa.c
+dtoa_benchmark.o: $(srcdir)/dtoa_benchmark.h $(top_srcdir)/internal/float_to_s.h
+schubfach_to_s.o: $(top_srcdir)/internal/float_to_s.h
 
 zmij_precision.o: $(top_srcdir)/missing/zmij/zmij.c $(top_srcdir)/float_zmij_precision.h
 zmij_precision.o: $(top_srcdir)/float_zmij_powers.h

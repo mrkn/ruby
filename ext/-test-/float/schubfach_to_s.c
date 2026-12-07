@@ -1,6 +1,4 @@
-/* Float#to_s from ruby/ruby PR #19309, 3bb2186c3a:numeric.c.
- * Keep its body intact apart from the function name, to compare receiver paths.
- */
+/* Receiver benchmark: PR #19309 digits with the same layout as Float#to_s. */
 #include <float.h>
 #include <math.h>
 #include <stdlib.h>
@@ -8,6 +6,7 @@
 #include "ruby.h"
 #include "internal.h"
 #include "internal/numeric.h"
+#include "internal/float_to_s.h"
 #include "internal/util.h"
 #define rb_float_shortest_digits ruby_dtoa_benchmark_shortest_digits
 #include "internal/float_conv.h"
@@ -17,11 +16,9 @@ schubfach_float_to_s(VALUE flt)
 {
     enum {decimal_mant = DBL_MANT_DIG-DBL_DIG};
     enum {float_dig = DBL_DIG+1};
-    /* a sign, digits, a point, zeros or an exponent, and a terminator */
-    char buf[1 + (float_dig + roomof(decimal_mant, CHAR_BIT)) + 1 + 10];
+    char buf[FLO_TO_S_MAX_LEN];
     char digits[float_dig + roomof(decimal_mant, CHAR_BIT) + 10];
     double value = RFLOAT_VALUE(flt);
-    char *p = buf;
     int decpt, digs;
 
     if (isinf(value)) {
@@ -32,10 +29,8 @@ schubfach_float_to_s(VALUE flt)
     else if (isnan(value))
         return rb_usascii_str_new2("NaN");
 
-    if (signbit(value)) {
-        *p++ = '-';
-        value = -value;
-    }
+    int negative = signbit(value);
+    value = fabs(value);
     if (value == 0.0) {
         digits[0] = '0';
         digs = 1;
@@ -50,65 +45,8 @@ schubfach_float_to_s(VALUE flt)
         free(d);
     }
 
-    if (decpt > 0) {
-        if (decpt < digs) {
-            memcpy(p, digits, decpt);
-            p += decpt;
-            *p++ = '.';
-            memcpy(p, digits + decpt, digs - decpt);
-            p += digs - decpt;
-        }
-        else if (decpt <= DBL_DIG) {
-            memcpy(p, digits, digs);
-            p += digs;
-            memset(p, '0', decpt - digs);
-            p += decpt - digs;
-            *p++ = '.';
-            *p++ = '0';
-        }
-        else {
-            goto exp;
-        }
-    }
-    else if (decpt > -4) {
-        *p++ = '0';
-        *p++ = '.';
-        memset(p, '0', -decpt);
-        p -= decpt;
-        memcpy(p, digits, digs);
-        p += digs;
-    }
-    else {
-        goto exp;
-    }
-    return rb_usascii_str_new(buf, p - buf);
-
-  exp:
-    *p++ = digits[0];
-    *p++ = '.';
-    if (digs > 1) {
-        memcpy(p, digits + 1, digs - 1);
-        p += digs - 1;
-    }
-    else {
-        *p++ = '0';
-    }
-    *p++ = 'e';
-    decpt--;
-    if (decpt < 0) {
-        *p++ = '-';
-        decpt = -decpt;
-    }
-    else {
-        *p++ = '+';
-    }
-    if (decpt >= 100) {
-        *p++ = (char)('0' + decpt / 100);
-        decpt %= 100;
-    }
-    *p++ = (char)('0' + decpt / 10);
-    *p++ = (char)('0' + decpt % 10);
-    return rb_usascii_str_new(buf, p - buf);
+    char *end = rb_float_format_digits(buf, digits, digs, decpt, negative);
+    return rb_usascii_str_new(buf, end - buf);
 }
 
 static VALUE

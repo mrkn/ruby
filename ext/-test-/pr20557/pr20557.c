@@ -15,10 +15,11 @@
 #define ruby_dtoa pr20557_dtoa
 #define ruby_strtod pr20557_strtod
 static int pr20557_dtoa(double, int, int, int *, int *, char *);
-static double pr20557_strtod(const char *, char **);
+RBIMPL_ATTR_MAYBE_UNUSED() static double pr20557_strtod(const char *, char **);
 #include "vendor/parse_hex_float.inc"
 #include "vendor/fpfmt.c"
-#include "matched.h"
+#undef ruby_strtod
+#include "../float/dtoa_benchmark.h"
 
 static char *
 write_shortest(double value, char *buffer)
@@ -26,7 +27,7 @@ write_shortest(double value, char *buffer)
     char digits[32];
     int decpt, sign;
     int length = pr20557_dtoa(value, 0, 0, &decpt, &sign, digits);
-    return format_digits(buffer, digits, length, decpt, sign);
+    return rb_float_format_digits(buffer, digits, length, decpt, sign);
 }
 
 static VALUE
@@ -87,7 +88,7 @@ parse(VALUE self, VALUE text)
 {
     const char *start = StringValueCStr(text);
     char *end;
-    double value = pr20557_strtod(start, &end);
+    double value = ruby_strtod(start, &end);
     if (end == start || end != start + RSTRING_LEN(text)) rb_raise(rb_eArgError, "expected a float");
     return DBL2NUM(value);
 }

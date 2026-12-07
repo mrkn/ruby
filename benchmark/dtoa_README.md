@@ -1,16 +1,15 @@
 # Float-to-decimal conversion benchmarks
 
-The comparison branch keeps Gay dtoa, Żmij, json.gem's fpconv (Grisu2), and
-PR #19309's Schubfach implementation available in one Ruby process. The
-production Float output remains the Żmij implementation on this branch.
-The replacement branch does not contain the comparison-only APIs or imports.
+The comparison branch builds Gay dtoa, Żmij, json.gem's fpconv (Grisu2),
+Schubfach (PR #19309), and fpfmt (PR #20557) in one Ruby process. Public
+`Float#to_s` uses Żmij digits and PR #20561's stack-buffer formatter. All
+five use the host Ruby's uscale parser when checking round trips.
 
-Use `benchmark/dtoa_paths.yml` to compare the actual zero-argument Float
-receivers for Żmij and PR #19309 in one interpreter. It copies the PR's
-`Float#to_s` body intact, prewarms the String heap, and times 16 input passes
-per repetition. The four-backend `benchmark/dtoa_strings.yml` remains available
-for its common one-argument method interface. That interface has different
-dispatch, unboxing and Schubfach formatting from the actual receivers.
+Use `benchmark/dtoa_paths.yml` to compare the zero-argument Float receivers
+for Żmij and Schubfach in one interpreter. Both use the same formatter.
+The benchmark prewarms the String heap and times 16 input passes per
+repetition. The matched one-argument methods below use a common dispatch
+and unboxing path for all five backends.
 The investigation and corrected public-API results are in
 [`2026-11-10-paths`](dtoa_results/2026-11-10-paths/README.ja.md).
 
@@ -29,6 +28,8 @@ Sources:
   generator, and table test are copied intact. A test-extension translation
   unit renames its entry points to coexist with Ruby. Its parser is not wired
   into this branch's Ruby input conversion.
+* fpfmt: `ruby/ruby` PR #20557 at `8dfcb44c7c`. Its digit generator is
+  local to the comparison extension.
 * fpconv: `ruby/json@v3.1.0`, `ext/json/ext/vendor/fpconv.c`, unmodified, BSL-1.0.
   The copy bundled with json.gem 3.2.0 is byte-identical.
   The matched comparison calls its `grisu2` digit generator and writes those
@@ -39,16 +40,14 @@ Sources:
   infinities are rejected and resampled. The mixed pool uses Ruby's seeded
   shuffle rather than C++ `std::shuffle`; it is generated once and shared.
 
-`benchmark/dtoa_strings.yml` uses four one-argument C methods in the same Ruby
-binary. Every method writes completed Ruby notation into a 64-byte stack
-buffer and calls `rb_usascii_str_new` once. The timed Ruby loops call literal
-method names; they do not dispatch on a backend Symbol for each value.
-Żmij applies Ruby's notation rules inside its writer without reparsing text
-into allocated digits. Gay dtoa, Grisu2 and Schubfach feed their digit output
-straight into a common buffer formatter. Gay's original digit allocation/free
-is included. There are no intermediate Ruby Strings. Ruby iteration, the
-result String allocation, its byte copy, and GC are included for all four.
-The allocation regression checks one result object per conversion.
+`benchmark/dtoa_strings.yml` exercises four one-argument C methods. Use
+`benchmark/dtoa_four_way_20261113.yml` together with `benchmark/dtoa_pr20557.yml`
+for the five-way comparison. Each method obtains the backend's significant
+digits, feeds them to the same PR #20561 formatter as public `Float#to_s`,
+and creates one US-ASCII String. All five matched methods reserve one extra
+byte beyond the formatter's 24-byte maximum for an 18th Grisu2 digit. Gay's
+digit allocation and free are included. The Ruby loops call literal method
+names and include iteration, the result allocation and GC.
 
 `benchmark/dtoa_strings_verify.rb` checks Ruby notation, US-ASCII and bitwise
 round trips, including negative zero. It requires exact agreement between Gay,

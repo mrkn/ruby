@@ -36,6 +36,27 @@ class TestFloatDtoaBenchmark < Test::Unit::TestCase
     end
   end
 
+  def test_pr20557_matches_public_float_conversion
+    begin
+      require '-test-/pr20557'
+    rescue LoadError, NotImplementedError
+      omit 'PR #20557 comparison extension unavailable'
+    end
+    values = [0.0, -0.0, 0.0.next_float, Float::MIN, -Float::MAX, 1e15.next_float,
+              1e-4, 1e-5, Float::INFINITY, -Float::INFINITY, Float::NAN]
+    values.each do |value|
+      result = Bug::PR20557.matched_to_s(value)
+      assert_equal(value.to_s, result)
+      assert_equal(Encoding::US_ASCII, result.encoding)
+    end
+    convert = ->(v) {Bug::PR20557.matched_to_s(v)}
+    2.times {allocation_count(convert)}
+    assert_equal(1000, allocation_count(convert))
+    near_midpoint = "0x1.0000000000000801p0"
+    assert_equal(1.0.next_float, Float(near_midpoint))
+    assert_equal(Float(near_midpoint), Bug::PR20557.parse(near_midpoint))
+  end
+
   def test_round_trip
     values = [0.0, -0.0, Float::MIN, Float::MAX, 0.0.next_float,
               0.1, -1.25, 2.675, 1e23]
