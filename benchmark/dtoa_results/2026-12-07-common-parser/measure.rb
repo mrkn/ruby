@@ -35,7 +35,11 @@ if %w[verify verify-grouped].include?(action)
   exit
 end
 
-raise 'expected measure' unless action == 'measure'
+modes = case action
+        when 'measure' then [0, 1, 2]
+        when 'measure-digits' then [2]
+        else raise 'expected measure or measure-digits'
+        end
 names = %w[zmij pr20557 schubfach gay fpconv]
 stages = %w[native canonical digits]
 pool_names = ['mixed'] + (1..17).map {|n| 'd%02d' % n}
@@ -48,7 +52,7 @@ File.open(File.join(output, 'samples.jsonl'), 'wx') do |file|
     ordered.each do |pool|
       data = inputs.fetch(pool)
       target = pool == 'mixed' ? 1.0 : 0.10
-      [0,1,2].rotate(round % 3).each do |mode|
+      modes.rotate(round % modes.length).each do |mode|
         variants = (mode == 2 ? (0...5).to_a : (0...3).to_a).rotate(round)
         variants.reverse! if round.odd?
         variants.each do |i|

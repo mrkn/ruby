@@ -1,0 +1,19 @@
+{
+  "mixed": {
+    "values": 1700000,
+    "fpconv_different": 3148,
+    "oracle_sha256": "ae6edc5832e6b0790c956e10e5324415b42a6e916cbcb86b6c7dcc7ae8b34f11"
+  },
+  "edges": {
+    "values": 108118,
+    "fpconv_different": 132,
+    "oracle_sha256": "1ef00ad87fe0169a143dab560d909326b2f869651171fb88f52cb204686dc040"
+  },
+  "parse": {
+    "decimal17": 1000,
+    "halfway": 3000,
+    "hex": 1000
+  },
+  "marshal_values": 10000,
+  "ruby": "ruby 4.1.0dev (2026-12-08T00:35:32Z codex/dtoa-benchmark 24b6a8f61d) +PRISM [arm64-darwin25]"
+}
