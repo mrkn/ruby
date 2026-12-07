@@ -1,0 +1,4 @@
+algorithm,digit_ns_median,grouped_ns_median,paired_grouped_vs_zmij,paired_min,paired_max
+zmij,23.414502,12.336789,1.000000,1.000000,1.000000
+pr20557,25.098922,25.728926,2.047857,1.739091,2.107449
+schubfach,25.428333,14.125070,1.141223,1.002162,1.288157

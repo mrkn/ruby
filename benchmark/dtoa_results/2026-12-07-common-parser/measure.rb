@@ -8,7 +8,7 @@ def magnitudes(path)
   File.binread(path).unpack('d*').map!(&:abs).pack('d*').freeze
 end
 
-if action == 'verify'
+if %w[verify verify-grouped].include?(action)
   require '-test-/pr20557'
   checks = {}
   %w[mixed edges].each do |name|
@@ -30,7 +30,8 @@ if action == 'verify'
   raise 'Marshal.load' unless packed == File.binread(File.join(api_dir, 'marshal.bin'))
   checks[:marshal_values] = packed.bytesize / 8
   checks[:ruby] = RUBY_DESCRIPTION
-  File.write(File.join(output, 'verification.json'), JSON.pretty_generate(checks) + "\n")
+  filename = action == 'verify' ? 'verification.json' : 'grouped-verification.json'
+  File.write(File.join(output, filename), JSON.pretty_generate(checks) + "\n")
   exit
 end
 

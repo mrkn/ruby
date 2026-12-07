@@ -67,14 +67,15 @@ zmij_precision(double v, int precision)
     const zmij_data *d = &static_data;
 ''' + z[start:stop] + '  return (decimal){dec_sig,dec_exp,-1};\n}\n')
     sources = [out/'uscale.c',out/'zmij_precision.c',here/'precision.c']
-elif sys.argv[4:]:
+elif sys.argv[4:] not in ([], ['grouped']):
     raise ValueError('unexpected build options')
 make = ['.PHONY: shortest-kernel', 'shortest-kernel:']
 objects = []
 for src in sources:
     obj = out/(src.stem+'.o')
     objects.append(str(obj))
-    make.append(f'\t$(CC) $(CFLAGS) $(XCFLAGS) $(CPPFLAGS) -URUBY_EXPORT -DNDEBUG -I{here} -I{root} -I{vendor} -c {src} -o {obj}')
+    grouped = '-DGROUPED_TRAILING_ZEROS' if sys.argv[4:] == ['grouped'] else ''
+    make.append(f'\t$(CC) $(CFLAGS) $(XCFLAGS) $(CPPFLAGS) -URUBY_EXPORT -DNDEBUG {grouped} -I{here} -I{root} -I{vendor} -c {src} -o {obj}')
 make.append('\t$(CC) -bundle -undefined dynamic_lookup ' + ' '.join(objects) + ' -o ' + str(out/(bundle+'.bundle')))
 (out/'kernel.mk').write_text('\n'.join(make)+'\n')
 subprocess.run(['make','-s','-f','GNUmakefile','-f',str(out/'kernel.mk'),'shortest-kernel'],cwd=build,check=True)

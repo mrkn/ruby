@@ -44,3 +44,20 @@ with (folder/'precision.csv').open('w') as f:
         ratios = [p[i]/z[i] for i in range(1,8)]
         w.writerow([n,*[f'{v:.6f}' for v in (statistics.median(z.values()),statistics.median(p.values()),statistics.median(ratios),min(ratios),max(ratios))]])
 print('36 precision conditions, 252 samples')
+trials = defaultdict(dict)
+for l in (folder/'normalization.jsonl').read_text().splitlines():
+    r=json.loads(l)
+    key=(r['normalization'],r['algorithm'])
+    assert 1 <= r['round'] <= 7 and r['round'] not in trials[key]
+    assert r['cpu_seconds'] >= 1.0 and r['values'] == 1700000*r['passes']
+    trials[key][r['round']]=1e9*r['cpu_seconds']/r['values']
+assert set(trials)=={(v,a) for v in ('digit','grouped') for a in implementations[:3]}
+assert all(len(x)==7 for x in trials.values())
+with (folder/'normalization.csv').open('w') as f:
+    w=csv.writer(f,lineterminator='\n')
+    w.writerow(['algorithm','digit_ns_median','grouped_ns_median','paired_grouped_vs_zmij','paired_min','paired_max'])
+    for a in implementations[:3]:
+        single, grouped = trials['digit',a],trials['grouped',a]
+        ratios = [grouped[i]/trials['grouped','zmij'][i] for i in range(1,8)]
+        w.writerow([a,*[f'{v:.6f}' for v in (statistics.median(single.values()),statistics.median(grouped.values()),statistics.median(ratios),min(ratios),max(ratios))]])
+print('6 normalization controls, 42 samples')
