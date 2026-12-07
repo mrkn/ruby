@@ -1,0 +1,56 @@
+[
+  {
+    "job": "zmij_string_mixed",
+    "specialized": true,
+    "native_calls": 128,
+    "instruction": "0004 opt_send_without_block                 <calldata!mid:zmij_to_s, argc:1, ARGS_SIMPLE>"
+  },
+  {
+    "job": "pr20557_string_mixed",
+    "specialized": true,
+    "native_calls": 128,
+    "instruction": "0004 opt_send_without_block                 <calldata!mid:matched_to_s, argc:1, ARGS_SIMPLE>"
+  },
+  {
+    "job": "pr19309_string_mixed",
+    "specialized": true,
+    "native_calls": 128,
+    "instruction": "0004 opt_send_without_block                 <calldata!mid:schubfach_to_s, argc:1, ARGS_SIMPLE>"
+  },
+  {
+    "job": "fpconv_string_mixed",
+    "specialized": true,
+    "native_calls": 128,
+    "instruction": "0004 opt_send_without_block                 <calldata!mid:fpconv_to_s, argc:1, ARGS_SIMPLE>"
+  },
+  {
+    "job": "dtoa_string_mixed",
+    "specialized": true,
+    "native_calls": 128,
+    "instruction": "0004 opt_send_without_block                 <calldata!mid:dtoa_to_s, argc:1, ARGS_SIMPLE>"
+  },
+  {
+    "job": "zmij_receiver",
+    "specialized": true,
+    "native_calls": 128,
+    "instruction": "0002 opt_send_without_block                 <calldata!mid:to_s, argc:0, ARGS_SIMPLE>"
+  },
+  {
+    "job": "zmij_receiver",
+    "specialized": false,
+    "native_calls": 128,
+    "instruction": "0002 send                                   <calldata!mid:to_s, argc:0, ARGS_SIMPLE>, nil"
+  },
+  {
+    "job": "schubfach_receiver",
+    "specialized": true,
+    "native_calls": 128,
+    "instruction": "0002 opt_send_without_block                 <calldata!mid:to_s, argc:0, ARGS_SIMPLE>"
+  },
+  {
+    "job": "schubfach_receiver",
+    "specialized": false,
+    "native_calls": 128,
+    "instruction": "0002 send                                   <calldata!mid:to_s, argc:0, ARGS_SIMPLE>, nil"
+  }
+]
