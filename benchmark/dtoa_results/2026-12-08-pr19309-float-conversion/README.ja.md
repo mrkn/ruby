@@ -1,5 +1,7 @@
 # PR #19309 の Float 変換ベンチマーク
 
+この表は旧手順の計測記録です。現在の PR 比較では GC を止め、各 PR の Marshal 実装を呼びます。[現在の計測手順](../../dtoa_pr/README.md)
+
 2026年12月8日、[PR #20557 の比較コメント](https://github.com/ruby/ruby/pull/20557#issuecomment-7487386346)と同じ14項目を Apple M4 で実行した。表の単位は **k i/s（1,000周/秒）**。1周で1,000個の値を処理するため、表の 10.000 は毎秒1,000万個に相当する。各セルは独立プロセス6回の最高値。太字はその行の最高値を示す。全試行と中央値も保存した。[全840試行](samples.csv)・[集計](summary.csv)
 
 ## 各ブランチの Ruby を使った計測
@@ -35,7 +37,7 @@
 
 ## 比較条件を揃えた5方式
 
-`911edb3bc8` のベンチマーク用ブランチから作った**同じ Ruby 実行ファイル**を5列で使用した。プロセス起動時、乱数や文字列を作る前に `DtoaBenchmark.use_float_to_s(backend)` で引数0個の C メソッドを `Float#to_s` に設定する。全列で同じ `f.to_s` を呼び、同じ PR #20561 の整形処理、同じ PR #20557 のパーサーを使う。fpfmt の整数高速化も含む。Marshal は `Float#to_s` を呼ばないため、この計測用ビルドでは起動時に Marshal の桁生成関数を同じ方式に設定した。全方式に同じ Marshal 整形処理と呼び出し側の桁バッファを使い、Gay が確保した桁列は解放する。Żmij の PR 用ブランチでは Marshal がヒープバッファ API を使う。[起動時の選択](select.rb)・[Marshal の変換関数](matched_digits.c)・[一時ビルドの作成](build-matched.py)
+`911edb3bc8` のベンチマーク用ブランチから作った**同じ Ruby 実行ファイル**を5列で使用した。プロセス起動時、乱数や文字列を作る前に `DtoaBenchmark.use_float_to_s(backend)` で引数0個の C メソッドを `Float#to_s` に設定する。全列で同じ `f.to_s` を呼び、同じ PR #20561 の整形処理、同じ PR #20557 のパーサーを使う。fpfmt の整数高速化も含む。Marshal は `Float#to_s` を呼ばないため、この計測用ビルドでは起動時に Marshal の桁生成関数を同じ方式に設定した。全方式に同じ Marshal 整形処理と呼び出し側の桁バッファを使い、Gay が確保した桁列は解放する。Żmij の PR 用ブランチでは Marshal がヒープバッファ API を使う。[起動時の選択](select.rb)
 
 | 項目 | Gay | Schubfach | fpfmt #20557 | fpconv | Żmij |
 |---|---:|---:|---:|---:|---:|
@@ -74,20 +76,4 @@
 - macOS 26.7.3 arm64、AC電源、Apple Clang 21.0.0、`-O3 -fno-fast-math`。全ビルドで YJIT と ZJIT を無効にし、起動した各バイナリの JIT 状態を検証した。各バイナリの SHA-256 は検証結果にある。#18373 の古い configure は SDK にある macOS 27 用の `pipe2` を検出するため、`ac_cv_func_pipe2=no` を指定し、macOS 26 で利用可能な `pipe` を使った。
 - Ruby 本体指定の [benchmark_driver v0.16.3](https://github.com/benchmark-driver/benchmark-driver/tree/v0.16.3) の標準 ips runner に `--repeat-count 6 --repeat-result best` を渡した。各表の先頭の Ruby で項目ごとに目標3秒の反復数を校正し、残りの列にも同じ反復数を使った。各プロセスで入力を準備し、単調時計で測った経過時間から空の外側ループの時間を差し引く。2つの表も各試行も順番に実行した。
 
-macOS arm64 で次の手順を使える。`repo` は上表のコミットと `911edb3bc8` を持つローカルの Ruby リポジトリ、`suite` はこのディレクトリの絶対パスを指定する。コメントの版を参照するには、固定した SHA を ruby/ruby から取得する。作業先は空のディレクトリを指定する。
-
-```sh
-work=$(mktemp -d)
-export BASERUBY=/path/to/ruby-4.0.5/bin/ruby
-git -C "$repo" fetch --no-tags https://github.com/ruby/ruby.git \
-    97502a2f837460d1fcfe17e642fd3a50916ae40f \
-    f4e0139b758c4fe67ef4cd20e1fc1c00ef6515ce \
-    dfb5c582b9cdb176179fe5e88989b429a4646c94
-sh "$suite/build-native.sh" "$repo" "$work"
-python3 "$suite/build-matched.py" "$repo" "$work"
-"$BASERUBY" "$suite/run.rb" "$work" /path/to/benchmark-driver-0.16.3/exe/benchmark-driver
-```
-
-混合170万値の追加計測には、同じビルドディレクトリで `make -j8 enc`、`make -f ext/configure-ext.mk srcdir="$work/src-switch" ext/json/exts.mk`、`make -C ext/json/parser`、`make -C ext/json/generator` を実行し、`"$BASERUBY" "$suite/mixed.rb" "$work" /path/to/dtoa-data` を実行する。
-
-計測コードと6試行の取り出しは [run.rb](run.rb)、計測区間外の入力検証は [fixtures.rb](fixtures.rb) にある。再実行すると `$work/results-final` に各試行の CSV、両方の benchmark_driver の記録、検証結果ができる。
+計測時のビルドスクリプトと再現手順一式はコミット `1abade39d0` のこのディレクトリにあります。

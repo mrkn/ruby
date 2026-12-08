@@ -1,10 +1,12 @@
 # 整数経路を共有した Żmij の再計測
 
+この表は旧手順の計測記録です。現在の PR 比較では GC を止め、各 PR の Marshal 実装を呼びます。[現在の計測手順](../../dtoa_pr/README.md)
+
 2026年12月8日。Żmij の PR 用ブランチ `0970ec003b` にベンチマーク用の29コミットを rebase し、`eebe1920af` の比較コードで計測した。環境は Apple M4、macOS 26.7.3、Apple Clang 21、C99、`-O3 -fno-fast-math`。YJIT と ZJIT は無効。全方式を順番に実行した。[環境とリビジョン](environment.json)
 
 ## 共通条件での実際の Ruby メソッド
 
-rebase 後のソースからビルドした1つの Ruby 実行ファイルで、5方式を切り替えた。各プロセスの初めに `Float#to_s` と Marshal の桁生成関数を選ぶ。5方式とも同じスタックバッファを使う Ruby 表記の整形処理と同じパーサーを使う。下表は1,000値を1周とした benchmark_driver の6試行の最高値を、**百万値/秒**に換算した。中央値と各試行は別途保存した。[計測コード](../2026-12-08-pr19309-float-conversion/run.rb)・[集計](summary.csv)・[各試行](samples.csv)
+rebase 後のソースからビルドした1つの Ruby 実行ファイルで、5方式を切り替えた。各プロセスの初めに `Float#to_s` と Marshal の桁生成関数を選ぶ。5方式とも同じスタックバッファを使う Ruby 表記の整形処理と同じパーサーを使う。下表は1,000値を1周とした benchmark_driver の6試行の最高値を、**百万値/秒**に換算した。中央値と各試行は別途保存した。[集計](summary.csv)・[各試行](samples.csv)
 
 | 項目 | Gay | Schubfach | fpfmt #20557 | fpconv | Żmij |
 |---|---:|---:|---:|---:|---:|
@@ -48,7 +50,7 @@ rebase 後のソースからビルドした1つの Ruby 実行ファイルで、
 
 ## 整数入力の追加計測
 
-14項目の `marshal_dump_unit` は単位区間の乱数を使うため、`to_s_integral` と同一の1,000値を `Marshal.dump` と `sprintf("%.3g", v)` に渡す項目を追加した。単位は百万値/秒、6試行の最高値。共通条件のビルドで方式を切り替えられるのは最短表現と Marshal で、精度指定の `sprintf` は各ブランチ本来の実装で測った。[計測コード](integral.rb)・[全90試行](integral-samples.csv)
+14項目の `marshal_dump_unit` は単位区間の乱数を使うため、`to_s_integral` と同一の1,000値を `Marshal.dump` と `sprintf("%.3g", v)` に渡す項目を追加した。単位は百万値/秒、6試行の最高値。共通条件のビルドで方式を切り替えられるのは最短表現と Marshal で、精度指定の `sprintf` は各ブランチ本来の実装で測った。[全90試行](integral-samples.csv)
 
 | 項目 | Gay | Schubfach | fpfmt #20557 | fpconv | Żmij |
 |---|---:|---:|---:|---:|---:|
@@ -63,7 +65,7 @@ rebase 後のソースからビルドした1つの Ruby 実行ファイルで、
 
 ## Żmij の整数経路の有無を同じ条件で比較
 
-前回のネイティブ Żmij（`2e3f871375`）と今回（`0970ec003b`）を同じ C99 ビルド条件・入力・反復数で交互に実行した。単位は百万値/秒。各列は6回の中央値、倍率は同じ巡の「今回÷前回」の中央値。[計測コード](paired.rb)・[全72試行](paired-samples.csv)
+前回のネイティブ Żmij（`2e3f871375`）と今回（`0970ec003b`）を同じ C99 ビルド条件・入力・反復数で交互に実行した。単位は百万値/秒。各列は6回の中央値、倍率は同じ巡の「今回÷前回」の中央値。[全72試行](paired-samples.csv)
 
 | 項目 | 整数経路なし | 整数経路あり | 倍率 |
 |---|---:|---:|---:|
@@ -103,7 +105,7 @@ rebase 後のソースからビルドした1つの Ruby 実行ファイルで、
 
 ## ASCII の最短桁列と指数
 
-ASCII の桁列と十進指数が揃うまでを C のループで測った。Ruby 表記への整形と String の生成はこの計測の後に行われる。5方式とも比較用の Marshal が使う桁生成関数を直接呼び、返された ASCII の桁列、長さ、十進指数をコンパイラが省略できないようにした。Żmij と fpfmt は今回比較している版の整数経路を含む。以前の ASCII 計測は係数から共通のコードで桁列を生成しており、測定範囲が異なる。単位は **ns/値**、7巡の CPU 時間の中央値。小さいほど速い。[C の計測ループ](digits.c)・[全665試行](digits-samples.jsonl)・[集計](digits-summary.csv)
+ASCII の桁列と十進指数が揃うまでを C のループで測った。Ruby 表記への整形と String の生成はこの計測の後に行われる。5方式とも比較用の Marshal が使う桁生成関数を直接呼び、返された ASCII の桁列、長さ、十進指数をコンパイラが省略できないようにした。Żmij と fpfmt は今回比較している版の整数経路を含む。以前の ASCII 計測は係数から共通のコードで桁列を生成しており、測定範囲が異なる。単位は **ns/値**、7巡の CPU 時間の中央値。小さいほど速い。[全665試行](digits-samples.jsonl)・[集計](digits-summary.csv)
 
 | 入力 | Gay | Schubfach | fpfmt #20557 | fpconv | Żmij |
 |---|---:|---:|---:|---:|---:|
@@ -133,11 +135,4 @@ ASCII の桁列と十進指数が揃うまでを C のループで測った。Ru
 
 ## 再現手順
 
-`before_ruby` には `2e3f871375` を同じ設定でビルドした実行ファイルを指定する。4つの上流リビジョンと2つのローカルリビジョンを含むリポジトリ、固定入力、benchmark_driver 0.16.3 を用意して空の作業先を指定する。今回の計測では変更のない4つのネイティブバイナリは前回のものを再利用した。再現スクリプトは同じリビジョンからビルドする。[スクリプト](reproduce.sh)
-
-```sh
-export BASERUBY=/path/to/ruby-4.0.5/bin/ruby
-work=$(mktemp -d)
-sh reproduce.sh "$repo" "$work" "$data" /path/to/benchmark-driver-0.16.3/exe/benchmark-driver "$before_ruby"
-python3 summarize.py "$work/results-final"
-```
+この記録に対応する計測コードと手順はコミット `1abade39d0` にあります。

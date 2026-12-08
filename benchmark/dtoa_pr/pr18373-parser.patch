@@ -1,0 +1,29 @@
+diff --git a/common.mk b/common.mk
+index edd105b..815b4c1 100644
+--- a/common.mk
++++ b/common.mk
+@@ -212 +212,2 @@ COMMONOBJS    = \
+-		util.$(OBJEXT) \
++		uscale_strtod.$(OBJEXT) \
++		util.$(OBJEXT) \
+diff --git a/uscale_strtod.c b/uscale_strtod.c
+new file mode 100644
+index 0000000..d4e91bb
+--- /dev/null
++++ b/uscale_strtod.c
+@@ -0,0 +1,6 @@
++#include <errno.h>
++#include <math.h>
++#include "internal.h"
++#include "internal/util.h"
++#include "ruby/util.h"
++#include "missing/strtod_uscale.c"
+diff --git a/util.c b/util.c
+index 8cca515..3ed744e 100644
+--- a/util.c
++++ b/util.c
+@@ -606 +606,3 @@ ruby_each_words(const char *str, void (*func)(const char*, int, void*), void *ar
+-#include "missing/fpfmt.c"
++/* The shared strtod is compiled in uscale_strtod.c. */
++#define ruby_strtod pr18373_strtod
++#include "missing/fpfmt.c"

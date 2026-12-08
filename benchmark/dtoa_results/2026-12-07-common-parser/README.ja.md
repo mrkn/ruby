@@ -1,5 +1,7 @@
 # 共通の strtod を使った binary64 の十進出力アルゴリズム比較
 
+この表は旧手順の計測記録です。現在の PR 比較では GC を止め、各 PR の Marshal 実装を呼びます。[現在の計測手順](../../dtoa_pr/README.md)
+
 Żmij の PR 用ブランチに [ruby/ruby#20557](https://github.com/ruby/ruby/pull/20557) の入力変換を採用し、5種類の出力実装を同じ Ruby に載せた。以下は Apple M4 での測定結果。時間はすべて1値あたりのプロセス CPU 時間（ns）の7巡の中央値で、小さいほど速い。
 
 ## 同じ仮数と指数を返すまで
@@ -58,4 +60,4 @@ Gay dtoa と fpconv（Grisu2）は数字を1文字ずつ生成する過程で候
 
 最短変換の198条件、精度指定の36条件、正規化の追加6条件で合計1,680サンプル。[最短変換の生データ](samples.jsonl)・[精度指定の生データ](precision.jsonl)・[正規化の生データ](normalization.jsonl)
 
-このディレクトリで `python3 summarize.py` を実行すると3つの集計 CSV を再生成できる。再計測には比較用ブランチのビルド（`-test-/float` と `-test-/pr20557` を含む）と、従来の固定入力 `RUBY_DTOA_DATA`、`RUBY_DTOA_API_DATA` を使う。macOS で `python3 run.py /absolute/path/to/build /absolute/path/to/new-output` を実行する。作業用の生成コード・バンドル・オラクル・結果は指定した出力先に置く。[共通化前の公開 API 測定](../2026-12-07-pr20557/README.ja.md)
+このディレクトリの `summarize.py` で保存済みデータから CSV を再生成できます。当時のカーネル切り出しと計測コードはコミット `1abade39d0` にあります。

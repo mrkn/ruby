@@ -1,5 +1,7 @@
 # ASCII の桁列と十進指数を返すまでの変換時間
 
+この表は旧手順の計測記録です。現在の PR 比較では GC を止め、各 PR の Marshal 実装を呼びます。[現在の計測手順](../../dtoa_pr/README.md)
+
 2026年12月8日、PR #20561 を基点にしたベンチマーク用 Ruby（`24b6a8f61d`）を使い、Apple M4 で5方式を測定した。有限な binary64 の絶対値を ASCII の有効数字と十進指数の組に変換する。たとえば 0.0125 の結果は `("125", -4)` で、125 × 10⁻⁴ を表す。
 
 ## 混合170万値
@@ -50,21 +52,4 @@
 
 ## 再現
 
-このディレクトリで `python3 summarize.py` を実行すると、生データから集計 CSV を再生成できる。再計測には、このブランチの Ruby ビルド（比較用拡張を含む）、[既存の固定入力](../2026-11-13-four-way/input_metadata.json)、macOS を使う。リポジトリのルートで `BUILD` を Ruby のビルドディレクトリの絶対パスに設定して実行する。検証用の入力の作成には [既存の入力生成処理](../2026-12-07-pr20557/prepare.py) を利用する。
-
-```sh
-root=$PWD
-kernel=$root/benchmark/dtoa_results/2026-12-07-common-parser
-data=$root/build-benchmark/dtoa-data
-api=$root/build-api-benchmark-20261112/data
-work=$(mktemp -d)
-python3 "$kernel/prepare.py" "$root" "$data" "$work"
-python3 "$kernel/build_kernel.py" "$root" "$BUILD" "$work/bundle"
-python3 -c 'from pathlib import Path; import runpy,sys; runpy.run_path(sys.argv[1])["generate"](Path(sys.argv[2]), Path(sys.argv[3]))' "$kernel/../2026-12-07-pr20557/prepare.py" "$work/parse" "$api"
-arch=$(basename "$(find "$BUILD/.ext" -maxdepth 1 -type d -name '*-darwin*')")
-for action in verify measure-digits; do
-  "$BUILD/ruby" --disable-gems -I"$root/lib" -I"$BUILD" -I"$BUILD/.ext/common" -I"$BUILD/.ext/$arch" \
-    "$kernel/measure.rb" "$work/bundle" "$data" "$work" "$action" "$work/parse" "$api" || exit 1
-done
-python3 "$root/benchmark/dtoa_results/2026-12-08-ascii-digits/summarize.py" "$work"
-```
+このディレクトリの `summarize.py` で保存済みデータから CSV を再生成できます。この ASCII 計測を再現するソースと手順はコミット `1abade39d0` にあります。

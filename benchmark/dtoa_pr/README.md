@@ -1,0 +1,48 @@
+# Comparing Ruby float conversion PRs
+
+[workloads.rb](workloads.rb) shows the inputs next to the Ruby expressions being timed. The first 14 jobs use the seed, random draws and expressions from [PR #19309's benchmark](../dtoa_results/2026-12-08-pr19309-float-conversion/float_conversion.yml). Each interpreter prepares its own strings for parsing and its own bytes for loading. Two additional jobs use the same integral Floats for `Marshal.dump` and `sprintf("%.3g", f)`.
+
+[timing.rb](timing.rb) contains the full timed interval. Inputs, warmup, a full collection and disabling GC come before the start of the monotonic clock. The clock stops before GC is restored. Each timed window contains up to 32,000 conversions. The 1,000-value workloads run 32 passes per window and eight windows per sample. The mixed and digit workloads read the input file in chunks and visit each value once per sample. Throughput is the total number of values divided by the sum of the timed intervals. A round starts a fresh interpreter for each build. The build order rotates over six sequential rounds. The tables use the median in millions of values per second, and the CSV includes the minimum and maximum in values per second.
+
+## Source and integration
+
+The main comparison fixes Ruby at `3e68b1efb8` (PR #20561 on `488d853ac5`) and uses the #20557 parser. [build.sh](build.sh) lists the original commits and the production files brought into each build. `Float#to_s`, `Marshal.dump` and `Marshal.load` are ordinary Ruby method calls. Each PR build links its own conversion code at compile time.
+
+| Column | Conversion source | Path used by Marshal for a finite nonzero Float |
+|---|---|---|
+| Gay | `missing/dtoa.c` on the fixed base | Base `w_float` calls `ruby_dtoa` and frees the returned digits. |
+| #19309 | `float_conv.c` at `97502a2f83` | The PR's `w_float` uses stack digits from `rb_float_shortest_digits` and retains its fallback. |
+| #18373 | `missing/fpfmt.c` at `f4e0139b75` | The PR provides `ruby_dtoa` under the existing allocation contract. The base `w_float` uses it directly. |
+| #20557 | `fpfmt.c` at `dfb5c582b9` | The PR's `w_float` passes its digit buffer to `ruby_dtoa`. |
+| json.gem fpconv | json.gem Grisu2 via the existing [Ruby writer](../../ext/-test-/float/dtoa_benchmark.c) | NA. This library provides a text writer. |
+| Żmij | PR branch `0970ec003b`, including its integer dispatch | The PR's `w_float` calls `ruby_zmij_dtoa` and frees the returned digits. |
+
+The common builds of Gay, #19309 and #18373 use the parser from the Żmij PR. For #18373 the [parser build patch](pr18373-parser.patch) links it separately from the PR's combined reader and writer. #19309 and #20557 each supply their own stack-based `Float#to_s`. Their production patches apply to the parent version of that source file. Żmij is built directly from its PR branch. Only the json.gem column installs a [comparison method](fpconv.rb) at startup, in the ordinary benchmark-branch build. Its parsing rows read its own strings with the shared parser. Its Marshal and precision-formatting cells are NA.
+
+The optional second comparison builds the original PR snapshots and master at the revisions used for the upstream benchmark. Those columns include each revision's Ruby runtime, reader and writer.
+
+## Output digit counts
+
+The supplementary rows time the same `values.each { |f| f.to_s }` in the same units. The mixed corpus contains the existing 1.7 million finite binary64 values. Before timing, [output_lengths.rb](output_lengths.rb) counts the significant digits each candidate actually prints. For example, `-120.0` has two significant digits. The sign, decimal point, exponent and positional zeros are excluded. A value enters row *n* when all six outputs have *n* significant digits. The mixed row retains the entire corpus. [run.py](run.py) records the input hash, group sizes and count outside the digit groups.
+
+## Reproduction
+
+Use a Ruby checkout containing the local Żmij and benchmark commits in [build.sh](build.sh), Python 3, a bootstrap Ruby, Autoconf, Clang and Make. The recorded build used macOS arm64. To obtain the three pinned upstream PRs, fetch their commits if needed.
+
+```sh
+git fetch --no-tags https://github.com/ruby/ruby.git \
+    97502a2f837460d1fcfe17e642fd3a50916ae40f \
+    f4e0139b758c4fe67ef4cd20e1fc1c00ef6515ce \
+    dfb5c582b9cdb176179fe5e88989b429a4646c94
+repo=$(git rev-parse --show-toplevel)
+suite=$repo/benchmark/dtoa_pr
+work=$(mktemp -d)
+export BASERUBY=$(command -v ruby)
+for name in gay schubfach pr18373 fpfmt fpconv zmij; do
+    sh "$suite/build.sh" "$repo" "$work" "$name" || exit 1
+done
+python3 "$suite/run.py" "$work" "$work/results"
+python3 "$suite/report.py" "$work/results"
+```
+
+To include the original PR snapshots in the same run, also build `native-master`, `native-pr19309`, `native-pr18373`, `native-pr20557` and `native-zmij`, then pass `--native` to `run.py` with a fresh output directory. Pass `--mixed PATH/TO/mixed.bin` to reuse the existing corpus. By default the runner regenerates it with [the existing generator and shuffle seed](generate_mixed.rb).

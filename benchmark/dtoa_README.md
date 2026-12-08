@@ -1,5 +1,9 @@
 # Float-to-decimal conversion benchmarks
 
+Start with the [public API comparison](dtoa_pr/README.md). It runs the proposed Ruby methods, disables GC during each timed interval, and reports values per second.
+
+## Earlier experiments
+
 The comparison branch builds Gay dtoa, Żmij, json.gem's fpconv (Grisu2),
 Schubfach (PR #19309), and fpfmt (PR #20557) in one Ruby process. Public
 `Float#to_s` uses Żmij digits and PR #20561's stack-buffer formatter. All
