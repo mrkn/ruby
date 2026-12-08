@@ -35,6 +35,8 @@ def report(path):
             for title, workloads in groups:
                 if not workloads:
                     continue
+                if stream.tell():
+                    print(file=stream)
                 print(f"## {title}\n", file=stream)
                 print(f"{metadata['rounds']}試行の中央値。単位は百万値/秒。\n", file=stream)
                 print("| 項目 | " + " | ".join(LABELS[n] for n in names) + " |", file=stream)
@@ -53,7 +55,6 @@ def report(path):
                         out.writerow((family, job, n, len(rates), middle, min(rates), max(rates)))
                         cells.append(f"{middle / 1_000_000:.2f}")
                     print("| " + job + " | " + " | ".join(cells) + " |", file=stream)
-                print(file=stream)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # Comparing Ruby float conversion PRs
 
+[Recorded results and per-digit tables](../dtoa_results/2026-12-08-public-api/README.ja.md)
+
 [workloads.rb](workloads.rb) shows the inputs next to the Ruby expressions being timed. The first 14 jobs use the seed, random draws and expressions from [PR #19309's benchmark](../dtoa_results/2026-12-08-pr19309-float-conversion/float_conversion.yml). Each interpreter prepares its own strings for parsing and its own bytes for loading. Two additional jobs use the same integral Floats for `Marshal.dump` and `sprintf("%.3g", f)`.
 
 [timing.rb](timing.rb) contains the full timed interval. Inputs, warmup, a full collection and disabling GC come before the start of the monotonic clock. The clock stops before GC is restored. Each timed window contains up to 32,000 conversions. The 1,000-value workloads run 32 passes per window and eight windows per sample. The mixed and digit workloads read the input file in chunks and visit each value once per sample. Throughput is the total number of values divided by the sum of the timed intervals. A round starts a fresh interpreter for each build. The build order rotates over six sequential rounds. The tables use the median in millions of values per second, and the CSV includes the minimum and maximum in values per second.
