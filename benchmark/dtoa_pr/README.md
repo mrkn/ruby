@@ -1,6 +1,6 @@
 # Comparing Ruby float conversion PRs
 
-[Recorded results and per-digit tables](../dtoa_results/2026-12-08-public-api/README.ja.md)
+[Marshal stack-buffer results and per-digit tables](../dtoa_results/2026-12-08-marshal-stack/README.ja.md)
 
 [workloads.rb](workloads.rb) shows the inputs next to the Ruby expressions being timed. The first 14 jobs use the seed, random draws and expressions from [PR #19309's benchmark](../dtoa_results/2026-12-08-pr19309-float-conversion/float_conversion.yml). Each interpreter prepares its own strings for parsing and its own bytes for loading. Two additional jobs use the same integral Floats for `Marshal.dump` and `sprintf("%.3g", f)`.
 
