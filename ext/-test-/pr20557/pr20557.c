@@ -19,6 +19,7 @@ RBIMPL_ATTR_MAYBE_UNUSED() static double pr20557_strtod(const char *, char **);
 #include "vendor/parse_hex_float.inc"
 #include "vendor/fpfmt.c"
 #undef ruby_strtod
+#include "../float/dtoa_writer.h"
 #include "../float/dtoa_benchmark.h"
 
 static char *

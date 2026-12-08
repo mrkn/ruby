@@ -65,7 +65,7 @@ mentioned below.
   Unless otherwise specified, these files are licensed under the
   {MIT License}[rdoc-ref:@MIT+License].
 
-[ext/-test-/float/dtoa_benchmark.c]
+[ext/-test-/float/dtoa_dataset.c]
 
   The dataset generation procedure is adapted from fmtlib/dtoa-benchmark.
 

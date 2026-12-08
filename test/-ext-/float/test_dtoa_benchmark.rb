@@ -22,6 +22,16 @@ class TestFloatDtoaBenchmark < Test::Unit::TestCase
     RUBY
   end
 
+  def test_fpconv_float_receiver
+    assert_separately([], <<-'RUBY')
+      require '-test-/float'
+      Bug::Float.use_float_to_s(:fpconv)
+      assert_equal("9.999999999999999e+22", 1e23.to_s) # Grisu2 digits
+      assert_equal("1.0e-05", 1e-5.to_s)               # Ruby notation
+      assert_equal("0.00001", Bug::Float.dtoa_format(:fpconv, 1e-5))
+    RUBY
+  end
+
   def test_matching_string_paths
     BACKENDS.each do |backend|
       method = "#{backend}_to_s"

@@ -1,153 +1,26 @@
-#include <float.h>
-#include <math.h>
+/* C-level conversion benchmarks used by the earlier dtoa experiments. */
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-#include "ruby.h"
-#include "internal/util.h"
-#define rb_float_shortest_digits ruby_dtoa_benchmark_shortest_digits
-#include "internal/float_conv.h"
-
-#define JSON_DEBUG 0
-#include "../../../missing/json-fpconv.c"
-
-/* Dataset preparation uses libc, independently of the Ruby being measured. */
-#undef snprintf
-#undef strtod
-
+#include "dtoa_writer.h"
 #include "dtoa_benchmark.h"
-
-static char *
-convert_dtoa(double value, char *buffer)
-{
-    int decpt, sign;
-    char *end, *digits = ruby_dtoa(value, 0, 0, &decpt, &sign, &end);
-    char *result = rb_float_format_digits(buffer, digits, (int)(end - digits), decpt, sign);
-    free(digits);
-    return result;
-}
-
-static char *
-convert_schubfach(double value, char *buffer)
-{
-    if (value == 0.0) return rb_float_format_digits(buffer, "0", 1, 1, signbit(value));
-    char digits[RB_FLOAT_SHORTEST_DIGITS_MAX];
-    int decpt;
-    int length = rb_float_shortest_digits(fabs(value), digits, &decpt);
-    if (!length) rb_raise(rb_eNotImpError, "Schubfach requires binary64");
-    return rb_float_format_digits(buffer, digits, length, decpt, signbit(value));
-}
-
-static char *
-convert_fpconv(double value, char *buffer)
-{
-    return buffer + fpconv_dtoa(value, buffer);
-}
-
-static char *
-convert_fpconv_ruby(double value, char *buffer)
-{
-    if (value == 0.0) return rb_float_format_digits(buffer, "0", 1, 1, signbit(value));
-    char digits[18];
-    int exponent;
-    int length = grisu2(value, digits, &exponent);
-    int decpt = length + exponent;
-    while (length > 1 && digits[length - 1] == '0') length--;
-    return rb_float_format_digits(buffer, digits, length, decpt, signbit(value));
-}
-
-static char *
-convert_zmij_ruby(double value, char *buffer)
-{
-#if SIZEOF_DOUBLE == 8 && DBL_MANT_DIG == 53 && DBL_MAX_EXP == 1024 && FLT_RADIX == 2
-    char scratch[17], *end;
-    int sign, decpt;
-    char *digits = ruby_zmij_shortest_digits(value, scratch, &decpt, &sign, &end);
-    return rb_float_format_digits(buffer, digits, (int)(end - digits), decpt, sign);
-#else
-    return convert_dtoa(value, buffer);
-#endif
-}
-
-static VALUE
-zmij_float_to_s(VALUE number)
-{
-    return string_from_writer(number, convert_zmij_ruby);
-}
-
-static VALUE
-zmij_to_s(VALUE klass, VALUE number)
-{
-    return zmij_float_to_s(number);
-}
-
-static VALUE
-dtoa_float_to_s(VALUE number)
-{
-    return string_from_writer(number, convert_dtoa);
-}
-
-static VALUE
-dtoa_to_s(VALUE klass, VALUE number)
-{
-    return dtoa_float_to_s(number);
-}
-
-static VALUE
-fpconv_float_to_s(VALUE number)
-{
-    return string_from_writer(number, convert_fpconv_ruby);
-}
-
-static VALUE
-fpconv_to_s(VALUE klass, VALUE number)
-{
-    return fpconv_float_to_s(number);
-}
-
-static VALUE
-schubfach_float_to_s(VALUE number)
-{
-    return string_from_writer(number, convert_schubfach);
-}
-
-static VALUE
-schubfach_to_s(VALUE klass, VALUE number)
-{
-    return schubfach_float_to_s(number);
-}
-
-static VALUE
-use_float_to_s(VALUE klass, VALUE backend)
-{
-    ID id = SYM2ID(backend);
-    VALUE (*method)(VALUE);
-    if (id == rb_intern("dtoa")) method = dtoa_float_to_s;
-    else if (id == rb_intern("zmij")) method = zmij_float_to_s;
-    else if (id == rb_intern("schubfach")) method = schubfach_float_to_s;
-    else if (id == rb_intern("fpconv")) method = fpconv_float_to_s;
-    else rb_raise(rb_eArgError, "unknown Float#to_s backend");
-    rb_define_method(rb_cFloat, "to_s", method, 0);
-    return Qnil;
-}
+#include "internal/util.h"
 
 static dtoa_function
-backend_function(VALUE backend)
+batch_writer(VALUE backend)
 {
     ID id = SYM2ID(backend);
-    if (id == rb_intern("dtoa")) return convert_dtoa;
+    if (id == rb_intern("dtoa")) return dtoa_write_ruby;
     if (id == rb_intern("zmij")) return ruby_zmij_write;
-    if (id == rb_intern("fpconv")) return convert_fpconv;
-    if (id == rb_intern("schubfach")) return convert_schubfach;
+    if (id == rb_intern("fpconv")) return fpconv_write_json;
+    if (id == rb_intern("schubfach")) return schubfach_write_ruby;
     rb_raise(rb_eArgError, "unknown dtoa backend");
 }
 
 static VALUE
 dtoa_format(VALUE klass, VALUE backend, VALUE number)
 {
-    dtoa_function convert = backend_function(backend);
+    dtoa_function convert = batch_writer(backend);
     double value = NUM2DBL(number);
     if (!isfinite(value)) rb_raise(rb_eArgError, "expected a finite double");
     char buffer[64];
@@ -158,7 +31,7 @@ dtoa_format(VALUE klass, VALUE backend, VALUE number)
 static VALUE
 dtoa_batch(VALUE klass, VALUE backend, VALUE packed)
 {
-    dtoa_function convert = backend_function(backend);
+    dtoa_function convert = batch_writer(backend);
     StringValue(packed);
     long bytes = RSTRING_LEN(packed);
     if (bytes % sizeof(double)) rb_raise(rb_eArgError, "invalid packed doubles");
@@ -206,54 +79,10 @@ dtoa_precision_batch(VALUE klass, VALUE backend, VALUE packed, VALUE mode, VALUE
     return ULL2NUM(checksum);
 }
 
-/*
- * The LCG and digit-reduction procedure follow fmtlib/dtoa-benchmark,
- * src/benchmark.cc at 5c3e325f9b100d4207fbee105fbd704588dcd87e.
- * Copyright (c) 2025 - present, Victor Zverovich, MIT license.
- */
-static VALUE
-dtoa_generate(VALUE klass, VALUE per_digit)
-{
-    long count = NUM2LONG(per_digit);
-    if (count < 1 || count > 1000000) rb_raise(rb_eArgError, "invalid pool size");
-    VALUE packed = rb_str_new(NULL, 17 * count * sizeof(double));
-    char *out = RSTRING_PTR(packed);
-    uint32_t state = 0;
-    for (int digit = 1; digit <= 17; digit++) {
-        for (long i = 0; i < count; i++) {
-            double value;
-            do {
-                state = 214013u * state + 2531011u;
-                uint64_t bits = (uint64_t)state << 32;
-                state = 214013u * state + 2531011u;
-                bits |= state;
-                memcpy(&value, &bits, sizeof(value));
-            } while (!isfinite(value));
-            char text[64];
-            snprintf(text, sizeof(text), "%.*g", digit, value);
-            value = strtod(text, NULL);
-            /* Rounding DBL_MAX to fewer digits can overflow, as upstream can. */
-            if (!isfinite(value)) {
-                i--;
-                continue;
-            }
-            memcpy(out, &value, sizeof(value));
-            out += sizeof(value);
-        }
-    }
-    return packed;
-}
-
 void
 Init_dtoa_benchmark(VALUE klass)
 {
-    rb_define_singleton_method(klass, "use_float_to_s", use_float_to_s, 1);
-    rb_define_singleton_method(klass, "zmij_to_s", zmij_to_s, 1);
-    rb_define_singleton_method(klass, "dtoa_to_s", dtoa_to_s, 1);
-    rb_define_singleton_method(klass, "fpconv_to_s", fpconv_to_s, 1);
-    rb_define_singleton_method(klass, "schubfach_to_s", schubfach_to_s, 1);
     rb_define_singleton_method(klass, "dtoa_format", dtoa_format, 2);
     rb_define_singleton_method(klass, "dtoa_batch", dtoa_batch, 2);
     rb_define_singleton_method(klass, "dtoa_precision_batch", dtoa_precision_batch, 4);
-    rb_define_singleton_method(klass, "dtoa_generate", dtoa_generate, 1);
 }

@@ -1,3 +1,3 @@
 pr20557.o: $(srcdir)/vendor/fpfmt.c $(srcdir)/vendor/fpfmt_pow10.h
 pr20557.o: $(srcdir)/vendor/parse_hex_float.inc $(srcdir)/../float/dtoa_benchmark.h
-pr20557.o: $(top_srcdir)/internal/float_to_s.h
+pr20557.o: $(srcdir)/../float/dtoa_writer.h $(top_srcdir)/internal/float_to_s.h

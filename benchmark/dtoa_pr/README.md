@@ -16,10 +16,12 @@ The main comparison fixes Ruby at `3e68b1efb8` (PR #20561 on `488d853ac5`) and u
 | #19309 | `float_conv.c` at `97502a2f83` | The PR's `w_float` uses stack digits from `rb_float_shortest_digits` and retains its fallback. |
 | #18373 | `missing/fpfmt.c` at `f4e0139b75` | The PR provides `ruby_dtoa` under the existing allocation contract. The base `w_float` uses it directly. |
 | #20557 | `fpfmt.c` at `dfb5c582b9` | The PR's `w_float` passes its digit buffer to `ruby_dtoa`. |
-| json.gem fpconv | json.gem Grisu2 via the existing [Ruby writer](../../ext/-test-/float/dtoa_benchmark.c) | NA. This library provides a text writer. |
+| json.gem fpconv | [json.gem Grisu2](../../missing/json-fpconv.c) via the [fpconv Ruby adapter](../../ext/-test-/float/fpconv_to_s.c) | NA. This library provides a text writer. |
 | Żmij | PR branch `f8a8e427eb`, including its integer dispatch | On binary64, `w_float` passes a 17-byte stack buffer to `ruby_zmij_shortest_digits` and formats the returned digit span using Marshal's wire format. Other double formats use `ruby_dtoa`. |
 
-The common builds of Gay, #19309 and #18373 use the parser from the Żmij PR. For #18373 the [parser build patch](pr18373-parser.patch) links it separately from the PR's combined reader and writer. #19309 and #20557 each supply their own stack-based `Float#to_s`. Their production patches apply to the parent version of that source file. Żmij is built directly from its PR branch. Only the json.gem column installs a [comparison method](fpconv.rb) at startup, in the ordinary benchmark-branch build. Its parsing rows read its own strings with the shared parser. Its Marshal and precision-formatting cells are NA.
+The common builds of Gay, #19309 and #18373 use the parser from the Żmij PR. For #18373 the [parser build patch](pr18373-parser.patch) links it separately from the PR's combined reader and writer. #19309 and #20557 each supply their own stack-based `Float#to_s`. Their production patches apply to the parent version of that source file. Żmij is built directly from its PR branch.
+
+For json.gem, the startup code installs `fpconv_float_to_s` as `Float#to_s`. For finite nonzero inputs, `grisu2` produces digits and an exponent. `fpconv_write_ruby` computes the decimal-point position before removing trailing zeros, then calls `rb_float_format_digits` for Ruby notation. `string_from_writer` creates the US-ASCII String. The parsing rows use these strings with the shared parser. [Startup](fpconv.rb) · [Method selector](../../ext/-test-/float/dtoa_to_s.c) · [fpconv adapter](../../ext/-test-/float/fpconv_to_s.c) · [Ruby formatter](../../internal/float_to_s.h) · [String construction](../../ext/-test-/float/dtoa_writer.h)
 
 The optional second comparison builds the original PR snapshots and master at the revisions used for the upstream benchmark. Those columns include each revision's Ruby runtime, reader and writer.
 
