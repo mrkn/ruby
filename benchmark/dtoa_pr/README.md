@@ -1,6 +1,6 @@
 # Comparing Ruby float conversion PRs
 
-[Marshal stack-buffer results and per-digit tables](../dtoa_results/2026-12-08-marshal-stack/README.ja.md)
+The December 8 measurement used the build recipe at `86d39bd5ff`. [Marshal stack-buffer results and per-digit tables](../dtoa_results/2026-12-08-marshal-stack/README.ja.md)
 
 [workloads.rb](workloads.rb) shows the inputs next to the Ruby expressions being timed. The first 14 jobs use the seed, random draws and expressions from [PR #19309's benchmark](../dtoa_results/2026-12-08-pr19309-float-conversion/float_conversion.yml). Each interpreter prepares its own strings for parsing and its own bytes for loading. Two additional jobs use the same integral Floats for `Marshal.dump` and `sprintf("%.3g", f)`.
 
@@ -21,7 +21,7 @@ The main comparison fixes Ruby at `3e68b1efb8` (PR #20561 on `488d853ac5`) and u
 
 The common builds of Gay, #19309 and #18373 use the parser from the Żmij PR. For #18373 the [parser build patch](pr18373-parser.patch) links it separately from the PR's combined reader and writer. #19309 and #20557 each supply their own stack-based `Float#to_s`. Their production patches apply to the parent version of that source file. Żmij is built directly from its PR branch.
 
-For json.gem, the startup code installs `fpconv_float_to_s` as `Float#to_s`. For finite nonzero inputs, `grisu2` produces digits and an exponent. `fpconv_write_ruby` computes the decimal-point position before removing trailing zeros, then calls `rb_float_format_digits` for Ruby notation. `string_from_writer` creates the US-ASCII String. The parsing rows use these strings with the shared parser. [Startup](fpconv.rb) · [Method selector](../../ext/-test-/float/dtoa_to_s.c) · [fpconv adapter](../../ext/-test-/float/fpconv_to_s.c) · [Ruby formatter](../../internal/float_to_s.h) · [String construction](../../ext/-test-/float/dtoa_writer.h)
+For json.gem, the startup code installs `fpconv_float_to_s` as `Float#to_s`. For finite nonzero inputs, `grisu2` produces digits and an exponent. `fpconv_write_ruby` computes the decimal-point position before removing trailing zeros, then calls `rb_float_format_digits` for Ruby notation. `string_from_writer` creates the US-ASCII String. The parsing rows use these strings with the shared parser. Marshal and precision formatting are NA for this column. [Startup](fpconv.rb) · [Method selector](../../ext/-test-/float/dtoa_to_s.c) · [fpconv adapter](../../ext/-test-/float/fpconv_to_s.c) · [Ruby formatter](../../internal/float_to_s.h) · [String construction](../../ext/-test-/float/dtoa_writer.h)
 
 The optional second comparison builds the original PR snapshots and master at the revisions used for the upstream benchmark. Those columns include each revision's Ruby runtime, reader and writer.
 

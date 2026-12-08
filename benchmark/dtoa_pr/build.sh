@@ -15,7 +15,7 @@ build=$work/build-$name
 case $name in
     gay|schubfach|pr18373|fpfmt) revision=$base ;;
     zmij) revision=$zmij ;;
-    fpconv) revision=1def287b3c4b5c7077dcd5fc04118b81ab3a1235 ;;
+    fpconv) revision=9bd3094cec861d5b7001c2d11bcda45551deec57 ;;
     native-master) revision=488d853ac584c483d3b0782d74c521ad0569b819 ;;
     native-pr19309) revision=$schubfach ;;
     native-pr18373) revision=$pr18373; export ac_cv_func_pipe2=no ;;
