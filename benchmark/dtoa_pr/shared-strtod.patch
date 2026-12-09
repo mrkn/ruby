@@ -19,11 +19,13 @@ index 0000000..d4e91bb
 +#include "ruby/util.h"
 +#include "missing/strtod_uscale.c"
 diff --git a/util.c b/util.c
-index 8cca515..3ed744e 100644
 --- a/util.c
 +++ b/util.c
-@@ -606 +606,3 @@ ruby_each_words(const char *str, void (*func)(const char*, int, void*), void *ar
--#include "missing/fpfmt.c"
-+/* The shared strtod is compiled in uscale_strtod.c. */
-+#define ruby_strtod pr18373_strtod
-+#include "missing/fpfmt.c"
+@@ -590,3 +590,7 @@
++/* Link the shared reader from uscale_strtod.c and keep the PR's writer. */
++#define ruby_strtod benchmark_pr_strtod
++double benchmark_pr_strtod(const char *, char **);
++
+ void
+ ruby_each_words(const char *str, void (*func)(const char*, int, void*), void *arg)
+ {

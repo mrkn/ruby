@@ -8,7 +8,7 @@ The December 8 measurement used the build recipe at `86d39bd5ff`. [Marshal stack
 
 ## Source and integration
 
-The main comparison fixes Ruby at `3e68b1efb8` (PR #20561 on `488d853ac5`) and uses the #20557 parser. [build.sh](build.sh) lists the original commits and the production files brought into each build. `Float#to_s`, `Marshal.dump` and `Marshal.load` are ordinary Ruby method calls. Each PR build links its own conversion code at compile time.
+The main comparison uses Ruby at `5ed82456e0`, the parent of the Żmij series. That master revision includes the stack formatter from PR #20561. All six builds use the same #20557 parser source from the Żmij branch. [build.sh](build.sh) lists the original commits and the production files brought into each build. `Float#to_s`, `Marshal.dump` and `Marshal.load` are ordinary Ruby method calls. Each PR build links its own conversion code at compile time.
 
 | Column | Conversion source | Path used by Marshal for a finite nonzero Float |
 |---|---|---|
@@ -17,13 +17,13 @@ The main comparison fixes Ruby at `3e68b1efb8` (PR #20561 on `488d853ac5`) and u
 | #18373 | `missing/fpfmt.c` at `f4e0139b75` | The PR provides `ruby_dtoa` under the existing allocation contract. The base `w_float` uses it directly. |
 | #20557 | `fpfmt.c` at `dfb5c582b9` | The PR's `w_float` passes its digit buffer to `ruby_dtoa`. |
 | json.gem fpconv | [json.gem Grisu2](../../missing/json-fpconv.c) via the [fpconv Ruby adapter](../../ext/-test-/float/fpconv_to_s.c) | NA. This library provides a text writer. |
-| Żmij | PR branch `f8a8e427eb`, including its integer dispatch | On binary64, `w_float` passes a 17-byte stack buffer to `ruby_zmij_shortest_digits` and formats the returned digit span using Marshal's wire format. Other double formats use `ruby_dtoa`. |
+| Żmij | PR branch `e7d56f364c`, including its integer dispatch | On binary64, `w_float` passes a 17-byte stack buffer to `ruby_zmij_shortest_digits` and formats the returned digit span using Marshal's wire format. Other double formats use `ruby_dtoa`. |
 
-The common builds of Gay, #19309 and #18373 use the parser from the Żmij PR. For #18373 the [parser build patch](pr18373-parser.patch) links it separately from the PR's combined reader and writer. #19309 and #20557 each supply their own stack-based `Float#to_s`. Their production patches apply to the parent version of that source file. Żmij is built directly from its PR branch.
+Gay and #19309 include the shared parser in `util.c`. For #18373 and #20557, the build links that parser separately from the PR's combined reader and writer. Each PR keeps its own production Marshal code. The build reverses the #20561 formatter change before applying the #19309 or #20557 production formatter. [Shared parser build patch](shared-strtod.patch). Żmij is built directly from its PR branch.
 
 For json.gem, the startup code installs `fpconv_float_to_s` as `Float#to_s`. For finite nonzero inputs, `grisu2` produces digits and an exponent. `fpconv_write_ruby` computes the decimal-point position before removing trailing zeros, then calls `rb_float_format_digits` for Ruby notation. `string_from_writer` creates the US-ASCII String. The parsing rows use these strings with the shared parser. Marshal and precision formatting are NA for this column. [Startup](fpconv.rb) · [Method selector](../../ext/-test-/float/dtoa_to_s.c) · [fpconv adapter](../../ext/-test-/float/fpconv_to_s.c) · [Ruby formatter](../../internal/float_to_s.h) · [String construction](../../ext/-test-/float/dtoa_writer.h)
 
-The optional second comparison builds the original PR snapshots and master at the revisions used for the upstream benchmark. Those columns include each revision's Ruby runtime, reader and writer.
+The optional second comparison uses master at the Żmij series' base, the original upstream PR snapshots, and the Żmij PR tip. Each column includes that revision's Ruby runtime, reader and writer.
 
 ## Output digit counts
 
@@ -50,3 +50,5 @@ python3 "$suite/report.py" "$work/results"
 ```
 
 To include the original PR snapshots in the same run, also build `native-master`, `native-pr19309`, `native-pr18373`, `native-pr20557` and `native-zmij`, then pass `--native` to `run.py` with a fresh output directory. Pass `--mixed PATH/TO/mixed.bin` to reuse the existing corpus. By default the runner regenerates it with [the existing generator and shuffle seed](generate_mixed.rb).
+
+The build script accepts additional configure options after the build name. The macOS native builds used `--with-openssl-dir=/opt/homebrew/opt/openssl@3`, `--with-libyaml-dir=/opt/homebrew/opt/libyaml`, and `--with-gmp-dir=/opt/homebrew/opt/gmp`.
