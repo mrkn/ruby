@@ -1,4 +1,5 @@
 """Exhaust short decimal pairs from the overflow midpoint through the old %g bound."""
+import proof_runtime
 import argparse
 from fractions import Fraction
 import hashlib

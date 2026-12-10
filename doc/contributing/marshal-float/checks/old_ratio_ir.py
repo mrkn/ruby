@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 import z3 as z
+from proof_runtime import require_unsat
 from gay_primitives_ir import cfg
 from reader_ssa import Checker, Interpreter, Pointer, Value, bits, simple
 from writer_span_ir import norms, require
@@ -43,7 +44,7 @@ def comparator(b):
         weight=1<<(32*(n-1))
         s=z.Solver(); s.add(ar>=0,br>=0,ar<weight,br<weight,a<bw,
                             a*weight+ar>=bw*weight+br)
-        require(s.check(),z.unsat)
+        require_unsat(s, f"word comparison at width {n}")
         # The smaller representation cannot reach the value of an integer
         # with n+1 occupied limbs (leading word nonzero).
         assert ((1<<(32*n))-1)<1<<(32*n)
@@ -145,7 +146,9 @@ def verify(text):
                z.Extract(52,52,sa)==1,z.Extract(52,52,sb)==1,delta>=0,delta<=7)
     aa=z.Concat(bits(0,1),bits(1023,11)+z.Extract(10,0,delta),z.Extract(51,0,sa))
     bb=z.Concat(bits(1023,12),z.Extract(51,0,sb))
-    s=z.Solver();s.add(base,z.Or(fa!=aa,fb!=bb));require(s.check(),z.unsat)
+    s = z.Solver()
+    s.add(base, z.Or(fa != aa, fb != bb))
+    require_unsat(s, "ratio significands")
     return dict(input_sha256=hashlib.sha256(text.encode()).hexdigest(),limb_counts=128,
                 word_normalizations=len(checks.proved),quotient_exponent_range=[0,7],
                 exits={'less':790,'equal':840,'greater':898})

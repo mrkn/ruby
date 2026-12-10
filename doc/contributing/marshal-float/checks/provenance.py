@@ -1,4 +1,5 @@
 """Rebuild observations from Git blobs and check reachable LLVM text and tables."""
+import proof_runtime
 import argparse
 import hashlib
 import json

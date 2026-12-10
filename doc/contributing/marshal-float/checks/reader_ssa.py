@@ -13,6 +13,7 @@ import re
 import z3 as z
 
 from bind_current import function
+from proof_runtime import require_unsat
 
 
 def bits(n, width):
@@ -268,9 +269,7 @@ class Checker:
             solver=z.Solver()
             solver.set(timeout=30000)
             solver.add(counter)
-            status=solver.check()
-            if status!=z.unsat:
-                raise ValueError((label,str(status),str(solver.model()) if status==z.sat else solver.reason_unknown()))
+            require_unsat(solver, label)
         self.proved[label]=len(paths)
 
 

@@ -1,4 +1,5 @@
 """Exhaust the decimal pairs in each selected rounding cell, using exact endpoints."""
+import proof_runtime
 import argparse
 from fractions import Fraction
 import hashlib

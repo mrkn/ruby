@@ -1,4 +1,5 @@
 """Extract the base parser's actual LLVM floating constants as binary64 words."""
+import proof_runtime
 import argparse
 from pathlib import Path
 import re

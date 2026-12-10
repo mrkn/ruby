@@ -1,4 +1,5 @@
 """Read LLVM assembly emitted from the bundled target bitcode; preserve SSA instructions."""
+import proof_runtime
 from pathlib import Path
 import re
 import subprocess

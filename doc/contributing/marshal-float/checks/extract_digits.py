@@ -1,4 +1,5 @@
 """Recognize all SSA instructions of the arm64 digit kernel by operands, not register names."""
+import proof_runtime
 import re,sys
 from pathlib import Path
 ir=Path(sys.argv[1]).read_text()

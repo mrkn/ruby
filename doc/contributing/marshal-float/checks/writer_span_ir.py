@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 
 from bind_current import function
+from proof_runtime import ContractMismatch
 
 
 def statements(ir, entry, inputs):
@@ -39,7 +40,7 @@ def rename(lines, registers):
 
 def require(a, b):
     if a != b:
-        raise ValueError((a,b))
+        raise ContractMismatch((a,b))
 
 
 def check_entrance(b):

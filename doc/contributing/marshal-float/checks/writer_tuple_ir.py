@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import z3 as z
+from proof_runtime import require_unsat
 
 from bind_current import function
 from provenance import SOURCE
@@ -126,7 +127,7 @@ def product_and_rounding(b):
     counter=z.Or(z.Extract(127,64,shifted)!=z.LShR(hi,6),
                  z.Extract(63,0,shifted)!=f,z.UGT(half,~f)!=z.ULT(f+half,f))
     sol=z.Solver(); sol.add(counter)
-    require(sol.check(),z.unsat)
+    require_unsat(sol, "fixed-point window and carry")
 
 
 def digits(ir,d):

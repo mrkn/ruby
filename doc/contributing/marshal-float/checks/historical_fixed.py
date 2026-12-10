@@ -43,8 +43,8 @@ def grid(n,p):
     return 53-n-logten(p)
 
 
-def as_affine_equal(a,b):
-    return a.const==b.const and a.terms==b.terms
+def require_affine_equal(a, b):
+    require((a.const, a.terms), (b.const, b.terms))
 
 
 def scans(base,current):
@@ -86,11 +86,11 @@ def scans(base,current):
                     require((sign,end,src,nd,nd0),(lit(int(minus)),('text',len(text)),('text',len(start)),len(full),len(full)))
                     for a,b in ((d,old.folded(full[:17])),(y,old.folded(full[:9])),
                                 (t,old.folded(full[9:17])),(p,lit(0))):
-                        assert as_affine_equal(a,b)
+                        require_affine_equal(a,b)
                     sign,d,p,end,trunc=run(currentvm,text+[lit(0)])
                     require((sign,end,trunc),(not minus,('s',len(text)),lit(0)))
-                    assert as_affine_equal(d,old.folded(digits[:19]))
-                    assert as_affine_equal(p,lit(len(digits)-min(len(digits),19)-int(dot)))
+                    require_affine_equal(d,old.folded(digits[:19]))
+                    require_affine_equal(p,lit(len(digits)-min(len(digits),19)-int(dot)))
                     counter+=1
     return counter
 

@@ -1,4 +1,5 @@
 """Inventory historical w_float spellings in local CRuby version tags."""
+import proof_runtime
 import argparse
 from collections import defaultdict
 import hashlib

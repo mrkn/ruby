@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 import z3 as z
+from proof_runtime import require_unsat
 from bind_current import function
 from provenance import SOURCE
 from writer_span_ir import norms, require, statements
@@ -47,7 +48,10 @@ def interval_contracts():
     """1 <= n <= 256, no address wrap. j is an arbitrary observed limb."""
     solver=z.Solver(); obligations=[]
     def prove(name,pre,goal):
-        solver.push();solver.add(*pre,z.Not(goal));require(solver.check(),z.unsat);solver.pop()
+        solver.push()
+        solver.add(*pre, z.Not(goal))
+        require_unsat(solver, name)
+        solver.pop()
         obligations.append(name)
     addr,i,n=[z.BitVec(s,64) for s in ('address','i','n')]
     dom=[z.UGE(n,1),z.ULE(n,256),z.ULT(i,n),z.ULE(addr,~(28+4*n)),addr&7==0]

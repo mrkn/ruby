@@ -1,4 +1,5 @@
 """Exhaust the single-digit scientific spelling from the 2010 Marshal writers."""
+import proof_runtime
 import argparse
 import hashlib
 import json

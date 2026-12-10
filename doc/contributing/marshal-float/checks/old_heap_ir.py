@@ -8,6 +8,7 @@ import re
 import sys
 
 import z3 as z
+from proof_runtime import require_unsat
 from gay_primitives_ir import cfg, reference_ir
 from provenance import SOURCE
 from writer_span_ir import norms,require
@@ -123,7 +124,10 @@ def check(ir):
     base=[p>=-343,p<=308,width>=1,width<=53,z.Or(scale==0,scale==106),be-scale>=-1074,be<=1023]
     obligations=[]
     def prove(name,test,extra=()):
-        s=z.Solver();s.add(*base,*extra,z.Not(test));require(s.check(),z.unsat);obligations.append(name)
+        s = z.Solver()
+        s.add(*base, *extra, z.Not(test))
+        require_unsat(s, name)
+        obligations.append(name)
     # The two entries allocate from the same original decimal Bigint class.
     for bb,i in ((657,660),(1175,1177)):
         start=b[bb].index(next(l for l in b[bb] if l.startswith('%'+str(i)+' =')))
