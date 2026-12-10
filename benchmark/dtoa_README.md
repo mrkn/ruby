@@ -1,6 +1,6 @@
 # Float-to-decimal conversion benchmarks
 
-Start with the [public API comparison](dtoa_pr/README.md). It runs the proposed Ruby methods, disables GC during each timed interval, and reports values per second. [December 10 results with PR #20557 at d183101cce](dtoa_results/2026-12-10-pr20557-d183101cce/README.ja.md).
+Start with the [public API comparison](dtoa_pr/README.md). It runs the proposed Ruby methods, disables GC during each timed interval, and reports values per second. [December 10 results on master `86ff446e40` with PR #20557 at `d183101cce`](dtoa_results/2026-12-10-master-86ff446e40/README.ja.md).
 
 ## Earlier experiments
 
