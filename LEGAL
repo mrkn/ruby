@@ -71,6 +71,12 @@ mentioned below.
   These files are from Żmij by Victor Zverovich, licensed under the
   {MIT License}[rdoc-ref:@MIT+License]. See missing/zmij/LICENSE.
 
+[doc/contributing/marshal-float/proof/Core.lean]
+[doc/contributing/marshal-float/proof/Zmij.lean]
+
+  These proofs are from Żmij by Victor Zverovich, licensed under the
+  {MIT License}[rdoc-ref:@MIT+License]. See doc/contributing/marshal-float/proof/LICENSE.
+
 [include/ruby/onigmo.h]
 [include/ruby/oniguruma.h]
 [regcomp.c]
@@ -456,8 +462,10 @@ mentioned below.
     {MIT License}[rdoc-ref:@MIT+License]
 
 [missing/dtoa.c]
+[doc/contributing/marshal-float/checks/reference/gay.ll]
 
-  This file is under these licenses.
+  The LLVM assembly is generated from util.c, which includes missing/dtoa.c.
+  See also doc/contributing/marshal-float/checks/reference/NOTICE.
 
   >>>
     Copyright (c) 1991, 2000, 2001:: by Lucent Technologies.

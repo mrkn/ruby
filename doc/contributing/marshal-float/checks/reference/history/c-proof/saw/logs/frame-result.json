@@ -1,0 +1,23 @@
+{
+  "marshal_unit_identical_after_renaming_and_source_locations": true,
+  "canonical_module_sha256": "3a609c25ef631f104835375f598457d03e58d26b76761dd16cde72a1beb2710f",
+  "w_float_blocks": 56,
+  "mode": 0,
+  "ndigits": 0,
+  "finite_nonzero_call_gates": [
+    [
+      "2",
+      "69"
+    ],
+    [
+      "69",
+      "98"
+    ],
+    [
+      "98",
+      "155"
+    ]
+  ],
+  "fp64_dispatch_counterexample": "unsat",
+  "special_input_bit_patterns": 9007199254740994
+}

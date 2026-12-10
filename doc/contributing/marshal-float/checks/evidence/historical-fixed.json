@@ -1,0 +1,35 @@
+{
+  "writers": {
+    "cf32125cff": {
+      "formatter": "8bffd9c7caa4c2f1f0127e9e633b718fba4f2b04d5f2c7a8a938d9bd5617c843",
+      "writer": "7f3455bac30b4eba7d023c7e19c8e885a702ef15828642551c386106f9b665b4"
+    },
+    "4eb19660e9": {
+      "formatter": "8bffd9c7caa4c2f1f0127e9e633b718fba4f2b04d5f2c7a8a938d9bd5617c843",
+      "writer": "e7e94f53b4c7878f0b55502b792a3a52505bd664798d30ddf8c66517547155e4"
+    }
+  },
+  "width_ranges": [
+    3697,
+    4353
+  ],
+  "symbolic_layouts": 1088,
+  "bigint_limb_capacities": 7,
+  "boundary": {
+    "rows": 12850,
+    "records_per_reader": 346212,
+    "readers": {
+      "base": {
+        "records": 346212,
+        "sha256": "abb854aa46d615389b98d88385418363a8e51c873344ddce2dfa1fb71a56c527"
+      },
+      "current": {
+        "records": 346212,
+        "sha256": "54ab1ffad3665be5a24ff4b66115f35505e811d7c5688e7ef47e5e9097ad094b"
+      }
+    },
+    "stream_sha256": "ae4253e7625f4cf7cfdf2ac8af84c60efa88c5b120c42b69edd6870387875340"
+  },
+  "old_ir_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7",
+  "new_ir_sha256": "2343fb21e540c45f770482fe94251d559ce7d439ad30b427133a2f12ce59c54e"
+}

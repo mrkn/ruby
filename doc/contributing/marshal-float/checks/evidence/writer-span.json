@@ -1,0 +1,27 @@
+{
+  "function_sha256": "d649332026a3d6a7c622c464ecd3f84f81d787b1a58061aca2f04d5734250337",
+  "decimal_instructions_compared": 162,
+  "zero_patterns_with_optional_digit": 131071,
+  "covered_blocks": [
+    5,
+    16,
+    18,
+    22,
+    23,
+    26,
+    84,
+    133,
+    134,
+    137,
+    177,
+    178,
+    181,
+    214,
+    217,
+    231,
+    234,
+    239,
+    246
+  ],
+  "bounded_power_exponents": 2046
+}

@@ -1,0 +1,19 @@
+{
+  "previous": "53613ad77ef65796fdfaaa0e526cb921ec7dec48",
+  "current": "ac78debea573936cd25771613d23db47dbbea01c",
+  "equal": {
+    "float_zmij": {
+      "items": 39,
+      "sha256": "17409ffd15f9c583008ea478da50753a573c4a3a346b08cccd7de7efcd01c9cd"
+    },
+    "marshal": {
+      "items": 247,
+      "sha256": "abe6379684a685f62fbb5f17f1b05b6b8fd8513d65db3511ae97b2c1c83ccd6b"
+    },
+    "util": {
+      "items": 42,
+      "sha256": "93f3c28b81d07aae47adcd50bfea462e9dbfbc00d47ac219e062796fcff79553"
+    },
+    "exponent_buffer_cases": 20256
+  }
+}

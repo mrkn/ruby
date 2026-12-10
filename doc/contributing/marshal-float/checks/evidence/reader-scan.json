@@ -1,0 +1,16 @@
+{
+  "symbolic_text_layouts": 4422,
+  "significant_digits": [
+    1,
+    17
+  ],
+  "exponent_digits": [
+    1,
+    3
+  ],
+  "fixed_fractional_leading_zeros": [
+    0,
+    3
+  ],
+  "ruby_strtod_sha256": "f80df4c054e895e9daaf8b10406d135fe3f8deda2dc2027d36673778c482e3d5"
+}

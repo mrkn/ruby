@@ -1,0 +1,10 @@
+{
+  "input_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7",
+  "digit_layouts": 168,
+  "digit_exponent_cases": 11084,
+  "quick_exits": 780,
+  "symbolic_multadd": [
+    "multadd_1",
+    "multadd_2"
+  ]
+}

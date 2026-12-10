@@ -1,0 +1,228 @@
+{
+  "date_jst": "2026-11-23",
+  "old": "11f224ae615f4e9bc84a73c959891be4ef208cd0",
+  "new": "2cc5ed8c38e374322df2bd4aa0525b2c9072ee60",
+  "saw": "1.6 68eed5f",
+  "target": "arm64-apple-darwin25.6.0",
+  "quorem": {
+    "symbolic_widths_added": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "saw_word_sweeps": 34,
+    "smt_control_queries": 51,
+    "actual_cryptol_control_exports": 17,
+    "cryptol_recompositions": 17
+  },
+  "old_entry": {
+    "normal": 53,
+    "subnormal": 52,
+    "sign": "symbolic",
+    "float_laws": "unsat",
+    "entry_specs": 105
+  },
+  "old_upper_cmp_widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "old_final_write_lengths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "new_prelude": {
+    "regular_nonzero_fraction_exponents": 2046,
+    "subnormal_exponents": 1,
+    "powers_compared_to_lean": 2046,
+    "field_identities": "unsat",
+    "variable_uses": [
+      "%14 = icmp eq i64 %6, 0",
+      "%166 = and i64 %3, 1",
+      "%167 = xor i64 %166, 1",
+      "%27 = and i64 %3, 1",
+      "%28 = xor i64 %27, 1",
+      "%4 = lshr i64 %3, 52",
+      "%6 = and i64 %3, 4503599627370495",
+      "%7 = lshr i64 %3, 63",
+      "%98 = or disjoint i64 %6, 4503599627370496"
+    ],
+    "actual_product_regions": 3
+  },
+  "new_digit_kernel": {
+    "production_instructions": 55,
+    "canonical_kernel_instructions": 42,
+    "immutable_scalar_or_vector_constants": [
+      "%232",
+      "%234",
+      "%247",
+      "%264"
+    ],
+    "lean_constants_sha256": "45b5cb78c3a64360b951ff6a4102712694b7bb554a9c08a78c4525c5b5cf2d7c",
+    "coefficient_bound": 10000000000000000,
+    "extra_digit_threshold": 1000000000000000
+  },
+  "reader_shapes": 493,
+  "previously_open_reader_shapes": 372,
+  "writer": {
+    "symbolic_layouts": 20889,
+    "including_unused_packed_length": 41145,
+    "reader_layouts_reached": 408,
+    "native_joined": 20889,
+    "table_sha256": "5c9bd138b916854360a2c95b35dce92439e3a794d0af46596218c41e0d631254"
+  },
+  "native_heap": {
+    "counts": {
+      "small_inputs": 131272,
+      "inputs": 163822,
+      "bigint_inputs": 32550,
+      "iterations": 531630
+    },
+    "complete_interval_exponent_fields": 2047,
+    "iterations_by_width": {
+      "24": 12014,
+      "25": 1606,
+      "23": 17342,
+      "22": 24238,
+      "21": 23974,
+      "20": 23538,
+      "19": 23990,
+      "18": 24180,
+      "17": 24116,
+      "16": 23332,
+      "15": 24190,
+      "14": 23920,
+      "13": 24300,
+      "12": 24056,
+      "11": 23344,
+      "10": 24192,
+      "9": 24112,
+      "8": 24248,
+      "7": 24026,
+      "6": 23456,
+      "5": 24046,
+      "4": 24196,
+      "3": 23874,
+      "2": 21340
+    },
+    "iteration_count_histogram": {
+      "1": 6,
+      "2": 8,
+      "17": 13924,
+      "16": 16434,
+      "15": 1886,
+      "14": 204,
+      "13": 18,
+      "12": 14,
+      "11": 10,
+      "10": 6,
+      "9": 6,
+      "8": 4,
+      "7": 8,
+      "6": 4,
+      "5": 6,
+      "4": 6,
+      "3": 6
+    },
+    "decisions": {
+      "up": 16688,
+      "more": 499080,
+      "down": 15862
+    },
+    "old_body_sha256": "44298924ef5df2c1a22b57a6e38704659f4584695edccc80f305a63f1df4e1cc"
+  },
+  "ruby": {
+    "cases": 163822,
+    "distinct_bits": 163758,
+    "framed_dump_bytes": 2422041,
+    "sha256": "bacc8e6bd4995cd7267d47f7d3d64ae82743939d36776b17fd70ec2c48dc7289",
+    "input_sha256": "4bbaa600b998ec0883a6790019cea2bbf15cf1bd3f62c75935f8c68c4a6c28a1",
+    "old_binary_sha256": "e8897c06ff428ba0b95f641156bb04635afd963344475f5453a7548450f82b93",
+    "new_binary_sha256": "b7c867fd79832210dee622bb7f9e844d15148fdad7389c477fa00d93218e4273"
+  },
+  "controls": {
+    "reader requires every branch guard": "SAW counterexample",
+    "wrong initial bigint exponent": "SAW counterexample",
+    "reversed numerator comparison": "Z3 counterexample",
+    "shortened writer end": {
+      "expected": 23,
+      "actual": 18
+    },
+    "borrow sign in actual Cryptol": "Lean equivalence rejected"
+  },
+  "public_attempts": [
+    {
+      "symbol": "ruby_dtoa",
+      "bits": "40c81c8000000000",
+      "status": "timeout"
+    },
+    {
+      "symbol": "ruby_zmij_dtoa",
+      "bits": "40c81c8000000000",
+      "status": "unsupported or internal"
+    },
+    {
+      "symbol": "ruby_dtoa",
+      "bits": "bfb999999999999a",
+      "status": "timeout"
+    },
+    {
+      "symbol": "ruby_zmij_dtoa",
+      "bits": "bfb999999999999a",
+      "status": "unsupported or internal"
+    },
+    {
+      "symbol": "ruby_dtoa",
+      "bits": "0000000000000001",
+      "status": "timeout"
+    },
+    {
+      "symbol": "ruby_zmij_dtoa",
+      "bits": "0000000000000001",
+      "status": "unsupported or internal"
+    }
+  ],
+  "old_carry": {
+    "proofs": 170,
+    "digits": [
+      1,
+      17
+    ],
+    "trailing_nines": "all",
+    "tie": "both"
+  }
+}

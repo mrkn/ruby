@@ -1,0 +1,14 @@
+{
+  "obligations": 218,
+  "exponents": [
+    0,
+    2046
+  ],
+  "arbitrary_fraction_bits": 52,
+  "upper_product": [
+    "restore for raw 1..1993",
+    "clamp for 1994",
+    "overflow for greater"
+  ],
+  "input_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7"
+}

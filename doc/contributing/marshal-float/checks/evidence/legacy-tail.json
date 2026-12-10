@@ -1,0 +1,21 @@
+{
+  "legacy": "83c8cd7199f25dfb490934a5227ec26770e292e4",
+  "suffix_length_histogram": [
+    1,
+    0,
+    255,
+    65280
+  ],
+  "load_blocks": [
+    3,
+    6,
+    9,
+    12,
+    18,
+    37,
+    45,
+    61,
+    68
+  ],
+  "helper_sha256": "57a1647e028cc5b5ffd84f0b7f27655154357b20f0bbc9ea68a6a32ebb9de72e"
+}

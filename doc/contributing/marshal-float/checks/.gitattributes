@@ -1,0 +1,3 @@
+# Preserve the input hashes in evidence/writer-contracts.json.
+ir_common.py whitespace=-blank-at-eof
+record-runtime.ll whitespace=-blank-at-eof

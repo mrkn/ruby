@@ -1,0 +1,26 @@
+{
+  "input_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7",
+  "decimal_grid_domains": 35429,
+  "candidate_width_trailing_pairs": 1431,
+  "raw_normal": [
+    55,
+    2046
+  ],
+  "raw_scaled_subnormal": [
+    55,
+    106
+  ],
+  "concrete_header": {
+    "decimal": "%658",
+    "candidate": "%684",
+    "scale": "%594",
+    "left": "%739",
+    "right": "%750",
+    "half": "%756",
+    "difference": "%757",
+    "ratio": "%1060",
+    "next": "%1151",
+    "endptr": "%393",
+    "sign": "%19"
+  }
+}

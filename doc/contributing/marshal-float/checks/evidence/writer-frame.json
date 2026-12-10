@@ -1,0 +1,19 @@
+{
+  "base": "86ff446e403d112211e268848875e851044ab21f",
+  "current": "53613ad77ef65796fdfaaa0e526cb921ec7dec48",
+  "frame_functions": [
+    "marshal_dump",
+    "rb_marshal_dump_limited",
+    "w_object",
+    "w_byte",
+    "w_long",
+    "w_bytes"
+  ],
+  "w_float_shared_instructions": 349,
+  "common_module_sha256": "719d06fa9939731f6231ab37627196439acc1ecfdc8f9f12850effb6651e7bbf",
+  "previous_saw_contracts": 140,
+  "fresh_string_flags": {
+    "base": 6924284427082137605,
+    "current": 6924284427082137605
+  }
+}

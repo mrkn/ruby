@@ -1,0 +1,18 @@
+{
+  "lower": "2^1024 - 2^970",
+  "upper": "2^1024 * (1+10^-10)",
+  "signed_inputs": 3994878,
+  "stream_sha256": "35794ac3d8ee984e16d0754b60e7f87ac5d4cab2747047e57179188ac47e8d8b",
+  "readers": {
+    "base": {
+      "rows": 8,
+      "signed_inputs": 3994878,
+      "executable_sha256": "f3288b021be55ed56cb9b4493e14686ac3db069d5572e9b5dad3a9adb3509a66"
+    },
+    "current": {
+      "rows": 8,
+      "signed_inputs": 3994878,
+      "executable_sha256": "996836f2c67d8c4261e265a465cb930628f13b9fa1a8293605f7e9fc044d9566"
+    }
+  }
+}

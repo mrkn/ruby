@@ -1,0 +1,16 @@
+{
+  "current": "53613ad77ef65796fdfaaa0e526cb921ec7dec48",
+  "base": "86ff446e403d112211e268848875e851044ab21f",
+  "vendor_in_current_adapter": {
+    "2cc5ed8c38e374322df2bd4aa0525b2c9072ee60": "eda4e149c692614d59fe7b79c049cb820148bfa47882b0fbcf607d31ee4e6510",
+    "53613ad77ef65796fdfaaa0e526cb921ec7dec48": "eda4e149c692614d59fe7b79c049cb820148bfa47882b0fbcf607d31ee4e6510"
+  },
+  "reachable_items": 39,
+  "compiled_target": "target datalayout = \"e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\"\ntarget triple = \"arm64-apple-macosx26.0.0\"",
+  "w_float_calls": {
+    "shortest": "%157 = call ptr @ruby_zmij_shortest_digits(double noundef %0, ptr noundef nonnull %12, ptr noundef nonnull %9, ptr noundef nonnull %10, ptr noundef nonnull %11) #24",
+    "exponent": "%198 = call i32 (ptr, i64, ptr, ...) @ruby_snprintf(ptr noundef %195, i64 noundef %196, ptr noundef nonnull @.str.46, i32 noundef %197) #24"
+  },
+  "old_w_float_source_equal": true,
+  "old_w_bytes_source_equal": true
+}

@@ -1,0 +1,7 @@
+{
+  "rows_with_arbitrary_nonzero_fraction": 2047,
+  "exhaustive_exact_powers": 2046,
+  "product_arms": 2,
+  "digit_ir_sha256": "45b5cb78c3a64360b951ff6a4102712694b7bb554a9c08a78c4525c5b5cf2d7c",
+  "source_rows_sha256": "51c0c54d45f9b017f3908bf147d7e4cd979133754092c5d1b6fffa7309404ead"
+}

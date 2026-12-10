@@ -1,0 +1,12 @@
+{
+  "base": {
+    "executable_sha256": "abb854aa46d615389b98d88385418363a8e51c873344ddce2dfa1fb71a56c527",
+    "observations_sha256": "1e17a161c0f415cb5f21805bb72e497fe8daddf0b97208d8c4dd226aeaac3a33"
+  },
+  "current": {
+    "executable_sha256": "54ab1ffad3665be5a24ff4b66115f35505e811d7c5688e7ef47e5e9097ad094b",
+    "observations_sha256": "1e17a161c0f415cb5f21805bb72e497fe8daddf0b97208d8c4dd226aeaac3a33"
+  },
+  "signed_mantissa_exponents": 11394,
+  "spellings_per_case": 3
+}

@@ -1,0 +1,61 @@
+{
+  "base": "86ff446e403d112211e268848875e851044ab21f",
+  "conversion": "53613ad77ef65796fdfaaa0e526cb921ec7dec48",
+  "formatter": "ac78debea573936cd25771613d23db47dbbea01c",
+  "tip": "74f78e00cbc09baa50bfa98f7b64a0cd8046ea20",
+  "legacy": "83c8cd7199f25dfb490934a5227ec26770e292e4",
+  "build": {
+    "architecture": "arm64",
+    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "sdk": "27.0",
+    "python": "3.15.2",
+    "saw": "1.6 (68eed5f release-1.6)",
+    "z3": "4.15.4",
+    "target": "target triple = \"arm64-apple-macosx26.0.0\"",
+    "rounding": "nearest, ties to even"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "local_modules": 141,
+    "lake_build_exit": 0,
+    "independent_kernel": {
+      "command": "lake env leanchecker --fresh MarshalFloat",
+      "exit": 0
+    },
+    "entry_point_axioms": {
+      "MarshalFloat.Target.Current.all_adapter_bytes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LoadCheck.both_master_words": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LoadCheck.original_word": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LoadCheck.Legacy.both_187": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LoadCheck.GayReader.both_padded": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "implementation_replay": {
+    "program": "checks/replay.py",
+    "with_saw": true,
+    "with_1_8_7_p374": true,
+    "exit": 0,
+    "official_1_8_7_tar_bz2_sha256": "b4e34703137f7bfb8761c4ea474f7438d6ccf440b3d35f39cc5e4d4e239c07e3"
+  }
+}

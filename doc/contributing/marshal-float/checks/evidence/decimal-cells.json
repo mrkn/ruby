@@ -1,0 +1,22 @@
+{
+  "radius": 128,
+  "positive_binary64_cells": 525950,
+  "rows": 857940,
+  "signed_inputs": 7610172,
+  "stream_sha256": "c198ce1848c10be5eadb9f381ec3cff0ae1461bccbc996143e64f7f4ae87c3ab",
+  "coefficient_max": 99999999999999999,
+  "p_min": -343,
+  "p_max": 308,
+  "readers": {
+    "base": {
+      "rows": 857940,
+      "signed_inputs": 7610172,
+      "executable_sha256": "f3288b021be55ed56cb9b4493e14686ac3db069d5572e9b5dad3a9adb3509a66"
+    },
+    "current": {
+      "rows": 857940,
+      "signed_inputs": 7610172,
+      "executable_sha256": "996836f2c67d8c4261e265a465cb930628f13b9fa1a8293605f7e9fc044d9566"
+    }
+  }
+}

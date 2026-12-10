@@ -1,0 +1,48 @@
+{
+  "checks": [
+    "signed arithmetic %672",
+    "signed arithmetic %675",
+    "signed arithmetic %706",
+    "no unsigned wrap %706",
+    "signed arithmetic %708",
+    "signed arithmetic %710",
+    "signed arithmetic %711",
+    "signed arithmetic %713",
+    "signed arithmetic %714",
+    "signed arithmetic %716",
+    "signed arithmetic %717",
+    "signed arithmetic %718",
+    "signed arithmetic %722",
+    "signed arithmetic %723",
+    "signed arithmetic %724",
+    "align field 673",
+    "align field 674",
+    "align field 722",
+    "align field 723",
+    "align field 724",
+    "helper shift and limb range",
+    "wider historical integer, scale zero",
+    "physical operands path 0",
+    "physical operands path 1",
+    "physical operands path 2",
+    "physical operands path 3",
+    "physical operands path 4",
+    "physical operands path 5",
+    "physical operands path 6",
+    "physical operands path 7",
+    "physical operands path 8"
+  ],
+  "paths": 9,
+  "pow5_cases": 5418,
+  "pow5_degree": "arbitrary d in 1..10^17-1",
+  "pow5_exponents": [
+    0,
+    343
+  ],
+  "capacity_words": 128,
+  "assumptions": [
+    "successful distinct allocations and single-threaded cache",
+    "decimal input Bigint and positive on-grid rv at loop entry"
+  ],
+  "input_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7"
+}

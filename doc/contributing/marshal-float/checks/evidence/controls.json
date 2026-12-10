@@ -1,0 +1,114 @@
+{
+  "swap_17th_digit_branch": {
+    "function": "ruby_zmij_shortest_digits",
+    "original": "br i1 %182, label %217, label %214",
+    "replacement": "br i1 %182, label %214, label %217",
+    "original_function_sha256": "d649332026a3d6a7c622c464ecd3f84f81d787b1a58061aca2f04d5734250337",
+    "mutated_function_sha256": "a0313905560da11286141ae7159ade2c18de10ecbeb6d6566941346ef7a19180",
+    "rejection": "ContractMismatch"
+  },
+  "change_decpt_by_one": {
+    "function": "ruby_zmij_shortest_digits",
+    "original": "%240 = add i32 %184, 17",
+    "replacement": "%240 = add i32 %184, 16",
+    "original_function_sha256": "d649332026a3d6a7c622c464ecd3f84f81d787b1a58061aca2f04d5734250337",
+    "mutated_function_sha256": "3f47211cf29c0c683574ce67dad8b1dd0e9102f0988f28c5e2ca6b0f87db8ce0",
+    "rejection": "ContractMismatch"
+  },
+  "drop_fractional_decimal_adjustment": {
+    "function": "ruby_strtod",
+    "original": "%114 = add i64 %94, -1",
+    "replacement": "%114 = add i64 %94, 0",
+    "original_function_sha256": "3582b3a11f620d23f970ac69acd80a79232367d58f86ddc997e474e483cd9463",
+    "mutated_function_sha256": "18b685db876640338148ba338b0ad5889a2d699e39f66c7edc08fa1552579931",
+    "rejection": "ContractMismatch"
+  },
+  "return_wrong_end_pointer": {
+    "function": "ruby_strtod",
+    "original": "store ptr %218, ptr %1",
+    "replacement": "store ptr %0, ptr %1",
+    "original_function_sha256": "3582b3a11f620d23f970ac69acd80a79232367d58f86ddc997e474e483cd9463",
+    "mutated_function_sha256": "b501ccf1e9a378a6439798427a33c678c17d669bee4d3e4f09f0a39475feeb8c",
+    "rejection": "ContractMismatch"
+  },
+  "reverse_mantissa_byte_offset": {
+    "function": "load_mantissa",
+    "original": "%40 = getelementptr i8, ptr %38, i64 1",
+    "replacement": "%40 = getelementptr i8, ptr %38, i64 0",
+    "original_function_sha256": "57a1647e028cc5b5ffd84f0b7f27655154357b20f0bbc9ea68a6a32ebb9de72e",
+    "mutated_function_sha256": "a243b6d98a1522f7bccdad2cbfe3e3b3787783c79158e6283da36e06eadb15ea",
+    "rejection": "ContractMismatch"
+  },
+  "skip_one_word_on_copy": {
+    "function": "lshift",
+    "original": "%73 = getelementptr i8, ptr %71, i64 4",
+    "replacement": "%73 = getelementptr i8, ptr %71, i64 8",
+    "original_function_sha256": "6080f7318267e0da14482a814bab0fd285bda501eea6176439720be9fe2a876c",
+    "mutated_function_sha256": "506e175b85756ee9f0ad287e9d61ca4b90df533ea4d1a103b77fe2b5997c372e",
+    "rejection": "ContractMismatch"
+  },
+  "do_not_flush_pending_zeros": {
+    "function": "ruby_strtod",
+    "original": "%277 = add i32 %271, %265",
+    "replacement": "%277 = add i32 %271, 0",
+    "original_function_sha256": "3121843fbf4c51faed1c31e5de3d3fb4fb3581cfa5f5b83a9d625a8e7ff454f5",
+    "mutated_function_sha256": "30d271df07dabab4a823bcca0ef17b525280a572097e78dcbd4dd38b386bf9b7",
+    "rejection": "ContractMismatch"
+  },
+  "incorrect_scale_floor": {
+    "function": "ruby_strtod",
+    "original": "%565 = sub nsw i32 107, %564",
+    "replacement": "%565 = sub nsw i32 106, %564",
+    "original_function_sha256": "3121843fbf4c51faed1c31e5de3d3fb4fb3581cfa5f5b83a9d625a8e7ff454f5",
+    "mutated_function_sha256": "c3d239008b0b29c7512c4ba814cc2fd708504d79f90f21b319f1c447bdd14d25",
+    "rejection": "ContractMismatch"
+  },
+  "shift_wrong_bigint": {
+    "function": "ruby_strtod",
+    "original": "@lshift(ptr noundef nonnull %744, i32 noundef %723)",
+    "replacement": "@lshift(ptr noundef nonnull %744, i32 noundef %724)",
+    "original_function_sha256": "3121843fbf4c51faed1c31e5de3d3fb4fb3581cfa5f5b83a9d625a8e7ff454f5",
+    "mutated_function_sha256": "0de552803c16e9235c0f68f4ccabe7570a678ccaf76a10d94fb099eb9c65f106",
+    "rejection": "ContractMismatch"
+  },
+  "swap_multiword_order": {
+    "function": "ruby_strtod",
+    "original": "br i1 %783, label %790, label %898",
+    "replacement": "br i1 %783, label %898, label %790",
+    "original_function_sha256": "3121843fbf4c51faed1c31e5de3d3fb4fb3581cfa5f5b83a9d625a8e7ff454f5",
+    "mutated_function_sha256": "8b4decf8e6e8b5d4c3433d7fe12c1b4e20ad5b1d40b2018a3230fb3a7379d680",
+    "rejection": "ContractMismatch"
+  },
+  "use_previous_candidate_at_back_edge": {
+    "function": "ruby_strtod",
+    "original": "%684 = phi double [ %595, %668 ], [ %1176, %1175 ]",
+    "replacement": "%684 = phi double [ %595, %668 ], [ %595, %1175 ]",
+    "original_function_sha256": "3121843fbf4c51faed1c31e5de3d3fb4fb3581cfa5f5b83a9d625a8e7ff454f5",
+    "mutated_function_sha256": "18bf5e480f70af2607653a793ebc6fd4082e7ec9360f44534135b43b59055fd5",
+    "rejection": "ContractMismatch"
+  },
+  "change_initial_decimal_shift": {
+    "function": "ruby_strtod",
+    "original": "%456 = add i32 %402, %455",
+    "replacement": "%456 = sub i32 %402, %455",
+    "original_function_sha256": "3121843fbf4c51faed1c31e5de3d3fb4fb3581cfa5f5b83a9d625a8e7ff454f5",
+    "mutated_function_sha256": "c3e853843552362769eb1d6f66cf020b367f4347ba533a3997912ccb17305226",
+    "rejection": "ContractMismatch"
+  },
+  "double_decimal_exponent_of_discarded_zero": {
+    "function": "ruby_strtod",
+    "original": "%60 = add i64 %44, 1",
+    "replacement": "%60 = add i64 %44, 2",
+    "original_function_sha256": "3582b3a11f620d23f970ac69acd80a79232367d58f86ddc997e474e483cd9463",
+    "mutated_function_sha256": "9ca24422b520b03222d8f0cbfde66329c270652e23315c07c6f1bc2f51ba8c42",
+    "rejection": "ContractMismatch"
+  },
+  "initial_approximation_uses_eighteen_digits": {
+    "function": "ruby_strtod",
+    "original": "@llvm.smin.i32(i32 %321, i32 17)",
+    "replacement": "@llvm.smin.i32(i32 %321, i32 18)",
+    "original_function_sha256": "3121843fbf4c51faed1c31e5de3d3fb4fb3581cfa5f5b83a9d625a8e7ff454f5",
+    "mutated_function_sha256": "0bcc5f3cafeeae5b920481964c0fe05c5d7afa4a5ce044774660d798f7c3261c",
+    "rejection": "ContractMismatch"
+  }
+}
