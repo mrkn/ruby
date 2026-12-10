@@ -32,7 +32,7 @@ Sources:
   generator, and table test are copied intact. A test-extension translation
   unit renames its entry points to coexist with Ruby. Its parser is not wired
   into this branch's Ruby input conversion.
-* fpfmt: `ruby/ruby` PR #20557 at `dfb5c582b9`, including the fast path for integer-valued Floats below 2**53. Its digit generator is
+* fpfmt: `ruby/ruby` PR #20557 at `d183101cce`, including the integer path, trailing-zero removal and digit-pair writer. Its digit generator is
   local to the comparison extension.
 * fpconv: `ruby/json@v3.1.0`, `ext/json/ext/vendor/fpconv.c`, unmodified, BSL-1.0.
   The copy bundled with json.gem 3.2.0 is byte-identical.

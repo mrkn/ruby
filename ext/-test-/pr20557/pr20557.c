@@ -1,4 +1,4 @@
-/* Comparison-only copy of ruby/ruby#20557, dfb5c582b9. */
+/* Comparison-only copy of ruby/ruby#20557, d183101cce. */
 #include <errno.h>
 #include <float.h>
 #include <limits.h>
@@ -6,6 +6,7 @@
 #include <string.h>
 #include "ruby.h"
 #include "internal.h"
+#include "internal/bignum.h"
 #include "internal/bits.h"
 #include "ruby/util.h"
 
