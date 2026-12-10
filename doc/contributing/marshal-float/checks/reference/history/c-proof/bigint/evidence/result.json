@@ -1,0 +1,362 @@
+{
+  "old_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+  "checks": {
+    "shift": {
+      "old_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+      "function": "lshift",
+      "blocks": 14,
+      "z3": "4.15.4",
+      "unsat": 229,
+      "live_words": [
+        0,
+        128
+      ],
+      "input_capacity_class": [
+        0,
+        8
+      ],
+      "positive_shift_bits": [
+        1,
+        2048
+      ],
+      "allocator": "successful, fresh aligned allocation"
+    },
+    "diff": {
+      "old_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+      "function": "diff",
+      "z3": "4.15.4",
+      "unsat": 208,
+      "arithmetic_blocks": 11,
+      "comparison_prefix": "difference_order",
+      "positive_operand_words": [
+        1,
+        128
+      ],
+      "capacity_class": [
+        0,
+        8
+      ]
+    },
+    "ten": {
+      "old_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+      "function": "multadd",
+      "z3": "4.15.4",
+      "unsat": 167,
+      "multipliers": [
+        5,
+        10,
+        25,
+        125
+      ],
+      "addend": 0,
+      "word_lengths": [
+        0,
+        128
+      ],
+      "input_capacity_class": [
+        0,
+        8
+      ],
+      "blocks": 10
+    },
+    "product": {
+      "old_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+      "function": "mult",
+      "z3": "4.15.4",
+      "unsat": 273,
+      "domain": "two positive canonical operands, disjoint or the same object",
+      "operand_words": [
+        1,
+        128
+      ],
+      "capacity_classes": [
+        0,
+        8
+      ],
+      "blocks": 17
+    },
+    "digit": {
+      "old_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+      "function": "ruby_dtoa",
+      "z3": "4.15.4",
+      "unsat": 477,
+      "exit_paths": {
+        "carry": 6,
+        "lower": 17,
+        "upper": 6,
+        "continue": 1
+      },
+      "backedge_ownership_cases": 12,
+      "assumed_callee_interfaces": [
+        "quorem",
+        "diff",
+        "lshift",
+        "multadd"
+      ],
+      "comparison_interfaces": [
+        "low",
+        "upper",
+        "twice"
+      ]
+    },
+    "cache": {
+      "old_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+      "function": "pow5mult",
+      "cases": 2934,
+      "exponents": [
+        0,
+        325
+      ],
+      "initial_cached_prefixes": [
+        0,
+        8
+      ],
+      "opaque_suffix_beyond_observed_prefix": true,
+      "reachable_blocks": [
+        "2",
+        "5",
+        "12",
+        "16",
+        "20",
+        "24",
+        "27",
+        "42",
+        "46",
+        "52",
+        "55",
+        "56",
+        "58",
+        "62",
+        "66",
+        "70",
+        "73",
+        "77",
+        "83"
+      ],
+      "callee_contracts": [
+        "mult",
+        "multadd"
+      ]
+    },
+    "header": {
+      "old_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+      "functions": [
+        "Balloc",
+        "hi0bits",
+        "ruby_dtoa"
+      ],
+      "unsat": 77,
+      "z3": "4.15.4",
+      "highest_word_bits": [
+        0,
+        32
+      ],
+      "words": [
+        1,
+        128
+      ],
+      "capacity_class": [
+        0,
+        8
+      ],
+      "copy": "same-capacity fresh block, sign, length, all active words; doubled clone"
+    },
+    "complete": {
+      "bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+      "names": [
+        "decade",
+        "low",
+        "difference_order",
+        "upper",
+        "twice"
+      ],
+      "equal_word_lengths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128
+      ],
+      "arbitrary_unequal_lengths_0_to_128": true,
+      "contracts": 645
+    }
+  },
+  "kernel_checked": {
+    "ShiftImage": {
+      "MarshalFloat.OldHeap.shift_loop_mac": [
+        "propext"
+      ],
+      "MarshalFloat.OldHeap.zero_header": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MarshalFloat.OldHeap.shift_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "DifferenceImage": {
+      "MarshalFloat.OldHeap.borrow_word": [
+        "propext"
+      ],
+      "MarshalFloat.OldHeap.positive_difference": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MarshalFloat.OldHeap.upper_order": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "ProductImage": {
+      "MarshalFloat.OldHeap.product_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "DigitImage": {
+      "MarshalFloat.OldHeap.decision": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "mutation_controls": [
+    "lshift",
+    "diff",
+    "multadd",
+    "mult",
+    "last-digit",
+    "cache"
+  ],
+  "z3": "4.15.4"
+}

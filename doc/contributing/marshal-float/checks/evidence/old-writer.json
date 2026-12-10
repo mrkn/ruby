@@ -1,0 +1,17 @@
+{
+  "unsat": {
+    "initial": 577,
+    "distinct": 1286,
+    "shared": 1163,
+    "shift": 229,
+    "diff": 208,
+    "ten": 167,
+    "product": 273,
+    "header": 77
+  },
+  "cache_transitions": 2934,
+  "saw": {
+    "low_word_widths": 25,
+    "comparison_contracts": 645
+  }
+}

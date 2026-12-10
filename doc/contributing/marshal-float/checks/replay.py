@@ -9,12 +9,10 @@ from provenance import BASE, CURRENT, SOURCE
 
 
 def main():
-    if not __debug__:
-        sys.exit("Run with Python assertions enabled.")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("work", type=Path, help="directory containing {base,conversion,formatter,tip}/{src,build}")
     cli.add_argument("--legacy-ruby", type=Path, help="also cross-load records written by Ruby 1.8.7-p374")
-    cli.add_argument("--saw", type=Path, help="also replay the Marshal/String and dtoa carry contracts with SAW 1.6")
+    cli.add_argument("--saw", type=Path, help="also check the Marshal/String and dtoa numerical contracts with SAW 1.6")
     args = cli.parse_args()
     work = args.work.resolve()
     out = work / "results"
@@ -45,6 +43,9 @@ def main():
     step("bind_current", "--src", conversion / "src", "--build", conversion / "build", "--out", out / "binding")
     adapter = out / "binding/actual-adapter.ll"
     observer = out / "inputs" / CURRENT[:12] / "probe.ll"
+    step("test_controls")
+    solver = ["--saw", args.saw.resolve()] if args.saw else []
+    step("old_writer_ir", "--out", out / "old-writer", *solver)
     step("writer_integer_ir", "--ir", adapter, "--out", out / "writer-integer.json")
     step("writer_tuple_ir", "--observer", observer, "--out", out / "tuple")
     step("writer_span_ir", "--ir", adapter, "--observer", observer, "--out", out / "writer-span.json")

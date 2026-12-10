@@ -1,0 +1,23 @@
+{
+  "origin_master": {
+    "revision": "11f224ae615f4e9bc84a73c959891be4ef208cd0",
+    "binary_sha256": "e8897c06ff428ba0b95f641156bb04635afd963344475f5453a7548450f82b93",
+    "verified_blobs": {
+      "marshal.c": "3b331320aae9b6fb33d21acc1ed81dcebe15316c",
+      "missing/dtoa.c": "2a460959b079534fe4de4185a00f466fe3127dee",
+      "util.c": "4c52c6adf93baf2f06ea51e91b35dbf0b6cc579d"
+    }
+  },
+  "zmij": {
+    "revision": "2cc5ed8c38e374322df2bd4aa0525b2c9072ee60",
+    "binary_sha256": "f7d7905508cced4be0d39b7c0b93a3e32615ce8effa70164bf7ec985110d2173",
+    "verified_blobs": {
+      "marshal.c": "7616c99a913bafda38ead4979e25c09cd3ae0c53",
+      "missing/dtoa.c": "2a460959b079534fe4de4185a00f466fe3127dee",
+      "util.c": "4c52c6adf93baf2f06ea51e91b35dbf0b6cc579d",
+      "float_dtoa.c": "f45ea6a7e0dae94aa92ed3f292eb5cbda5bac3ac",
+      "float_zmij.c": "0eacaf8295bd77037cb4fbd6cc01344ab74fb762",
+      "missing/zmij/zmij.c": "65c652269a09063dcfbe786baf53f90f1e874ca4"
+    }
+  }
+}

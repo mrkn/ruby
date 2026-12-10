@@ -1,0 +1,200 @@
+{
+  "pinned_bitcode": {
+    "gay": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+    "zmij": "10dc9bb30b25e95d16f63ca22e9f945850196567b3238d2b8786f09d639f6e62",
+    "adapter": "e7b6e7c5ba0b4269945b4027870e66382c8821a6d47fcf0fa624a9afc309f4db",
+    "old-frame": "2d1f9cddf8733bc41a22734566bc0a8fc8b7cf7c6d6d8a8d4240ab9a7e154ac4",
+    "new-frame": "9aaeec62dc70c71cedc9c258afbf8408ede03bef25f0854c50c20f2a0f35b48c"
+  },
+  "old_estimate": {
+    "ssa": 11,
+    "signed_grid_widths": 138,
+    "binary_exponents": 2098,
+    "decade_intervals": 2729,
+    "ground_ieee_endpoint_evaluations": 21832
+  },
+  "old_entry_significand_classes": 1431,
+  "old_bigint_scalar_shifts": {
+    "outputs": [
+      "numerator power of five",
+      "denominator power of five",
+      "margin shift",
+      "numerator shift",
+      "denominator shift",
+      "asymmetric power"
+    ],
+    "input": "symbolic finite fields, width, trailing zeros, decade, top word bit count"
+  },
+  "old_small": {
+    "memory_path_lengths": 15,
+    "ieee_digit_contracts": 150,
+    "ieee_cast_contracts": 10,
+    "feasible_decimal_length_and_trailing_zero_pairs": 120,
+    "solver_queries": 478
+  },
+  "new_writer": {
+    "input": "one magnitude",
+    "external_numeric_writes": 0,
+    "live_values": [
+      "%226",
+      "%227",
+      "%228",
+      "%231",
+      "%274",
+      "%286",
+      "%8",
+      "%9"
+    ],
+    "recovered_original_blocks": 20,
+    "checked_register_kernel": true
+  },
+  "new_register_cases": 792,
+  "new_shape_exponent_pairs": 20889,
+  "lean_checked_declarations": 14,
+  "caller": {
+    "length_contracts": {
+      "1": 12,
+      "2": 14,
+      "3": 16,
+      "4": 18,
+      "5": 20,
+      "6": 22,
+      "7": 24,
+      "8": 26,
+      "9": 28,
+      "10": 30,
+      "11": 32,
+      "12": 34,
+      "13": 36,
+      "14": 38,
+      "15": 40,
+      "16": 42,
+      "17": 44
+    },
+    "total": 476,
+    "reachable_event_format": "e%d",
+    "exponent_range": [
+      -324,
+      308
+    ]
+  },
+  "integer_suffix": {
+    "compilation_units": {
+      "old": "bf1a6973db80375e547012c42699500451cc7df95b5c5d57a799dc55380976fe",
+      "new": "649530497fb6b4982ed7dbf930d6ad00b0f86b677757ec9a82e7978a658972ef"
+    },
+    "symbolic_contracts": 12,
+    "degrees": 633,
+    "buffer_sizes": 19,
+    "abi_integer_fetch": [
+      "ldr x8, [x0]",
+      "add x9, x8, #8",
+      "str x9, [x0]",
+      "ldr w0, [x8]"
+    ]
+  },
+  "public_source_hashes": {
+    "1": {
+      "previous_public_ir": "7218a0ed3f56d89eab07e19b3537707431528ec3aaf08204e3d37093497715af",
+      "register_public_ir": "77f19b41cb921e0d0f1f99b53416931d41fe347f54bfa02fad88fe5d1793bbca",
+      "register_bitcode": "a2424f8fe5bc5cfc9ebbce205d007baa4dcc83dd9ed976d2d003d6788792ae90",
+      "certificates": 48
+    },
+    "2": {
+      "previous_public_ir": "194fa76d8e2cdb70bb25bbf20a4894e557841d76832ce8467481a2df9edbc974",
+      "register_public_ir": "ee6a4d5abae1ad5d123eef0f1bc87c917407cfe3caaeb03c96a36bfd14025b1f",
+      "register_bitcode": "6a2491a8189452e565c2c21ce6eccaa8fa8f8abf5be4f8d54e741fd96a71509e",
+      "certificates": 48
+    },
+    "3": {
+      "previous_public_ir": "6bff665ea4817236ebddaec73fa2a7cfad74eb946e78fd6c5f856147451965ca",
+      "register_public_ir": "72fe79c329bd76c83076438df5efffc3dca545ca650cf6653c21b2615c116bf6",
+      "register_bitcode": "0f11e8b6168a7a5f845a6b23a930098fbe4c33ac29af091319c87cc22363e9f6",
+      "certificates": 48
+    },
+    "4": {
+      "previous_public_ir": "89f7107fb961da2fc5019fa0321f4185e21818a32c5a6edbd1b823bd3f23bd18",
+      "register_public_ir": "5ea4c1b0447099fa441b92b9ac37b564cadf21520f002ea197094a96aad6ac42",
+      "register_bitcode": "cf58ab3acdcd4ce31e8ed9e2351caa67e7f90f74d72e61e008e8ee65df44043a",
+      "certificates": 48
+    },
+    "5": {
+      "previous_public_ir": "0e3e8dc8a57a01e13c58433f47343f72dd5583bb9309826891c7953495217b49",
+      "register_public_ir": "92f683dd40c9c6c3b003f5dbfce59a9fa6629d63da08be30b1a44f4370987679",
+      "register_bitcode": "1736b8f0d16a7550f2b7005700fdfb2e055fc4bfc33de5a5377ff553acb49cb2",
+      "certificates": 48
+    },
+    "6": {
+      "previous_public_ir": "b68ed662b92a48f1eca862bdda7a694d14cb0cdb16fed063894abb029ed167e2",
+      "register_public_ir": "3d836d964c43049fb95d2748fa9562f4cc46b7852c2d9f9608f5ca39ba9e0ba2",
+      "register_bitcode": "d61e35097abc92bb8c965c583a2233b75b2c2aedd17e202936e24521edaea1f1",
+      "certificates": 48
+    },
+    "7": {
+      "previous_public_ir": "9daf1c31fee35fbae291789fad870e2d9694f5ab66a1770883db9181e34d474b",
+      "register_public_ir": "d338752f643bb8fcf311ed68c96af08ea41c5fb6d5d7ba66039223e46dc82390",
+      "register_bitcode": "17a801c411926a5896869013878c5f90f4adf07c2ce3a5842387a3efc2433943",
+      "certificates": 48
+    },
+    "8": {
+      "previous_public_ir": "97737641af20cd7381bb770bcc0040b1de0b47aaca7a2ce5dc966ad0fc052755",
+      "register_public_ir": "bcc3f9beef099f107d1357de6a9c9e3fe80fb7eb51ebdd7fe03b493fdc6ae364",
+      "register_bitcode": "d6499ada6a24c700601f10bcfd76bdf34265e8c96341fdc76be538567fa3e91f",
+      "certificates": 48
+    },
+    "9": {
+      "previous_public_ir": "f91994776fd9b03563ffe55bac4cfc5b2e2cad999fa5c6bd0e1439aa4b822556",
+      "register_public_ir": "79a0ce9fd2bba881823d3738d2051499ce4b59cbb281b5023df0853fd1fc7942",
+      "register_bitcode": "67025efbcd46950f07c58d8429ad537747b4fb499ff97ee49850469ac71842d7",
+      "certificates": 48
+    },
+    "10": {
+      "previous_public_ir": "22be8306783a534759b0738b3975fd8bab53b81b9002becc4f2f282cd8f4f4e1",
+      "register_public_ir": "670fd1870b98b1776009af6977302579500da31652ecaa41155637713c950bfa",
+      "register_bitcode": "c489e1a0119da56c6b73087c25248f6e0ed52ddb7a739356a32417ec58771f8a",
+      "certificates": 48
+    },
+    "11": {
+      "previous_public_ir": "653111129d8574c9038af9e6388e618193fcc967d2b194bf5c1bc1dd69aa0f6a",
+      "register_public_ir": "be87dc8b220df4a93b54806679ab9ce8b789f141a5d2ad92910d4cdeaecd4b34",
+      "register_bitcode": "de8b807350062ed9fe83e81533e6fcfeef0c93081585058c93ebf82facc8bc38",
+      "certificates": 48
+    },
+    "12": {
+      "previous_public_ir": "deaa64b5be2a469e99b27703afea4d3ee57eb0ddf1dad6fea57154ddd2069b60",
+      "register_public_ir": "9adda8042a6fef0c8d265b94c6d7ecaf4c901c0584013371520a0ce3a51b250a",
+      "register_bitcode": "f3d81dd907d54ed595c7fb3b4b8d7ad995de1c92518b75327728028b7b758b4b",
+      "certificates": 48
+    },
+    "13": {
+      "previous_public_ir": "e64aacbd4463390df103227fce2724cfd1446f2c1df0d909667b7d87d135ae47",
+      "register_public_ir": "2669f160a1c24a4521c75c3c4999c127aebb5851fe077c4c76d969a740d40282",
+      "register_bitcode": "a6858b1f7be18f8218916b27ba02fb10075619e833e26494572a310ec1658f17",
+      "certificates": 48
+    },
+    "14": {
+      "previous_public_ir": "11d7caba766a286071b237d91aae80494e51c1ff1d78000e15f969cbe9608cd7",
+      "register_public_ir": "c40140b85a466e0d68379440d82fad8803293dc3072224c67acb1484e322b265",
+      "register_bitcode": "624fde8edd3de9f160fa2c16594ae0bc22eca1ae1326874bc5ca596ba6d01a2e",
+      "certificates": 48
+    },
+    "15": {
+      "previous_public_ir": "d3c18a4fea525f49d70fbb95b14441562815f8d8a9596a06658d274d69347b10",
+      "register_public_ir": "83fb7c96e7ce2d96a7c1c481a5a835c4986951dbdc5be7837141c72620621051",
+      "register_bitcode": "031670a005df0a6102f73a66afc1b60ac54e3aaff30faa77434eed5d70a0f2a7",
+      "certificates": 48
+    },
+    "16": {
+      "previous_public_ir": "aa22fa6320248247115688e957cd7c1763a2d7a86379262881557f4f18e9e12f",
+      "register_public_ir": "5a3c1dd815dfb20ed76e56783d76bc4260ed5633502319648714d89a19459342",
+      "register_bitcode": "46bba4a3914f62b0d4bd21c495094dd024cb6262be088fcf1b1e4823ff6dfd38",
+      "certificates": 48
+    },
+    "17": {
+      "previous_public_ir": "6a420089b9b85870b4fa6b46930c110aec4e86b6d1a26564430e0c95b2e2034b",
+      "register_public_ir": "6c83cf38206ccafdc585c3cf099b0c6be04dd0144acec865903923da3a6d5d53",
+      "register_bitcode": "f37333b6788e272faa78ddd1fe6f0d3c7a6daa770596471a887c15cfa13c23a8",
+      "certificates": 24
+    }
+  }
+}
