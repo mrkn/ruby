@@ -1,6 +1,8 @@
 # Comparing Ruby float conversion PRs
 
-[December 10 results for the rebased Żmij PR](../dtoa_results/2026-12-10-rebased-pr/README.ja.md) · [All results by workload](../dtoa_results/2026-12-10-rebased-pr/tables.md)
+[December 10 results for the Żmij integer sprintf change](../dtoa_results/2026-12-10-sprintf-stack/README.ja.md) · [All 50 workload rows](../dtoa_results/2026-12-10-sprintf-stack/tables.md)
+
+[Earlier December 10 results before the sprintf change](../dtoa_results/2026-12-10-rebased-pr/README.ja.md)
 
 The December 8 measurement used the build recipe at `86d39bd5ff`. [Marshal stack-buffer results and per-digit tables](../dtoa_results/2026-12-08-marshal-stack/README.ja.md)
 
