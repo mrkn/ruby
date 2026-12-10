@@ -1,0 +1,13 @@
+{
+  "fraction_step_cases": 322,
+  "symbolic_layouts": 12378,
+  "exponent_leading_zero_cases": true,
+  "observations": [
+    "coefficient",
+    "first nine digits and remaining digits",
+    "decimal power",
+    "sign",
+    "endptr",
+    "s2b start and both digit counts"
+  ]
+}

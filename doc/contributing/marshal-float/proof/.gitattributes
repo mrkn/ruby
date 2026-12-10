@@ -1,0 +1,11 @@
+# Keep the archived Lean sources byte-for-byte reproducible.
+OldSmall.lean whitespace=-blank-at-eol
+CHeapEntry.lean whitespace=-blank-at-eof
+CHeapInduction.lean whitespace=-blank-at-eof
+CHeapRows.lean whitespace=-blank-at-eof
+DifferenceImage.lean whitespace=-blank-at-eof
+DigitImage.lean whitespace=-blank-at-eof
+InitialImage.lean whitespace=-blank-at-eof
+ProductImage.lean whitespace=-blank-at-eof
+SAWDivisor.lean whitespace=-blank-at-eof
+ShiftImage.lean whitespace=-blank-at-eof

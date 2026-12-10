@@ -1,0 +1,20 @@
+{
+  "function_sha256": "419e60406fdc12f9404122923d2adf5e29937c78099006e7ec11f730d16dcda0",
+  "gate_exponents": 53,
+  "decimal_length_and_trailing_zero_classes": 136,
+  "precision_cut_block_reached": false,
+  "entry_blocks": [
+    5,
+    9,
+    13,
+    16,
+    30,
+    34,
+    40,
+    43,
+    51,
+    56,
+    143,
+    145
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "obligations": 223,
+  "normal_adjustment": "1 <= magnitude < 64, both signs, arbitrary fraction",
+  "normal_margin": 64,
+  "scaled_adjustment": "1..63 on the nonnegative subnormal grid",
+  "scaled_exponents": [
+    55,
+    106
+  ],
+  "input_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7"
+}

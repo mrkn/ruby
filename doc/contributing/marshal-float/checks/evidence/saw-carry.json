@@ -1,0 +1,9 @@
+{
+  "proofs": 170,
+  "digits": [
+    1,
+    17
+  ],
+  "trailing_nines": "all",
+  "tie": "both"
+}

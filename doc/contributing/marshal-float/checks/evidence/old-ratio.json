@@ -1,0 +1,14 @@
+{
+  "input_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7",
+  "limb_counts": 128,
+  "word_normalizations": 96,
+  "quotient_exponent_range": [
+    0,
+    7
+  ],
+  "exits": {
+    "less": 790,
+    "equal": 840,
+    "greater": 898
+  }
+}

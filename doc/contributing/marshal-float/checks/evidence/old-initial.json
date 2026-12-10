@@ -1,0 +1,11 @@
+{
+  "input_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7",
+  "exact_initial_products": 17,
+  "decimal_exponents": 652,
+  "nonempty_coefficient_ranges": 10761,
+  "normal_operation_intervals": 31402,
+  "ranges_allowing_top_clamp": 8,
+  "min_rational": "2^-1076",
+  "max_rational": "2^1024 * (1+10^-10)",
+  "bounds": "monotone IEEE RNE with exact rational endpoints"
+}

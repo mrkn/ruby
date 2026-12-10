@@ -1,0 +1,58 @@
+{
+  "prior_bitcode": "881712dabf6e0f707af92132d6caf48dc154f2a7f9edd0d768bb355bd3cc4dab",
+  "input_sha256": "7ab8896d327a506375482d4bbee4a4456b15ec0a79dae7c157f0cb1a642f02b7",
+  "checks": [
+    "intrinsic length",
+    "last limb and successor",
+    "prefix starts empty False",
+    "one word advances prefix False",
+    "prefix starts empty True",
+    "one word advances prefix True"
+  ],
+  "entries": {
+    "ruby_dtoa": {
+      "identical_functions": [
+        "Balloc",
+        "d2b",
+        "diff",
+        "hi0bits",
+        "multadd",
+        "pow5mult",
+        "quorem",
+        "ruby_dtoa"
+      ],
+      "identical_globals": [
+        "NANSTR",
+        "bigtens",
+        "p5s",
+        "pow5mult.p05",
+        "tens"
+      ],
+      "equivalent_cfg_blocks": {
+        "lshift": 14,
+        "mult": 19
+      }
+    },
+    "ruby_strtod": {
+      "identical_functions": [
+        "d2b",
+        "diff",
+        "multadd",
+        "pow5mult",
+        "ruby_strtod"
+      ],
+      "identical_globals": [
+        "bigtens",
+        "p5s",
+        "pow5mult.p05",
+        "ruby_hexdigits",
+        "tens",
+        "tinytens"
+      ],
+      "equivalent_cfg_blocks": {
+        "lshift": 14,
+        "mult": 19
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ruby_dtoa": {
+    "reachable": 54,
+    "sha256": "453fc392e76c85781bcbdb164dd4cf0127c6ce7e6d669e4a2bb56c4b4ac2fbba"
+  },
+  "ruby_strtod": {
+    "reachable": 55,
+    "sha256": "78d0b56cdc2dba32beab3063f3a79704c00e00a1554b97dc0f4e256e27c92af7"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "previous": "ac78debea573936cd25771613d23db47dbbea01c",
+  "current": "74f78e00cbc09baa50bfa98f7b64a0cd8046ea20",
+  "equal": {
+    "ordinary_symbolic_layouts": 4422,
+    "padded_symbolic_layouts": 1088,
+    "reachable_ir": {
+      "decimal_reader_without_fallback": {
+        "items": 56,
+        "sha256": "ac31028e632788bb01c4ec9b00e35be292a0f10f199a2dae1b9a9bb31a57b39b"
+      },
+      "marshal": {
+        "items": 247,
+        "sha256": "abe6379684a685f62fbb5f17f1b05b6b8fd8513d65db3511ae97b2c1c83ccd6b"
+      },
+      "float_zmij": {
+        "items": 39,
+        "sha256": "f67b66c5561cd7601817ff7c49ee399c990d1c51111821848db63eec436e9444"
+      }
+    }
+  }
+}

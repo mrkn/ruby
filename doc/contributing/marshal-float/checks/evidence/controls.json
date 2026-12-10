@@ -1,0 +1,16 @@
+{
+  "swap_17th_digit_branch": true,
+  "change_decpt_by_one": true,
+  "drop_fractional_decimal_adjustment": true,
+  "return_wrong_end_pointer": true,
+  "reverse_mantissa_byte_offset": true,
+  "skip_one_word_on_copy": true,
+  "do_not_flush_pending_zeros": true,
+  "incorrect_scale_floor": true,
+  "shift_wrong_bigint": true,
+  "swap_multiword_order": true,
+  "use_previous_candidate_at_back_edge": true,
+  "change_initial_decimal_shift": true,
+  "double_decimal_exponent_of_discarded_zero": true,
+  "initial_approximation_uses_eighteen_digits": true
+}
