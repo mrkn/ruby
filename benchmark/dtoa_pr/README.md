@@ -19,7 +19,7 @@ The main comparison uses Ruby at `5ed82456e0`, the parent of the Żmij series. T
 | #18373 | `missing/fpfmt.c` at `f4e0139b75` | The PR provides `ruby_dtoa` under the existing allocation contract. The base `w_float` uses it directly. |
 | #20557 | `fpfmt.c` at `dfb5c582b9` | The PR's `w_float` passes its digit buffer to `ruby_dtoa`. |
 | json.gem fpconv | [json.gem Grisu2](../../missing/json-fpconv.c) via the [fpconv Ruby adapter](../../ext/-test-/float/fpconv_to_s.c) | NA. This library provides a text writer. |
-| Żmij | PR branch `e7d56f364c`, including its integer dispatch | On binary64, `w_float` passes a 17-byte stack buffer to `ruby_zmij_shortest_digits` and formats the returned digit span using Marshal's wire format. Other double formats use `ruby_dtoa`. |
+| Żmij | PR branch `0276b079d6`, including the stack-buffer integer path for `sprintf` | On binary64, `w_float` passes a 17-byte stack buffer to `ruby_zmij_shortest_digits` and formats the returned digit span using Marshal's wire format. Other double formats use `ruby_dtoa`. |
 
 Gay and #19309 include the shared parser in `util.c`. For #18373 and #20557, the build links that parser separately from the PR's combined reader and writer. Each PR keeps its own production Marshal code. The build reverses the #20561 formatter change before applying the #19309 or #20557 production formatter. [Shared parser build patch](shared-strtod.patch). Żmij is built directly from its PR branch.
 

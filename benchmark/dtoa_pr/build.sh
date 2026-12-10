@@ -7,7 +7,7 @@ name=$3
 shift 3
 here=$(cd "$(dirname "$0")" && pwd)
 base=5ed82456e0ed78c23911a476b886ef061f2f2a97
-zmij=e7d56f364cce38ff6b8a3ef12f3eec8fc93f7d2b
+zmij=0276b079d6fcc16e2a9292d0afcfa4ebcfbabc4c
 stack_formatter=db0574681652ca5a7423ea6ef7df1b22b2e136b5
 parser=e7d56f364c
 schubfach=97502a2f837460d1fcfe17e642fd3a50916ae40f
@@ -18,7 +18,7 @@ build=$work/build-$name
 case $name in
     gay|schubfach|pr18373|fpfmt) revision=$base ;;
     zmij) revision=$zmij ;;
-    fpconv) revision=07332691a3e6c60339e9939a34ab75dc4778d782 ;;
+    fpconv) revision=4ebb8e1803e94f1ea274d289c2988516d01433cf ;;
     native-master) revision=$base ;;
     native-pr19309) revision=$schubfach ;;
     native-pr18373) revision=$pr18373; export ac_cv_func_pipe2=no ;;
