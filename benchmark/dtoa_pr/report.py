@@ -24,8 +24,8 @@ def report(path):
         out = csv.writer(csv_file, lineterminator="\n")
         out.writerow(("family", "workload", "build", "rounds", "median_ips", "min_ips", "max_ips"))
         for family, heading, names in (
-            ("common", "共通基点での公開 API", CANDIDATES),
-            ("native", "元の各 PR の公開 API", NATIVE),
+            ("common", "同じ Ruby と strtod に各方式を組み込んだ比較", CANDIDATES),
+            ("native", "各 PR のコミットからビルドした Ruby の比較", NATIVE),
         ):
             jobs = list(dict.fromkeys(job for f, job, _ in series if f == family))
             if not jobs:
