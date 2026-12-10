@@ -1,0 +1,31 @@
+[
+  {
+    "captured_at_utc": "2026-11-12T09:27:55.561673+00:00",
+    "phase": "strings_digits",
+    "uptime": "18:27  5 users, load averages: 42.70 21.96 21.35"
+  },
+  {
+    "captured_at_utc": "2026-11-12T09:31:39.584156+00:00",
+    "phase": "strings_mixed",
+    "uptime": "18:31  5 users, load averages: 64.87 40.12 28.99"
+  },
+  {
+    "captured_at_utc": "2026-11-12T09:32:04.678807+00:00",
+    "phase": "strings_mixed",
+    "top_log": "cpu-load.log",
+    "cpu_idle_percent": [
+      5.45,
+      4.58
+    ],
+    "note": "Aggregate CPU only, two snapshots one second apart; no process names collected."
+  },
+  {
+    "captured_at_utc": "2026-11-12T09:39:57.615129+00:00",
+    "phase": "fixed_pass_strings_mixed",
+    "top_log": "cpu-load-fixed-mixed.log",
+    "cpu_idle_percent": [
+      0.51,
+      0.0
+    ]
+  }
+]

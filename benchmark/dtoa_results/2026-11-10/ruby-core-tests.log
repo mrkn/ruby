@@ -1,0 +1,222 @@
+generating arm64-darwin25-fake.rb
+	BASERUBY = /Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../include -I.. -I../prism -I../enc/unicode/17.0.0 -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT
+	DLDFLAGS = -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread
+	LANG = C.UTF-8
+	LC_ALL = C.UTF-8
+	LC_CTYPE = C.UTF-8
+	MFLAGS = - --jobserver-fds=3,4 -j
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/target/release/' '../yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/target/release/' '../zjit/src/lib.rs'
+generating encdb.h
+Update debug to 6510cfbc7496c55ebbefa437a25c17ca58f7c5eb
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+echo 6510cfbc7496c55ebbefa437a25c17ca58f7c5eb | /bin/sh ../tool/ifchange ../.bundle/.timestamp/debug.revision -
+../.bundle/.timestamp/debug.revision unchanged
+encdb.h unchanged
+rm -rf .bundle/gems/win32ole-1.9.3/
+arm64-darwin25-fake.rb updated
+generating enc.mk
+making srcs under enc
+making enc
+make[1]: Nothing to be done for `enc'.
+make[1]: Nothing to be done for `srcs'.
+generating transdb.h
+transdb.h unchanged
+making trans
+generating makefiles ext/configure-ext.mk
+make[1]: Nothing to be done for `trans'.
+making encs
+make[1]: Nothing to be done for `encs'.
+ext/configure-ext.mk updated
+generating makefile exts.mk
+exts.mk unchanged
+make[2]: `ruby' is up to date.
+make[1]: Nothing to be done for `note'.
+Run options:
+  --seed=2184
+  "--ruby=./miniruby -I../lib -I. -I.ext/common  ../tool/runruby.rb --extout=.ext  -- --disable-gems"
+  --excludes-dir=../test/.excludes
+  --name=!/memory_leak/
+
+# Running tests:
+
+[  1/165] 58574=../test/ruby//test_symbol
+[  2/165] 58573=../test/ruby//test_inlinecache
+[  3/165] 58577=../test/ruby//test_ifunless
+[  4/165] 58575=../test/ruby//test_call
+[  5/165] 58579=../test/ruby//test_assignment
+[  6/165] 58578=../test/ruby//enc/test_emoji
+[  7/165] 58576=../test/ruby//enc/test_cp949
+[  8/165] 58580=../test/ruby//test_condition
+[  9/165] 58577=../test/ruby//test_array
+[ 10/165] 58580=../test/ruby//test_bignum
+[ 11/165] 58573=../test/ruby//test_io
+[ 12/165] 58575=../test/ruby//test_thread
+[ 13/165] 58576=../test/ruby//test_gc_compact
+[ 14/165] 58579=../test/ruby//test_ractor
+[ 15/165] 58580=../test/ruby//test_float
+[ 16/165] 58580=../test/ruby//enc/test_utf16
+[ 17/165] 58580=../test/ruby//test_backtrace
+[ 18/165] 58574=../test/ruby//test_require
+[ 19/165] 58580=../test/ruby//enc/test_windows_1252
+[ 20/165] 58580=../test/ruby//test_enum
+[ 21/165] 58578=../test/ruby//test_proc_syntax_tree
+[ 22/165] 58578=../test/ruby//enc/test_emoji_breaks
+[ 23/165] 58578=../test/ruby//test_readpartial
+[ 24/165] 58576=../test/ruby//test_lambda
+[ 25/165] 58576=../test/ruby//test_flip
+[ 26/165] 58576=../test/ruby//test_integer_comb
+[ 27/165] 58578=../test/ruby//test_fiber
+[ 28/165] 58577=../test/ruby//test_io_m17n
+[ 29/165] 58580=../test/ruby//test_regexp
+[ 30/165] 58576=../test/ruby//test_nomethod_error
+[ 31/165] 58576=../test/ruby//test_stringchar
+[ 32/165] 58577=../test/ruby//test_object
+[ 33/165] 58574=../test/ruby//enc/test_case_mapping
+[ 34/165] 58574=../test/ruby//test_eval
+[ 35/165] 58578=../test/ruby//test_set
+[ 36/165] 58578=../test/ruby//enc/test_utf32
+[ 37/165] 58574=../test/ruby//test_name_error
+[ 38/165] 58578=../test/ruby//test_file
+[ 39/165] 58574=../test/ruby//test_enumerator
+[ 40/165] 58577=../test/ruby//test_continuation
+[ 41/165] 58577=../test/ruby//enc/test_cesu8
+[ 42/165] 58577=../test/ruby//enc/test_case_comprehensive
+[ 43/165] 58577=../test/ruby//test_ast
+[ 44/165] 58575=../test/ruby//test_sleep
+[ 45/165] 58576=../test/ruby//test_keyword
+[ 46/165] 58578=../test/ruby//test_beginendblock
+[ 47/165] 58576=../test/ruby//test_iseq
+[ 48/165] 58574=../test/ruby//test_dup
+[ 49/165] 58574=../test/ruby//test_range
+[ 50/165] 58573=../test/ruby//enc/test_euc_tw
+[ 51/165] 58573=../test/ruby//test_exception
+[ 52/165] 58575=../test/ruby//test_path
+[ 53/165] 58575=../test/ruby//test_random_formatter
+[ 54/165] 58575=../test/ruby//test_comparable
+[ 55/165] 58575=../test/ruby//enc/test_gb18030
+[ 56/165] 58575=../test/ruby//test_io_timeout
+[ 57/165] 58578=../test/ruby//test_vm_dump
+[ 58/165] 58575=../test/ruby//test_m17n_comb
+[ 59/165] 58574=../test/ruby//test_complexrational
+[ 60/165] 58574=../test/ruby//test_compile_prism
+[ 61/165] 58576=../test/ruby//test_not
+[ 62/165] 58576=../test/ruby//test_gc
+[ 63/165] 58578=../test/ruby//test_dir
+[ 64/165] 58574=../test/ruby//test_struct
+[ 65/165] 58574=../test/ruby//test_require_lib
+[ 66/165] 58578=../test/ruby//test_super
+[ 67/165] 58575=../test/ruby//test_marshal
+[ 68/165] 58580=../test/ruby//test_objectspace
+[ 69/165] 58575=../test/ruby//test_integer
+[ 70/165] 58578=../test/ruby//test_arithmetic_sequence
+[ 71/165] 58578=../test/ruby//test_alias
+[ 72/165] 58578=../test/ruby//test_autoload
+[ 73/165] 58573=../test/ruby//test_io_buffer
+[ 74/165] 58579=../test/ruby//test_fixnum
+[ 75/165] 58579=../test/ruby//test_signal
+[ 76/165] 58573=../test/ruby//test_arity
+[ 77/165] 58573=../test/ruby//test_trace
+[ 78/165] 58573=../test/ruby//test_rubyvm
+[ 79/165] 58573=../test/ruby//test_time_tz
+[ 80/165] 58573=../test/ruby//test_module
+[ 81/165] 58575=../test/ruby//enc/test_euc_kr
+[ 82/165] 58580=../test/ruby//test_env
+[ 83/165] 58575=../test/ruby//enc/test_koi8
+[ 84/165] 58575=../test/ruby//enc/test_euc_jp
+[ 85/165] 58575=../test/ruby//test_box
+[ 86/165] 58579=../test/ruby//test_frozen_error
+[ 87/165] 58579=../test/ruby//test_threadgroup
+[ 88/165] 58579=../test/ruby//test_process
+[ 89/165] 58578=../test/ruby//test_object_id
+[ 90/165] 58573=../test/ruby//test_literal
+[ 91/165] 58578=../test/ruby//test_shapes
+[ 92/165] 58574=../test/ruby//test_rubyoptions
+[ 93/165] 58578=../test/ruby//test_transcode
+[ 94/165] 58573=../test/ruby//test_thread_queue
+[ 95/165] 58580=../test/ruby//enc/test_case_options
+[ 96/165] 58580=../test/ruby//test_hash
+[ 97/165] 58578=../test/ruby//test_string_memory
+[ 98/165] 58578=../test/ruby//test_refinement
+[ 99/165] 58573=../test/ruby//test_defined
+[100/165] 58573=../test/ruby//enc/test_windows_1251
+[101/165] 58573=../test/ruby//test_variable
+[102/165] 58573=../test/ruby//test_iterator
+[103/165] 58573=../test/ruby//test_fnmatch
+[104/165] 58573=../test/ruby//test_dir_m17n
+[105/165] 58576=../test/ruby//test_system
+[106/165] 58580=../test/ruby//test_m17n
+[107/165] 58580=../test/ruby//test_allocation
+[108/165] 58576=../test/ruby//test_yjit
+[109/165] 58576=../test/ruby//test_pattern_matching
+[110/165] 58573=../test/ruby//test_insns_leaf
+[111/165] 58573=../test/ruby//test_argf
+[112/165] 58576=../test/ruby//test_method
+[113/165] 58573=../test/ruby//test_numeric
+[114/165] 58573=../test/ruby//test_rational
+[115/165] 58576=../test/ruby//test_whileuntil
+[116/165] 58576=../test/ruby//enc/test_grapheme_breaks
+[117/165] 58576=../test/ruby//enc/test_regex_casefold
+[118/165] 58576=../test/ruby//test_math
+[119/165] 58576=../test/ruby//test_mixed_unicode_escapes
+[120/165] 58576=../test/ruby//test_case
+[121/165] 58576=../test/ruby//test_frozen
+[122/165] 58576=../test/ruby//test_pipe
+[123/165] 58576=../test/ruby//test_basicinstructions
+[124/165] 58576=../test/ruby//test_undef
+[125/165] 58576=../test/ruby//test_time
+[126/165] 58576=../test/ruby//test_sprintf
+[127/165] 58576=../test/ruby//test_lazy_enumerator
+[128/165] 58573=../test/ruby//test_proc
+[129/165] 58576=../test/ruby//test_rational2
+[130/165] 58576=../test/ruby//test_complex2
+[131/165] 58576=../test/ruby//test_weakmap
+[132/165] 58578=../test/ruby//test_default_gems
+[133/165] 58578=../test/ruby//test_metaclass
+[134/165] 58578=../test/ruby//test_optimization
+[135/165] 58579=../test/ruby//test_yield
+[136/165] 58580=../test/ruby//test_string
+[137/165] 58577=../test/ruby//test_key_error
+[138/165] 58577=../test/ruby//test_clone
+[139/165] 58577=../test/ruby//test_unicode_escape
+[140/165] 58577=../test/ruby//test_data
+[141/165] 58577=../test/ruby//test_encoding
+[142/165] 58579=../test/ruby//enc/test_shift_jis
+[143/165] 58579=../test/ruby//test_pack
+[144/165] 58577=../test/ruby//test_sprintf_comb
+[145/165] 58577=../test/ruby//test_memory_view
+[146/165] 58577=../test/ruby//test_method_cache
+[147/165] 58577=../test/ruby//enc/test_gbk
+[148/165] 58577=../test/ruby//test_warning
+[149/165] 58579=../test/ruby//test_settracefunc
+[150/165] 58577=../test/ruby//test_primitive
+[151/165] 58577=../test/ruby//test_yjit_exit_locations
+[152/165] 58577=../test/ruby//test_syntax
+[153/165] 58576=../test/ruby//test_file_exhaustive
+[154/165] 58579=../test/ruby//test_weakkeymap
+[155/165] 58573=../test/ruby//enc/test_big5
+[156/165] 58573=../test/ruby//test_complex
+[157/165] 58579=../test/ruby//test_const
+[158/165] 58579=../test/ruby//test_class
+[159/165] 58573=../test/ruby//enc/test_iso_8859
+[160/165] 58573=../test/ruby//test_parse
+[161/165] 58573=../test/ruby//test_rand
+[162/165] 58573=../test/ruby//test_zjit_cli
+[163/165] 58573=../test/ruby//test_stack
+[164/165] 58580=../test/ruby//test_econv
+[165/165] 58579=../test/ruby//test_thread_cv
+Finished tests in 91.325273s, 124.3686 tests/s, 60010.2449 assertions/s.
+11358 tests, 5480452 assertions, 0 failures, 0 errors, 83 skips
+
+ruby -v: ruby 4.1.0dev (2026-11-10T17:49:56Z codex/replace-dtoa-with-zmij d89b58e9d1) +PRISM [arm64-darwin25]

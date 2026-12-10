@@ -1,0 +1,20 @@
+{
+  "before": {
+    "ruby": "ruby 4.1.0dev (2026-11-12T18:00:48Z HEAD 08b06cb990) +PRISM [arm64-darwin25]",
+    "values": 17583,
+    "tuples": 369243,
+    "sha256": "81233b355b88b3f9f99d465d0c9828f2fd43ef0c8c3610010b94377c81d30809"
+  },
+  "zero": {
+    "ruby": "ruby 4.1.0dev (2026-11-12T23:43:00Z codex/replace-dtoa-with-zmij e8f99d90f7) +PRISM [arm64-darwin25]",
+    "values": 17583,
+    "tuples": 369243,
+    "sha256": "81233b355b88b3f9f99d465d0c9828f2fd43ef0c8c3610010b94377c81d30809"
+  },
+  "zmij": {
+    "ruby": "ruby 4.1.0dev (2026-11-12T23:49:57Z codex/replace-dtoa-with-zmij 4b970e75e9) +PRISM [arm64-darwin25]",
+    "values": 17583,
+    "tuples": 369243,
+    "sha256": "81233b355b88b3f9f99d465d0c9828f2fd43ef0c8c3610010b94377c81d30809"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "on": {
+    "tests": 748,
+    "assertions": 68193,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "leaked_global_symbols": 0
+  },
+  "off": {
+    "tests": 748,
+    "assertions": 68193,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "leaked_global_symbols": 0
+  },
+  "final-on": {
+    "tests": 748,
+    "assertions": 68193,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "leaked_global_symbols": 0
+  },
+  "final-off": {
+    "tests": 748,
+    "assertions": 68193,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "leaked_global_symbols": 0
+  },
+  "sanitizers": {
+    "conversions": 6400000,
+    "address_and_undefined": true,
+    "native_int128": false,
+    "exit_code": 0,
+    "log_bytes": 0
+  },
+  "feature_commit": "448ed3f9e2c6c2fe17621b0c3d94df8e6a258b9e",
+  "feature_parent": "4b970e75e99b4fbe1e6faa89869ba1636c18ef5a",
+  "vendor_patch_lines": 11,
+  "test_fixture_enables_precision_independently": true
+}

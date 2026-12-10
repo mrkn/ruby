@@ -1,0 +1,233 @@
+[
+  {
+    "call": "v.to_s",
+    "backend": "zmij",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 7
+  },
+  {
+    "call": "v.to_s",
+    "backend": "zmij",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "zmij",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "dtoa",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "dtoa",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "dtoa",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "schubfach",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "schubfach",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "schubfach",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "fpfmt",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "fpfmt",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "fpfmt",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "fpconv",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "fpconv",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "v.to_s",
+    "backend": "fpconv",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "zmij",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 7
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "zmij",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "zmij",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "dtoa",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "dtoa",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "dtoa",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "schubfach",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "schubfach",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "schubfach",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "fpfmt",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "fpfmt",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "fpfmt",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "fpconv",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "fpconv",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "Marshal.dump(v)",
+    "backend": "fpconv",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "sprintf(\"%.3g\",v)",
+    "backend": "zmij",
+    "value": "12500.0",
+    "calls": 7,
+    "integer_path": 7
+  },
+  {
+    "call": "sprintf(\"%.3g\",v)",
+    "backend": "zmij",
+    "value": "12.375",
+    "calls": 7,
+    "integer_path": 0
+  },
+  {
+    "call": "sprintf(\"%.3g\",v)",
+    "backend": "zmij",
+    "value": "9007199254740992.0",
+    "calls": 7,
+    "integer_path": 0
+  }
+]

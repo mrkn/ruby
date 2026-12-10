@@ -1,0 +1,17 @@
+{
+  "imports_unchanged_through_rebase": true,
+  "import_sha256": {
+    "float_conv.c": "c4dbb616a5a79f5cbf18448d4f4e6185ecc47cac650cf640f3a78ef4a39684dc",
+    "float_conv_table.h": "2e390a98b5fd544e64a4a3bdd44421403d24d9de4d10a4d53c48dd8281f31946",
+    "tool/mk_float_conv_table.rb": "935fa94a9a6791bdb0b4da56a02724ed1a70a8e7ebac23518fbc1f3d840cd2b7",
+    "tool/test/test_mk_float_conv_table.rb": "459f0148e25a86be831cd55e7d9ae8fb6f83d50717799bbff288bad0da7cba2e",
+    "missing/json-fpconv.c": "0487fd5cf86f501876c865f6a7505e6e7d82df95ee1446533838f89798ed74a2",
+    "ext/-test-/float/schubfach_to_s.c": "54f4272367872913ce4fc2d0e9932d5abef7244c587fcbe2f6dfd5ad073c439e",
+    "ext/-test-/float/dtoa_benchmark.c": "5c2886c0300e2420d12b0dca439a43b5849371033df2661031f70ed1bd373d56"
+  },
+  "pr_receiver_body_matches": true,
+  "pr_receiver_body_sha256": "2dbb76aa4ea02e61310597d6cd07c544419824960a95a551a224b697b8c464d6",
+  "pr_revision": "3bb2186c3ac9916c11a042c126c9e3825eaceec9",
+  "json_revision": "ruby/json@v3.1.0",
+  "master_float_and_dtoa_match_f1c7762d0b": true
+}

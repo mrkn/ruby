@@ -1,0 +1,79 @@
+{
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "rounds": 6,
+  "inputs": {
+    "mixed_count": 1700000,
+    "mixed_sha256": "3fa1219dde197cc36813b7fca78ddc7b6ef2c8a3a8fb901a4649e936abef1e3b",
+    "digit_counts": {
+      "1": 111254,
+      "2": 99600,
+      "3": 99857,
+      "4": 99774,
+      "5": 99931,
+      "6": 99766,
+      "7": 99838,
+      "8": 99813,
+      "9": 99807,
+      "10": 99727,
+      "11": 99837,
+      "12": 99712,
+      "13": 99771,
+      "14": 100434,
+      "15": 104579,
+      "16": 137837,
+      "17": 45382
+    },
+    "outside_digit_groups": 3081
+  },
+  "binaries": {
+    "common": {
+      "gay": {
+        "sha256": "9c816d9c8520a5e2f53fbf4eac25e179b324f47cf3382b93f4862017a809ce73",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "schubfach": {
+        "sha256": "237e93b516e259e4f30d2fdc5741b294e20beb5c8b4a0ca971d18fe242fa9a2b",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "pr18373": {
+        "sha256": "45772fbbc8e2b0fbed4543eae8d673a103fec73e8bcec178285d60e993d076dd",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "fpfmt": {
+        "sha256": "27c9019932fc3fcd16d85418db59f4b55e8ec4aa85c4a6e751f062b8e2cfefdd",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "fpconv": {
+        "sha256": "4c9041fc3a634e2baf5e03ba4ac292754b516ab2b209a28de553d97126d8cd19",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "zmij": {
+        "sha256": "0c0f6e95bf927e35ca592344ce05f236f4b2a5796f9e22b73a1b233636dfe932",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      }
+    },
+    "native": {
+      "master": {
+        "sha256": "495b9813467952cdee4ea0f1b8ec0eba55c1d34ff436a95dcf1e44cdbf90f4a5",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "pr19309": {
+        "sha256": "72a6cc4038b9e6c032ccdf8f7feffc994f41399d1c9ff6fc0bdf80a5638e23be",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "pr18373": {
+        "sha256": "2dce99d4c90fb79cf897be3241e8dcb16119223d5893ff70dad92c44d9217191",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "pr20557": {
+        "sha256": "071a1350d5e571110c7445d2f26172433d71b6d9fa109bb70f0b8ba29451597a",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "zmij": {
+        "sha256": "208ba995c22ba06dbb895adff14f1fb59c8bac7d901706b82cde5e68d71b80d8",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      }
+    }
+  },
+  "fpconv_extension_sha256": "9c7342c501f12e952034273bbdfec20c3594785a592cc454f3405d87a47ee041"
+}

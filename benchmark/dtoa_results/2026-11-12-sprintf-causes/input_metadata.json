@@ -1,0 +1,34 @@
+{
+  "pools": {
+    "wide": {
+      "count": 1000,
+      "sha256": "d7124640b7bda939174f4cffab5c948173a34daa1826ae439760683bae3aa1e6"
+    },
+    "typical": {
+      "count": 1000,
+      "sha256": "7550d8c4537706e1383b08a98128590ff9ea2f13d087a90921acbbb1f5c22d69"
+    },
+    "f_zero": {
+      "count": 464,
+      "sha256": "6bf52dcb093ae30629d7d445d3546edec39c1c4cea224d288ee668eb2a1e0616"
+    },
+    "f_other": {
+      "count": 536,
+      "sha256": "da6e7615104d53c0084adcdabb70430b2db6686a51b572caeaad371499ffe5f1"
+    },
+    "g_long": {
+      "count": 918,
+      "sha256": "536a93952b5631f9728b449c28efa6f4a9e4efe6a54a5967100611959274bed9"
+    },
+    "g_short": {
+      "count": 82,
+      "sha256": "812f190064af71ea6eb55a7be4544d1c844d0f2a6356b2919f9154da77231f53"
+    },
+    "edges": {
+      "count": 28,
+      "sha256": "442bef83876eaee93e3976b57855a77599fd18a9f6d93ffe4fdc5528af77f488"
+    }
+  },
+  "classifier": "f_zero: nonzero value rounded to signed zero by CPython .50f; g_long: exact decimal coefficient longer than 50 digits",
+  "early_zero_safe_cutoff_hex": "0x1.dee7a4ad4b81ep-168"
+}

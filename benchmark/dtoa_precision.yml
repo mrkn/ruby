@@ -1,0 +1,78 @@
+# Rates are whole datasets/second. See lib/dtoa_benchmark.rb for pool sizes.
+prelude: |
+  require '-test-/float'
+  require 'dtoa_benchmark'
+
+benchmark:
+  - name: dtoa_significant_p0
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 2, 0)
+  - name: zmij_significant_p0
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 2, 0)
+  - name: dtoa_significant_p6
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 2, 6)
+  - name: zmij_significant_p6
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 2, 6)
+  - name: dtoa_significant_p17
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 2, 17)
+  - name: zmij_significant_p17
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 2, 17)
+  - name: dtoa_significant_p50
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 2, 50)
+  - name: zmij_significant_p50
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 2, 50)
+  - name: dtoa_significant_p200
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 2, 200)
+  - name: zmij_significant_p200
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 2, 200)
+  - name: dtoa_significant_p1000
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 2, 1000)
+  - name: zmij_significant_p1000
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 2, 1000)
+  - name: dtoa_fixed_p0
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 3, 0)
+  - name: zmij_fixed_p0
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 3, 0)
+  - name: dtoa_fixed_p6
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 3, 6)
+  - name: zmij_fixed_p6
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 3, 6)
+  - name: dtoa_fixed_p17
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 3, 17)
+  - name: zmij_fixed_p17
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 3, 17)
+  - name: dtoa_fixed_p50
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 3, 50)
+  - name: zmij_fixed_p50
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 3, 50)
+  - name: dtoa_fixed_p200
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 3, 200)
+  - name: zmij_fixed_p200
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 3, 200)
+  - name: dtoa_fixed_p1000
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:dtoa, data, 3, 1000)
+  - name: zmij_fixed_p1000
+    prelude: data = DtoaBenchmark.packed('precision')
+    script: Bug::Float.dtoa_precision_batch(:zmij, data, 3, 1000)

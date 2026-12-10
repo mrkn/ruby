@@ -1,0 +1,53 @@
+{
+  "captured_at_utc": "2026-11-12T12:19:43.630262+00:00",
+  "base_commit": "6e58416c1369664c92ccbf8ea73c4960055a5760",
+  "base_tree": "e9372af9a8808f278dc6c12e488299d8ff4b459c",
+  "probe_binary": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-sprintf-diagnosis-20261112/build/miniruby",
+  "probe_binary_sha256": "fbe53f6b631f3c84e174096ee87df07f641d58c9eeb6b41ed4f65a8d7a16f0e8",
+  "probe_version": "ruby 4.1.0dev (2026-11-12T10:57:37Z codex/dtoa-benchmark 6e58416c13) +PRISM [arm64-darwin25]",
+  "probe_patch_sha256": "8aca82d31587b6425f35c5a841b29f736b0da2c9ed0c56c373b119781b4adaf0",
+  "config": {
+    "CC": "clang -std=gnu23",
+    "CFLAGS": "$(CFLAGS_NO_ARCH) $(ARCH_FLAG)",
+    "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT $(DEFS) ${cppflags} $(USE_RUBYGEMS_:no=-DDISABLE_RUBYGEMS=1)",
+    "DLDFLAGS": "-L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup $(XLDFLAGS) $(ARCH_FLAG)",
+    "configure_args": "'--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "cpu": "Apple M4",
+  "memory_bytes": "34359738368",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332",
+  "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t100%; charged; 0:00 remaining present: true",
+  "uptime": "21:19  up 9 days,  2:04, 5 users, load averages: 10.19 13.89 12.19",
+  "sample_cpu_target_seconds": 0.6,
+  "repetitions": 7,
+  "warmup_passes": 2,
+  "subgroup_repetitions": 5,
+  "counters": [
+    "calls",
+    "early_zero_hits",
+    "coefficient_cache_hits",
+    "coefficient_cache_misses",
+    "exact_digits_generated",
+    "maximum_exact_digits",
+    "precision_cap_hits",
+    "full_coefficient_calls"
+  ],
+  "purpose": "Controlled diagnostic miniruby; same executable and formatter for all variants; no production changes. Coefficient cache is an ablation, not a proposed production optimization.",
+  "finished_at_utc": "2026-11-12T12:38:00.515777+00:00",
+  "uptime_after": "21:38  5 users, load averages: 6.13 7.80 9.20",
+  "build_command": [
+    "make",
+    "-j8",
+    "miniruby"
+  ],
+  "configure_arguments": [
+    "--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby",
+    "--disable-install-doc",
+    "--disable-yjit",
+    "--disable-zjit",
+    "--with-openssl-dir=/opt/homebrew/opt/openssl@3.6",
+    "--with-libyaml-dir=/opt/homebrew/opt/libyaml",
+    "--with-gmp-dir=/opt/homebrew/opt/gmp"
+  ]
+}

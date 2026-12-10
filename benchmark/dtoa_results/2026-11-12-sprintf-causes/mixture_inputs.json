@@ -1,0 +1,20 @@
+{
+  "25": {
+    "zero_count": 250,
+    "other_count": 750,
+    "count": 1000,
+    "sha256": "4f8d44644f18e9334c6e941bd9ee8239cd22ba49f97b38865f7973be6e9f3a26"
+  },
+  "50": {
+    "zero_count": 500,
+    "other_count": 500,
+    "count": 1000,
+    "sha256": "5053b9817aaaacb37c03545748e262d347df7c1c864ae1b280d5f6a553ccb7b9"
+  },
+  "75": {
+    "zero_count": 750,
+    "other_count": 250,
+    "count": 1000,
+    "sha256": "dd17bd66af72c89a49e40ab55be010289161a7f0d753277e6f1fe0addd8e2278"
+  }
+}

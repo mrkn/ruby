@@ -1,0 +1,31 @@
+{
+  "cpu": "Apple M4",
+  "mem": "34359738368",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342",
+  "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "python": "3.15.2",
+  "core": "5ba952614b22c28bcbc78f8c5ef26316d70d50a1",
+  "production": "a605e614d376792ce65beb47906bcfc2330a0306",
+  "upstream_pr": "8dfcb44c7ccfd89d41108b6b91f62524966655c9",
+  "bench_ruby": "44c7e0fd02dd8b924c636ea841fdbd322245b47bcf2882b816f559266073fe86",
+  "production_ruby": "36593c4fd226bf393f30c46b0025400da97b491c4223a2d502d4f4b6ac2fd093",
+  "bundles": {
+    "kernel-build": "27ea0acbe4d880fc990aa02fd0d1dee2afbbffc4722eb12852350e76bc1307b2",
+    "prec-build": "67109fa03162f5919733599697430c62791f448c6230aa47d8f19946278935b9",
+    "grouped-build": "0f22aceb94861adffe4ff1fde870c12444196e74c4b0cf8c885141331ef678e4"
+  },
+  "configure": "--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable-install-doc --disable-yjit --disable-zjit --disable-dtrace --with-openssl-dir=/opt/homebrew/opt/openssl@3 --with-libyaml-dir=/opt/homebrew/opt/libyaml --with-gmp-dir=/opt/homebrew/opt/gmp 'CC=clang -std=c99' ac_cv_prog_cc_c23=no ac_cv_prog_cc_c11=no",
+  "sources": {
+    "missing/zmij/zmij.c": "d3fcbddd536b1f20febfb8c147af71e4fbbecc47fcacb9c976206272606948eb",
+    "missing/json-fpconv.c": "0487fd5cf86f501876c865f6a7505e6e7d82df95ee1446533838f89798ed74a2",
+    "missing/dtoa.c": "62ba497b29c1c569087f033c9aa9e1171666486befcc284ee242b4dd892c935c",
+    "float_conv.c": "c4dbb616a5a79f5cbf18448d4f4e6185ecc47cac650cf640f3a78ef4a39684dc",
+    "float_conv_table.h": "2e390a98b5fd544e64a4a3bdd44421403d24d9de4d10a4d53c48dd8281f31946",
+    "missing/strtod_uscale.c": "225ab99425a7a169abbbce4015b4747ec1ffe088585e334f56572926edb71a59",
+    "missing/fpfmt_pow10.h": "38af1a0083ec4ebf04cb48ff8a88b07760a9cc7afb2894dd6b5198bdd30e430a",
+    "ext/-test-/pr20557/vendor/fpfmt.c": "4fd8fea675d0f557a7b561bd65860591e2b7522debeb5ae95ea9979231a426ee",
+    "ext/-test-/pr20557/vendor/fpfmt_pow10.h": "38af1a0083ec4ebf04cb48ff8a88b07760a9cc7afb2894dd6b5198bdd30e430a"
+  },
+  "input_metadata": "../2026-11-13-four-way/input_metadata.json",
+  "measurement_date": "2026-12-07"
+}

@@ -1,0 +1,36 @@
+f1000/api/cap_big: CPU variant/native 0.734 (0.649-0.975), faster 7/7
+f1000/api/cap_fixed: CPU variant/native 0.780 (0.713-0.824), faster 7/7
+f1000/api/digits: CPU variant/native 0.775 (0.710-0.850), faster 7/7
+f1000/api/gay: CPU variant/native 0.865 (0.829-0.933), faster 7/7
+f1000/raw/cap_big: CPU variant/native 0.197 (0.178-0.228), faster 7/7
+f1000/raw/cap_fixed: CPU variant/native 0.182 (0.174-0.191), faster 7/7
+f1000/raw/digits: CPU variant/native 0.190 (0.159-0.214), faster 7/7
+f1000/raw/gay: CPU variant/native 0.526 (0.435-0.578), faster 7/7
+f50/api/coeff_cache: CPU variant/native 0.146 (0.125-0.228), faster 7/7
+f50/api/digits: CPU variant/native 0.808 (0.772-0.995), faster 7/7
+f50/api/digits_early: CPU variant/native 0.194 (0.163-0.236), faster 7/7
+f50/api/early_zero: CPU variant/native 0.222 (0.189-0.299), faster 7/7
+f50/api/gay: CPU variant/native 0.962 (0.855-1.088), faster 5/7
+f50/raw/coeff_cache: CPU variant/native 0.071 (0.065-0.083), faster 7/7
+f50/raw/digits: CPU variant/native 0.938 (0.861-1.215), faster 5/7
+f50/raw/digits_early: CPU variant/native 0.098 (0.092-0.108), faster 7/7
+f50/raw/early_zero: CPU variant/native 0.130 (0.118-0.164), faster 7/7
+f50/raw/gay: CPU variant/native 0.930 (0.780-0.954), faster 7/7
+g50/api/coeff_cache: CPU variant/native 0.109 (0.095-0.121), faster 7/7
+g50/api/coeff_digits: CPU variant/native 0.095 (0.065-0.134), faster 7/7
+g50/api/digits: CPU variant/native 1.017 (0.909-1.126), faster 3/7
+g50/api/gay: CPU variant/native 0.695 (0.594-0.739), faster 7/7
+g50/raw/coeff_cache: CPU variant/native 0.045 (0.041-0.050), faster 7/7
+g50/raw/coeff_digits: CPU variant/native 0.032 (0.027-0.037), faster 7/7
+g50/raw/digits: CPU variant/native 0.952 (0.883-1.256), faster 4/7
+g50/raw/gay: CPU variant/native 0.609 (0.537-0.720), faster 7/7
+g50_long: CPU native/Gay 1.666; native 3394.36, Gay 2037.84 ns/value
+g50_short: CPU native/Gay 0.220; native 158.79, Gay 716.25 ns/value
+f50_zero: CPU native/Gay 13.471; native 6129.74, Gay 524.65 ns/value
+f50_other: CPU native/Gay 0.136; native 771.09, Gay 5760.48 ns/value
+f50 mixture 25%: CPU native/Gay 0.546
+f50 mixture 50%: CPU native/Gay 1.055
+f50 mixture 75%: CPU native/Gay 2.522
+f50 balanced mixture 25%: CPU native/Gay 0.549
+f50 balanced mixture 50%: CPU native/Gay 1.157
+f50 balanced mixture 75%: CPU native/Gay 2.382

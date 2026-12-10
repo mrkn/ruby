@@ -1,0 +1,41 @@
+{
+  "feature_base": "08b06cb990cfd96b2b85293579649c7eb9528c82",
+  "feature_head": "4b970e75e99b4fbe1e6faa89869ba1636c18ef5a",
+  "vendor_unchanged": true,
+  "original_dtoa_unchanged": true,
+  "checks": {
+    "zero": {
+      "tests": 741,
+      "assertions": 62621,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "leaked_global_symbols": 0
+    },
+    "precision": {
+      "tests": 744,
+      "assertions": 62795,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "leaked_global_symbols": 0
+    },
+    "final-head": {
+      "tests": 744,
+      "assertions": 62795,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "leaked_global_symbols": 0
+    }
+  },
+  "red_logs_contain_one_intended_failure": true,
+  "zero_red_empty_selection_excluded": true,
+  "final_rebuilt_binary_sha256": "989b417966ca8156e38a5bcf3152b8218f432e0959988430baadb6835275852a",
+  "measured_final_binary_sha256": "642230f8db7a95c0e2d03e7e82ab014b3fc3487fdb11608cdff6493a0624725d",
+  "machine_code_text_sha256": {
+    "measured": "23cc01062a3c680f46a5563bc8c2d701c41b2eec92944581f8dff3b8200ab143",
+    "rebuilt": "23cc01062a3c680f46a5563bc8c2d701c41b2eec92944581f8dff3b8200ab143"
+  },
+  "measured_and_rebuilt_text_identical": true
+}

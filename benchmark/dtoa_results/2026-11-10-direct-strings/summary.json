@@ -1,0 +1,1522 @@
+{
+  "strings_digits": [
+    {
+      "job": "dtoa_string_d01",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d01",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 602.4491667631082,
+      "min_ns_per_value": 517.6266666967423,
+      "max_ns_per_value": 711.813333327882,
+      "stdev_ns_per_value": 85.34709785756033,
+      "repetitions": 5,
+      "loop_count": 12,
+      "all_ns_per_value": [
+        545.1149999862537,
+        517.6266666967423,
+        711.813333327882,
+        687.5433333334513,
+        602.4491667631082
+      ]
+    },
+    {
+      "job": "zmij_string_d01",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d01",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 107.2607462558506,
+      "min_ns_per_value": 91.02537312350277,
+      "max_ns_per_value": 118.32731345029019,
+      "stdev_ns_per_value": 10.482573715290854,
+      "repetitions": 5,
+      "loop_count": 67,
+      "all_ns_per_value": [
+        91.02537312350277,
+        107.2607462558506,
+        97.95776118329768,
+        108.55373134141536,
+        118.32731345029019
+      ]
+    },
+    {
+      "job": "fpconv_string_d01",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d01",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 109.90033333655447,
+      "min_ns_per_value": 96.79716666384289,
+      "max_ns_per_value": 140.70799999171868,
+      "stdev_ns_per_value": 17.415568037970758,
+      "repetitions": 5,
+      "loop_count": 60,
+      "all_ns_per_value": [
+        140.70799999171868,
+        124.98233331522593,
+        109.90033333655447,
+        105.17049997967356,
+        96.79716666384289
+      ]
+    },
+    {
+      "job": "schubfach_string_d01",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d01",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 96.6235616384712,
+      "min_ns_per_value": 89.47671233191576,
+      "max_ns_per_value": 114.50260274801148,
+      "stdev_ns_per_value": 11.022046647497822,
+      "repetitions": 5,
+      "loop_count": 73,
+      "all_ns_per_value": [
+        96.6235616384712,
+        114.50260274801148,
+        108.42561643659965,
+        90.91780820784912,
+        89.47671233191576
+      ]
+    },
+    {
+      "job": "dtoa_string_d02",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d02",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 616.7536363301967,
+      "min_ns_per_value": 552.4163636040281,
+      "max_ns_per_value": 788.995454468849,
+      "stdev_ns_per_value": 105.19423295669954,
+      "repetitions": 5,
+      "loop_count": 11,
+      "all_ns_per_value": [
+        593.033636369827,
+        552.4163636040281,
+        616.7536363301967,
+        758.5572726516561,
+        788.995454468849
+      ]
+    },
+    {
+      "job": "zmij_string_d02",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d02",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 106.26611112254774,
+      "min_ns_per_value": 91.9811111008231,
+      "max_ns_per_value": 119.51597223135951,
+      "stdev_ns_per_value": 10.317576433521843,
+      "repetitions": 5,
+      "loop_count": 72,
+      "all_ns_per_value": [
+        106.26611112254774,
+        98.45541665628035,
+        91.9811111008231,
+        106.48999998617606,
+        119.51597223135951
+      ]
+    },
+    {
+      "job": "fpconv_string_d02",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d02",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 123.33934428170325,
+      "min_ns_per_value": 101.60524588933247,
+      "max_ns_per_value": 137.1363934404293,
+      "stdev_ns_per_value": 14.20381950470161,
+      "repetitions": 5,
+      "loop_count": 61,
+      "all_ns_per_value": [
+        137.1363934404293,
+        127.12049179664643,
+        123.33934428170325,
+        109.34442625243645,
+        101.60524588933247
+      ]
+    },
+    {
+      "job": "schubfach_string_d02",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d02",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 108.11358492575447,
+      "min_ns_per_value": 91.05886791762457,
+      "max_ns_per_value": 124.999811314925,
+      "stdev_ns_per_value": 15.078220189134084,
+      "repetitions": 5,
+      "loop_count": 53,
+      "all_ns_per_value": [
+        91.05886791762457,
+        117.89999998895065,
+        124.999811314925,
+        108.11358492575447,
+        92.4641509399802
+      ]
+    },
+    {
+      "job": "dtoa_string_d03",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d03",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 648.2942856382579,
+      "min_ns_per_value": 600.7642856067313,
+      "max_ns_per_value": 710.8885713387281,
+      "stdev_ns_per_value": 39.606437347951506,
+      "repetitions": 5,
+      "loop_count": 7,
+      "all_ns_per_value": [
+        600.7642856067313,
+        710.8885713387281,
+        653.1885715334544,
+        648.2942856382579,
+        638.5714286339602
+      ]
+    },
+    {
+      "job": "zmij_string_d03",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d03",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 120.99478262193176,
+      "min_ns_per_value": 112.90347823650455,
+      "max_ns_per_value": 153.9728260831907,
+      "stdev_ns_per_value": 17.756261387489655,
+      "repetitions": 5,
+      "loop_count": 46,
+      "all_ns_per_value": [
+        112.90347823650455,
+        120.63956520844089,
+        153.9728260831907,
+        145.10130436341885,
+        120.99478262193176
+      ]
+    },
+    {
+      "job": "fpconv_string_d03",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d03",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 112.19638888077397,
+      "min_ns_per_value": 98.40222221100703,
+      "max_ns_per_value": 128.18194447188742,
+      "stdev_ns_per_value": 11.597108477103442,
+      "repetitions": 5,
+      "loop_count": 36,
+      "all_ns_per_value": [
+        128.18194447188742,
+        112.19638888077397,
+        98.40222221100703,
+        112.14250000193715,
+        123.5297222350103
+      ]
+    },
+    {
+      "job": "schubfach_string_d03",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d03",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 113.93538461281703,
+      "min_ns_per_value": 101.38974363843982,
+      "max_ns_per_value": 119.24948716440645,
+      "stdev_ns_per_value": 6.579444208916986,
+      "repetitions": 5,
+      "loop_count": 39,
+      "all_ns_per_value": [
+        112.5956410004829,
+        114.05512818899483,
+        119.24948716440645,
+        113.93538461281703,
+        101.38974363843982
+      ]
+    },
+    {
+      "job": "dtoa_string_d04",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d04",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 736.075000022538,
+      "min_ns_per_value": 720.3674997435883,
+      "max_ns_per_value": 802.9275003354996,
+      "stdev_ns_per_value": 34.24503696339142,
+      "repetitions": 5,
+      "loop_count": 4,
+      "all_ns_per_value": [
+        720.3824998578057,
+        802.9275003354996,
+        736.075000022538,
+        720.3674997435883,
+        737.6175001263618
+      ]
+    },
+    {
+      "job": "zmij_string_d04",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d04",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 96.92451612453068,
+      "min_ns_per_value": 90.94096772793321,
+      "max_ns_per_value": 125.57322580006813,
+      "stdev_ns_per_value": 13.768105457644486,
+      "repetitions": 5,
+      "loop_count": 31,
+      "all_ns_per_value": [
+        97.47774189999028,
+        96.00612901962333,
+        90.94096772793321,
+        96.92451612453068,
+        125.57322580006813
+      ]
+    },
+    {
+      "job": "fpconv_string_d04",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d04",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 158.0146153887304,
+      "min_ns_per_value": 128.9753846000307,
+      "max_ns_per_value": 177.5842307296653,
+      "stdev_ns_per_value": 21.171392562949354,
+      "repetitions": 5,
+      "loop_count": 26,
+      "all_ns_per_value": [
+        176.87538468565506,
+        177.5842307296653,
+        158.0146153887304,
+        143.2969230854024,
+        128.9753846000307
+      ]
+    },
+    {
+      "job": "schubfach_string_d04",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d04",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 97.23052630617626,
+      "min_ns_per_value": 82.50315793128195,
+      "max_ns_per_value": 102.35263157243791,
+      "stdev_ns_per_value": 7.944391702391803,
+      "repetitions": 5,
+      "loop_count": 38,
+      "all_ns_per_value": [
+        102.35263157243791,
+        91.66578946046924,
+        82.50315793128195,
+        97.23052630617626,
+        100.1357894672669
+      ]
+    },
+    {
+      "job": "dtoa_string_d05",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d05",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 857.6466663119695,
+      "min_ns_per_value": 808.683333452791,
+      "max_ns_per_value": 1005.1866667345165,
+      "stdev_ns_per_value": 75.94120889861426,
+      "repetitions": 5,
+      "loop_count": 3,
+      "all_ns_per_value": [
+        808.683333452791,
+        857.6466663119695,
+        905.1366666487106,
+        844.3966667012621,
+        1005.1866667345165
+      ]
+    },
+    {
+      "job": "zmij_string_d05",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d05",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 116.99705881148796,
+      "min_ns_per_value": 94.7167646989007,
+      "max_ns_per_value": 142.11911766324192,
+      "stdev_ns_per_value": 18.645100716442503,
+      "repetitions": 5,
+      "loop_count": 34,
+      "all_ns_per_value": [
+        142.11911766324192,
+        124.69882350962828,
+        116.99705881148796,
+        102.62176469790145,
+        94.7167646989007
+      ]
+    },
+    {
+      "job": "fpconv_string_d05",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d05",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 110.71966666107377,
+      "min_ns_per_value": 96.77433331186572,
+      "max_ns_per_value": 136.1396666616201,
+      "stdev_ns_per_value": 14.854700698367907,
+      "repetitions": 5,
+      "loop_count": 30,
+      "all_ns_per_value": [
+        107.56399998596558,
+        96.77433331186572,
+        110.71966666107377,
+        136.1396666616201,
+        120.65300000055382
+      ]
+    },
+    {
+      "job": "schubfach_string_d05",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d05",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 112.1365116248557,
+      "min_ns_per_value": 99.74255814043761,
+      "max_ns_per_value": 127.91372091119547,
+      "stdev_ns_per_value": 10.2541735572596,
+      "repetitions": 5,
+      "loop_count": 43,
+      "all_ns_per_value": [
+        112.1365116248557,
+        116.7009302230855,
+        127.91372091119547,
+        110.0893023012336,
+        99.74255814043761
+      ]
+    },
+    {
+      "job": "dtoa_string_d06",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d06",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 810.5824998347089,
+      "min_ns_per_value": 768.1850000517443,
+      "max_ns_per_value": 961.3849999732338,
+      "stdev_ns_per_value": 76.5654221679732,
+      "repetitions": 5,
+      "loop_count": 4,
+      "all_ns_per_value": [
+        961.3849999732338,
+        866.0050001344644,
+        795.1000003959052,
+        810.5824998347089,
+        768.1850000517443
+      ]
+    },
+    {
+      "job": "zmij_string_d06",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d06",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 123.36897958374146,
+      "min_ns_per_value": 85.43000000586011,
+      "max_ns_per_value": 129.74387754648163,
+      "stdev_ns_per_value": 19.85508362843,
+      "repetitions": 5,
+      "loop_count": 49,
+      "all_ns_per_value": [
+        85.43000000586011,
+        97.73224490048477,
+        127.01428571373833,
+        129.74387754648163,
+        123.36897958374146
+      ]
+    },
+    {
+      "job": "fpconv_string_d06",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d06",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 115.43571427907972,
+      "min_ns_per_value": 106.64380951008448,
+      "max_ns_per_value": 124.10666666082328,
+      "stdev_ns_per_value": 7.3400963042499505,
+      "repetitions": 5,
+      "loop_count": 42,
+      "all_ns_per_value": [
+        123.62000000263963,
+        106.64380951008448,
+        115.43571427907972,
+        124.10666666082328,
+        113.53095236700028
+      ]
+    },
+    {
+      "job": "schubfach_string_d06",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d06",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 117.06924529412305,
+      "min_ns_per_value": 96.20113208239792,
+      "max_ns_per_value": 122.50433961491821,
+      "stdev_ns_per_value": 10.287256865429788,
+      "repetitions": 5,
+      "loop_count": 53,
+      "all_ns_per_value": [
+        96.20113208239792,
+        117.17603772544776,
+        117.06924529412305,
+        122.50433961491821,
+        108.62735846905777
+      ]
+    },
+    {
+      "job": "dtoa_string_d07",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d07",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 866.9016665468612,
+      "min_ns_per_value": 737.3083332398287,
+      "max_ns_per_value": 989.1033333648616,
+      "stdev_ns_per_value": 96.66220999117702,
+      "repetitions": 5,
+      "loop_count": 6,
+      "all_ns_per_value": [
+        866.9016665468612,
+        818.5100000506886,
+        737.3083332398287,
+        924.3949999411902,
+        989.1033333648616
+      ]
+    },
+    {
+      "job": "zmij_string_d07",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d07",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 109.59529411504228,
+      "min_ns_per_value": 105.55588233960317,
+      "max_ns_per_value": 123.91490195238707,
+      "stdev_ns_per_value": 7.773263759083076,
+      "repetitions": 5,
+      "loop_count": 51,
+      "all_ns_per_value": [
+        118.5507843197853,
+        123.91490195238707,
+        105.55588233960317,
+        109.59529411504228,
+        108.01784312991681
+      ]
+    },
+    {
+      "job": "fpconv_string_d07",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d07",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 117.23354838097528,
+      "min_ns_per_value": 108.26387097157779,
+      "max_ns_per_value": 120.9838710154497,
+      "stdev_ns_per_value": 5.69715683518012,
+      "repetitions": 5,
+      "loop_count": 31,
+      "all_ns_per_value": [
+        120.42387095730632,
+        120.9838710154497,
+        117.23354838097528,
+        111.00774199040906,
+        108.26387097157779
+      ]
+    },
+    {
+      "job": "schubfach_string_d07",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d07",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 121.67564103714166,
+      "min_ns_per_value": 99.69615383455768,
+      "max_ns_per_value": 133.05333332540707,
+      "stdev_ns_per_value": 12.974663082747758,
+      "repetitions": 5,
+      "loop_count": 39,
+      "all_ns_per_value": [
+        121.67564103714166,
+        133.05333332540707,
+        125.88128205746986,
+        111.90974356558843,
+        99.69615383455768
+      ]
+    },
+    {
+      "job": "dtoa_string_d08",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d08",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 917.3333330545574,
+      "min_ns_per_value": 843.8766666222364,
+      "max_ns_per_value": 983.273333016162,
+      "stdev_ns_per_value": 59.34613090893925,
+      "repetitions": 5,
+      "loop_count": 3,
+      "all_ns_per_value": [
+        917.3333330545574,
+        843.8766666222364,
+        870.0533331527065,
+        983.273333016162,
+        963.4166664909571
+      ]
+    },
+    {
+      "job": "zmij_string_d08",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d08",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 103.89157895636009,
+      "min_ns_per_value": 95.46342103644028,
+      "max_ns_per_value": 113.79210523476728,
+      "stdev_ns_per_value": 8.009614800453594,
+      "repetitions": 5,
+      "loop_count": 38,
+      "all_ns_per_value": [
+        98.73973683601149,
+        95.46342103644028,
+        103.89157895636009,
+        113.79210523476728,
+        111.944210519524
+      ]
+    },
+    {
+      "job": "fpconv_string_d08",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d08",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 130.33437498961575,
+      "min_ns_per_value": 119.20531247596954,
+      "max_ns_per_value": 172.9778125081793,
+      "stdev_ns_per_value": 22.247852189294615,
+      "repetitions": 5,
+      "loop_count": 32,
+      "all_ns_per_value": [
+        172.9778125081793,
+        143.23593750305008,
+        130.33437498961575,
+        119.20531247596954,
+        120.09906247840262
+      ]
+    },
+    {
+      "job": "schubfach_string_d08",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d08",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 110.18523807814788,
+      "min_ns_per_value": 83.11190476108875,
+      "max_ns_per_value": 115.95761905136033,
+      "stdev_ns_per_value": 15.772909678811859,
+      "repetitions": 5,
+      "loop_count": 42,
+      "all_ns_per_value": [
+        85.77857141582561,
+        83.11190476108875,
+        110.18523807814788,
+        112.69857145158487,
+        115.95761905136033
+      ]
+    },
+    {
+      "job": "dtoa_string_d09",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d09",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1244.6774999261831,
+      "min_ns_per_value": 1157.677500450518,
+      "max_ns_per_value": 1560.5074999621138,
+      "stdev_ns_per_value": 155.32723131746104,
+      "repetitions": 5,
+      "loop_count": 4,
+      "all_ns_per_value": [
+        1228.1924998387694,
+        1313.1525000790134,
+        1244.6774999261831,
+        1560.5074999621138,
+        1157.677500450518
+      ]
+    },
+    {
+      "job": "zmij_string_d09",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d09",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 95.00450979662584,
+      "min_ns_per_value": 89.72058823679154,
+      "max_ns_per_value": 129.79235296941127,
+      "stdev_ns_per_value": 16.10943322170645,
+      "repetitions": 5,
+      "loop_count": 51,
+      "all_ns_per_value": [
+        101.8921568460178,
+        95.00450979662584,
+        89.72058823679154,
+        93.88058822985519,
+        129.79235296941127
+      ]
+    },
+    {
+      "job": "fpconv_string_d09",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d09",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 122.95733332737453,
+      "min_ns_per_value": 107.22711110591061,
+      "max_ns_per_value": 154.1777778054691,
+      "stdev_ns_per_value": 18.963668526270617,
+      "repetitions": 5,
+      "loop_count": 45,
+      "all_ns_per_value": [
+        154.1777778054691,
+        135.20711111939616,
+        122.95733332737453,
+        111.9115555451976,
+        107.22711110591061
+      ]
+    },
+    {
+      "job": "schubfach_string_d09",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d09",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 104.201400000602,
+      "min_ns_per_value": 91.44379999488592,
+      "max_ns_per_value": 114.15260003414005,
+      "stdev_ns_per_value": 8.996244390108629,
+      "repetitions": 5,
+      "loop_count": 50,
+      "all_ns_per_value": [
+        102.86199997644871,
+        91.44379999488592,
+        104.201400000602,
+        112.14060001075268,
+        114.15260003414005
+      ]
+    },
+    {
+      "job": "dtoa_string_d10",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d10",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1157.7499999354281,
+      "min_ns_per_value": 1034.0266666995983,
+      "max_ns_per_value": 1346.8566664960235,
+      "stdev_ns_per_value": 144.95341420300477,
+      "repetitions": 5,
+      "loop_count": 3,
+      "all_ns_per_value": [
+        1346.8566664960235,
+        1327.6333334700514,
+        1157.7499999354281,
+        1066.7566671812285,
+        1034.0266666995983
+      ]
+    },
+    {
+      "job": "zmij_string_d10",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d10",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 103.88288890115089,
+      "min_ns_per_value": 87.99488886466456,
+      "max_ns_per_value": 121.9304444320086,
+      "stdev_ns_per_value": 14.121842805754014,
+      "repetitions": 5,
+      "loop_count": 45,
+      "all_ns_per_value": [
+        88.23799999016855,
+        87.99488886466456,
+        103.88288890115089,
+        105.54444443227517,
+        121.9304444320086
+      ]
+    },
+    {
+      "job": "fpconv_string_d10",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d10",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 183.67324999417178,
+      "min_ns_per_value": 153.76724998350255,
+      "max_ns_per_value": 196.16574997780845,
+      "stdev_ns_per_value": 18.919708634977642,
+      "repetitions": 5,
+      "loop_count": 40,
+      "all_ns_per_value": [
+        153.76724998350255,
+        156.70750004937872,
+        186.11624999903142,
+        196.16574997780845,
+        183.67324999417178
+      ]
+    },
+    {
+      "job": "schubfach_string_d10",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d10",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 113.27075471064815,
+      "min_ns_per_value": 106.96943394646472,
+      "max_ns_per_value": 132.40301884921655,
+      "stdev_ns_per_value": 10.381874684287482,
+      "repetitions": 5,
+      "loop_count": 53,
+      "all_ns_per_value": [
+        106.96943394646472,
+        113.27075471064815,
+        120.06433961807558,
+        132.40301884921655,
+        108.46150946750674
+      ]
+    },
+    {
+      "job": "dtoa_string_d11",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d11",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1088.119999913033,
+      "min_ns_per_value": 926.8924998468719,
+      "max_ns_per_value": 1155.1175004569814,
+      "stdev_ns_per_value": 107.3636756949045,
+      "repetitions": 5,
+      "loop_count": 4,
+      "all_ns_per_value": [
+        1155.1175004569814,
+        1141.2250000284982,
+        949.2525001405738,
+        926.8924998468719,
+        1088.119999913033
+      ]
+    },
+    {
+      "job": "zmij_string_d11",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d11",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 126.60476190614557,
+      "min_ns_per_value": 107.46547616907353,
+      "max_ns_per_value": 130.82952385524376,
+      "stdev_ns_per_value": 10.135610801880931,
+      "repetitions": 5,
+      "loop_count": 42,
+      "all_ns_per_value": [
+        113.17642854659685,
+        126.60476190614557,
+        130.82952385524376,
+        127.20595241435582,
+        107.46547616907353
+      ]
+    },
+    {
+      "job": "fpconv_string_d11",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d11",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 122.58272727415194,
+      "min_ns_per_value": 119.25030302143459,
+      "max_ns_per_value": 144.7312121110206,
+      "stdev_ns_per_value": 10.892568637332634,
+      "repetitions": 5,
+      "loop_count": 33,
+      "all_ns_per_value": [
+        144.7312121110206,
+        133.4345454321892,
+        122.58272727415194,
+        120.3033333347941,
+        119.25030302143459
+      ]
+    },
+    {
+      "job": "schubfach_string_d11",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d11",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 120.55181821448389,
+      "min_ns_per_value": 90.66659089347178,
+      "max_ns_per_value": 133.8565908901563,
+      "stdev_ns_per_value": 17.92355922603224,
+      "repetitions": 5,
+      "loop_count": 44,
+      "all_ns_per_value": [
+        90.66659089347178,
+        103.91295458909802,
+        133.8565908901563,
+        128.59863639195365,
+        120.55181821448389
+      ]
+    },
+    {
+      "job": "dtoa_string_d12",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d12",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1174.1166666615754,
+      "min_ns_per_value": 1068.049999885261,
+      "max_ns_per_value": 1306.3866664500285,
+      "stdev_ns_per_value": 102.03337648935194,
+      "repetitions": 5,
+      "loop_count": 3,
+      "all_ns_per_value": [
+        1306.3866664500285,
+        1174.1166666615754,
+        1086.7733333725482,
+        1068.049999885261,
+        1246.889999990041
+      ]
+    },
+    {
+      "job": "zmij_string_d12",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d12",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 109.62499996821862,
+      "min_ns_per_value": 104.08843747427454,
+      "max_ns_per_value": 121.72999999165766,
+      "stdev_ns_per_value": 7.519520164357343,
+      "repetitions": 5,
+      "loop_count": 32,
+      "all_ns_per_value": [
+        109.62499996821862,
+        104.08843747427454,
+        105.7371874776436,
+        116.97249999997439,
+        121.72999999165766
+      ]
+    },
+    {
+      "job": "fpconv_string_d12",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d12",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 151.67892856490133,
+      "min_ns_per_value": 127.50500002377001,
+      "max_ns_per_value": 173.49571426166221,
+      "stdev_ns_per_value": 17.739792867181237,
+      "repetitions": 5,
+      "loop_count": 28,
+      "all_ns_per_value": [
+        151.67892856490133,
+        173.49571426166221,
+        159.85464286391755,
+        139.90142856658036,
+        127.50500002377001
+      ]
+    },
+    {
+      "job": "schubfach_string_d12",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d12",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 96.96666669610534,
+      "min_ns_per_value": 86.72571427831869,
+      "max_ns_per_value": 110.96642857107022,
+      "stdev_ns_per_value": 9.340629785803886,
+      "repetitions": 5,
+      "loop_count": 42,
+      "all_ns_per_value": [
+        96.96666669610534,
+        86.72571427831869,
+        95.60595238803045,
+        105.2883333094152,
+        110.96642857107022
+      ]
+    },
+    {
+      "job": "dtoa_string_d13",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d13",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1488.5533333290368,
+      "min_ns_per_value": 1194.2966666538266,
+      "max_ns_per_value": 1553.1033331838748,
+      "stdev_ns_per_value": 141.49972182297333,
+      "repetitions": 5,
+      "loop_count": 3,
+      "all_ns_per_value": [
+        1488.5533333290368,
+        1506.393332965672,
+        1553.1033331838748,
+        1418.316666580116,
+        1194.2966666538266
+      ]
+    },
+    {
+      "job": "zmij_string_d13",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d13",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 101.21285713429809,
+      "min_ns_per_value": 93.55408163285072,
+      "max_ns_per_value": 114.37428573488582,
+      "stdev_ns_per_value": 8.031403494064536,
+      "repetitions": 5,
+      "loop_count": 49,
+      "all_ns_per_value": [
+        114.37428573488582,
+        104.60816328508818,
+        101.21285713429809,
+        96.87999999910896,
+        93.55408163285072
+      ]
+    },
+    {
+      "job": "fpconv_string_d13",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d13",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 147.86657895647775,
+      "min_ns_per_value": 136.98763161971183,
+      "max_ns_per_value": 171.24447368060876,
+      "stdev_ns_per_value": 14.563404675088945,
+      "repetitions": 5,
+      "loop_count": 38,
+      "all_ns_per_value": [
+        147.86657895647775,
+        171.24447368060876,
+        165.0628947199469,
+        143.65894741403233,
+        136.98763161971183
+      ]
+    },
+    {
+      "job": "schubfach_string_d13",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d13",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 115.19611110324385,
+      "min_ns_per_value": 95.37185184416121,
+      "max_ns_per_value": 122.02685185777092,
+      "stdev_ns_per_value": 10.918273776118284,
+      "repetitions": 5,
+      "loop_count": 54,
+      "all_ns_per_value": [
+        95.37185184416121,
+        102.32777778852594,
+        115.19611110324385,
+        115.69388887707007,
+        122.02685185777092
+      ]
+    },
+    {
+      "job": "dtoa_string_d14",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d14",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1439.9475001846438,
+      "min_ns_per_value": 1216.7975000920708,
+      "max_ns_per_value": 1569.2900001886303,
+      "stdev_ns_per_value": 156.79835076983665,
+      "repetitions": 5,
+      "loop_count": 4,
+      "all_ns_per_value": [
+        1521.4125002967194,
+        1569.2900001886303,
+        1439.9475001846438,
+        1259.3125001876615,
+        1216.7975000920708
+      ]
+    },
+    {
+      "job": "zmij_string_d14",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d14",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 127.03960000071675,
+      "min_ns_per_value": 87.7543999813497,
+      "max_ns_per_value": 130.4299999959767,
+      "stdev_ns_per_value": 20.365449907545212,
+      "repetitions": 5,
+      "loop_count": 50,
+      "all_ns_per_value": [
+        87.7543999813497,
+        97.29639999568462,
+        129.88539999350905,
+        130.4299999959767,
+        127.03960000071675
+      ]
+    },
+    {
+      "job": "fpconv_string_d14",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d14",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 134.4735294183278,
+      "min_ns_per_value": 127.29058826260051,
+      "max_ns_per_value": 146.26823530039368,
+      "stdev_ns_per_value": 7.32448146837624,
+      "repetitions": 5,
+      "loop_count": 34,
+      "all_ns_per_value": [
+        138.30705881392694,
+        127.29058826260051,
+        146.26823530039368,
+        134.4735294183278,
+        130.77352938981838
+      ]
+    },
+    {
+      "job": "schubfach_string_d14",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d14",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 121.79673468808132,
+      "min_ns_per_value": 96.55326528816806,
+      "max_ns_per_value": 153.80122449382077,
+      "stdev_ns_per_value": 22.677332649341785,
+      "repetitions": 5,
+      "loop_count": 49,
+      "all_ns_per_value": [
+        96.55326528816806,
+        105.16673469041685,
+        132.71408162687962,
+        153.80122449382077,
+        121.79673468808132
+      ]
+    },
+    {
+      "job": "dtoa_string_d15",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d15",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1349.2699997732416,
+      "min_ns_per_value": 1145.704999798909,
+      "max_ns_per_value": 1436.3250008318573,
+      "stdev_ns_per_value": 119.43204219442052,
+      "repetitions": 5,
+      "loop_count": 2,
+      "all_ns_per_value": [
+        1436.3250008318573,
+        1349.2699997732416,
+        1356.7600003443658,
+        1204.9999996088445,
+        1145.704999798909
+      ]
+    },
+    {
+      "job": "zmij_string_d15",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d15",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 103.11000004765533,
+      "min_ns_per_value": 94.84690475454997,
+      "max_ns_per_value": 118.02738094480621,
+      "stdev_ns_per_value": 10.132528174349629,
+      "repetitions": 5,
+      "loop_count": 42,
+      "all_ns_per_value": [
+        94.84690475454997,
+        103.11000004765533,
+        99.2780952670035,
+        115.39000000560746,
+        118.02738094480621
+      ]
+    },
+    {
+      "job": "fpconv_string_d15",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d15",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 147.49387095141554,
+      "min_ns_per_value": 130.74129031250072,
+      "max_ns_per_value": 156.7870967330471,
+      "stdev_ns_per_value": 10.71451410032161,
+      "repetitions": 5,
+      "loop_count": 31,
+      "all_ns_per_value": [
+        147.49387095141554,
+        156.7870967330471,
+        153.65645165495093,
+        138.90580642187308,
+        130.74129031250072
+      ]
+    },
+    {
+      "job": "schubfach_string_d15",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d15",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 94.54000000712564,
+      "min_ns_per_value": 86.55805554654863,
+      "max_ns_per_value": 119.88055559211513,
+      "stdev_ns_per_value": 14.891519359100881,
+      "repetitions": 5,
+      "loop_count": 36,
+      "all_ns_per_value": [
+        94.54000000712564,
+        89.3016666587856,
+        86.55805554654863,
+        112.99972221927923,
+        119.88055559211513
+      ]
+    },
+    {
+      "job": "dtoa_string_d16",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d16",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1828.2049999106675,
+      "min_ns_per_value": 1613.2350009866059,
+      "max_ns_per_value": 1913.7000001501294,
+      "stdev_ns_per_value": 112.15512524286065,
+      "repetitions": 5,
+      "loop_count": 2,
+      "all_ns_per_value": [
+        1913.7000001501294,
+        1840.5250000068918,
+        1828.2049999106675,
+        1789.3550009466708,
+        1613.2350009866059
+      ]
+    },
+    {
+      "job": "zmij_string_d16",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d16",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 98.06826085601327,
+      "min_ns_per_value": 89.0784782519483,
+      "max_ns_per_value": 103.93826085972883,
+      "stdev_ns_per_value": 5.608092099532379,
+      "repetitions": 5,
+      "loop_count": 46,
+      "all_ns_per_value": [
+        89.0784782519483,
+        103.93826085972883,
+        100.79782608005664,
+        98.06826085601327,
+        95.99673913528575
+      ]
+    },
+    {
+      "job": "fpconv_string_d16",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d16",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 154.0809677868721,
+      "min_ns_per_value": 124.78580645796274,
+      "max_ns_per_value": 197.22903222446482,
+      "stdev_ns_per_value": 29.063271850078603,
+      "repetitions": 5,
+      "loop_count": 31,
+      "all_ns_per_value": [
+        124.78580645796274,
+        130.67322584139484,
+        154.0809677868721,
+        197.22903222446482,
+        164.61677421184797
+      ]
+    },
+    {
+      "job": "schubfach_string_d16",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d16",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 98.07924999040551,
+      "min_ns_per_value": 84.5507500343956,
+      "max_ns_per_value": 109.64700000477023,
+      "stdev_ns_per_value": 9.164337371202713,
+      "repetitions": 5,
+      "loop_count": 40,
+      "all_ns_per_value": [
+        109.64700000477023,
+        98.07924999040551,
+        98.25949999503791,
+        92.6507499825675,
+        84.5507500343956
+      ]
+    },
+    {
+      "job": "dtoa_string_d17",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "d17",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 1538.0899998126552,
+      "min_ns_per_value": 1445.2700008405373,
+      "max_ns_per_value": 1778.8350000046194,
+      "stdev_ns_per_value": 133.43663155438392,
+      "repetitions": 5,
+      "loop_count": 2,
+      "all_ns_per_value": [
+        1538.0899998126552,
+        1468.0550002958626,
+        1445.2700008405373,
+        1597.2399996826425,
+        1778.8350000046194
+      ]
+    },
+    {
+      "job": "zmij_string_d17",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "d17",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 119.02617020631565,
+      "min_ns_per_value": 101.57510640713923,
+      "max_ns_per_value": 122.1072340403941,
+      "stdev_ns_per_value": 8.293347082317904,
+      "repetitions": 5,
+      "loop_count": 47,
+      "all_ns_per_value": [
+        122.1072340403941,
+        119.92638296586402,
+        119.02617020631565,
+        118.31255320043482,
+        101.57510640713923
+      ]
+    },
+    {
+      "job": "fpconv_string_d17",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "d17",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 138.49161294919827,
+      "min_ns_per_value": 118.46419356222594,
+      "max_ns_per_value": 184.3496774428434,
+      "stdev_ns_per_value": 25.570585091573378,
+      "repetitions": 5,
+      "loop_count": 31,
+      "all_ns_per_value": [
+        138.49161294919827,
+        128.69741932879535,
+        118.46419356222594,
+        152.48354836066642,
+        184.3496774428434
+      ]
+    },
+    {
+      "job": "schubfach_string_d17",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "d17",
+      "values_per_dataset": 100000,
+      "median_ns_per_value": 113.36357141512313,
+      "min_ns_per_value": 94.48142855295113,
+      "max_ns_per_value": 141.67761904120977,
+      "stdev_ns_per_value": 21.061572474601583,
+      "repetitions": 5,
+      "loop_count": 42,
+      "all_ns_per_value": [
+        141.67761904120977,
+        132.45547617164752,
+        113.36357141512313,
+        96.6449999915702,
+        94.48142855295113
+      ]
+    }
+  ],
+  "strings_mixed": [
+    {
+      "job": "dtoa_string_mixed",
+      "context": "bench",
+      "backend": "dtoa",
+      "pool": "mixed",
+      "values_per_dataset": 1700000,
+      "median_ns_per_value": 1048.5723529093186,
+      "min_ns_per_value": 982.6023529475447,
+      "max_ns_per_value": 1169.861176475773,
+      "stdev_ns_per_value": 69.55344611969234,
+      "repetitions": 7,
+      "loop_count": 1,
+      "all_ns_per_value": [
+        1048.5723529093186,
+        1169.861176475773,
+        982.6023529475447,
+        1044.0764705623117,
+        1127.153529361,
+        1012.3029411496484,
+        1131.531764712075
+      ]
+    },
+    {
+      "job": "zmij_string_mixed",
+      "context": "bench",
+      "backend": "zmij",
+      "pool": "mixed",
+      "values_per_dataset": 1700000,
+      "median_ns_per_value": 104.53865051698135,
+      "min_ns_per_value": 99.35058823345184,
+      "max_ns_per_value": 116.51283737101228,
+      "stdev_ns_per_value": 7.131302250627557,
+      "repetitions": 7,
+      "loop_count": 17,
+      "all_ns_per_value": [
+        100.644878897281,
+        116.51283737101228,
+        103.82982699609778,
+        104.53865051698135,
+        112.3568858100572,
+        99.35058823345184,
+        115.54224913292097
+      ]
+    },
+    {
+      "job": "fpconv_string_mixed",
+      "context": "bench",
+      "backend": "fpconv",
+      "pool": "mixed",
+      "values_per_dataset": 1700000,
+      "median_ns_per_value": 147.936042780455,
+      "min_ns_per_value": 132.42315508445157,
+      "max_ns_per_value": 159.80336898539394,
+      "stdev_ns_per_value": 11.056144792112264,
+      "repetitions": 7,
+      "loop_count": 11,
+      "all_ns_per_value": [
+        147.936042780455,
+        134.36807486363114,
+        159.80336898539394,
+        132.42315508445157,
+        153.10737968019066,
+        132.84032085516992,
+        149.89181818878825
+      ]
+    },
+    {
+      "job": "schubfach_string_mixed",
+      "context": "bench",
+      "backend": "schubfach",
+      "pool": "mixed",
+      "values_per_dataset": 1700000,
+      "median_ns_per_value": 120.48725490275699,
+      "min_ns_per_value": 116.22827450799592,
+      "max_ns_per_value": 131.70278431190286,
+      "stdev_ns_per_value": 5.965446391342646,
+      "repetitions": 7,
+      "loop_count": 15,
+      "all_ns_per_value": [
+        125.32062744995689,
+        116.22827450799592,
+        130.04145097882284,
+        120.48725490275699,
+        119.05266666401397,
+        131.70278431190286,
+        119.10294117314703
+      ]
+    }
+  ],
+  "public_to_s": [
+    {
+      "job": "to_s_mixed",
+      "context": "master",
+      "backend": "master",
+      "pool": "mixed",
+      "values_per_dataset": 1700000,
+      "median_ns_per_value": 1220.6023529528038,
+      "min_ns_per_value": 1025.2194117535564,
+      "max_ns_per_value": 1309.7829412093715,
+      "stdev_ns_per_value": 103.3009479979942,
+      "repetitions": 7,
+      "loop_count": 1,
+      "all_ns_per_value": [
+        1287.1394118102376,
+        1025.2194117535564,
+        1309.7829412093715,
+        1106.7647058927619,
+        1148.4905882218086,
+        1249.549999997458,
+        1220.6023529528038
+      ]
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "zmij",
+      "backend": "zmij",
+      "pool": "mixed",
+      "values_per_dataset": 1700000,
+      "median_ns_per_value": 129.85529412296324,
+      "min_ns_per_value": 101.11294118413592,
+      "max_ns_per_value": 135.95117646379066,
+      "stdev_ns_per_value": 12.630357377501122,
+      "repetitions": 7,
+      "loop_count": 1,
+      "all_ns_per_value": [
+        132.51294114846078,
+        131.4705882139285,
+        135.95117646379066,
+        129.85529412296324,
+        117.4017646596493,
+        101.11294118413592,
+        114.61411767146168
+      ]
+    },
+    {
+      "job": "to_s_mixed",
+      "context": "pr19309",
+      "backend": "pr19309",
+      "pool": "mixed",
+      "values_per_dataset": 1700000,
+      "median_ns_per_value": 131.48176470114026,
+      "min_ns_per_value": 118.73529415906353,
+      "max_ns_per_value": 153.17117644693045,
+      "stdev_ns_per_value": 13.070541213629442,
+      "repetitions": 7,
+      "loop_count": 1,
+      "all_ns_per_value": [
+        153.17117644693045,
+        151.07764704974696,
+        137.7600000020774,
+        131.48176470114026,
+        128.01470591084043,
+        124.84999996719553,
+        118.73529415906353
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "rebased_commit": "96498cd0879e64059930db125d3adb1a072f6547",
+  "replacement_commit": "448ed3f9e2c6c2fe17621b0c3d94df8e6a258b9e",
+  "old_benchmark_commit": "1a75e8546af8a6930db867c4b7e9edf858606057",
+  "backup_branch": "codex/dtoa-benchmark-before-448ed3f9e2-rebase-20261113",
+  "build_succeeded": true,
+  "leaked_global_symbols": 0,
+  "tests": 755,
+  "assertions": 68377,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "old_measurement_records_preserved": 369,
+  "same_interpreter_comparison": true,
+  "ruby_precision_extension_enabled_in_benchmark": true
+}

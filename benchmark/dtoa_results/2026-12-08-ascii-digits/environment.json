@@ -1,0 +1,30 @@
+{
+  "platform": "arm64-darwin25",
+  "cpu": "Apple M4",
+  "os": "macOS 26.7.3 (25G342)",
+  "power_at_start": "AC",
+  "compiler": "Apple clang 21.0.0 (clang-2100.3.34.2)",
+  "ruby": {
+    "description": "ruby 4.1.0dev (2026-12-08T00:35:32Z codex/dtoa-benchmark 24b6a8f61d) +PRISM [arm64-darwin25]",
+    "configure": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--disable-dtrace' '--with-openssl-dir=/opt/homebrew/opt/openssl@3' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp' 'CC=clang -std=c99' 'ac_cv_prog_cc_c23=no' 'ac_cv_prog_cc_c11=no'",
+    "cc": "clang -std=c99",
+    "cflags": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+    "xcflags": null
+  },
+  "source_revision": "24b6a8f61d01596faa9405acb0f5a328259d1583",
+  "ruby_sha256": "e5a9d96be7a27df91f8312cbd6feca9482bde9386f2296921e24cda73a3df832",
+  "bundle_sha256": "7b8e84f75d6b375563186d96e1805c70da9d89df61db0368b682e11c526eac65",
+  "input_manifest": "../2026-11-13-four-way/input_metadata.json",
+  "input_manifest_sha256": "be9efab1a8de3a87671a53585389073d72f53a02d537bf1556df2215ec8b6635",
+  "driver_sha256": "31ba8ab45674a3fabdfa48b3b548897157d5fdb14af55b44603ecd8374ea4091",
+  "shared_kernel": "../2026-12-07-common-parser/kernel.c",
+  "stage": "digits",
+  "normalization": "one trailing decimal zero per iteration",
+  "clock": "CLOCK_PROCESS_CPUTIME_ID",
+  "rounds": 7,
+  "warmup_passes": 2,
+  "minimum_seconds_per_sample": {
+    "mixed": 1,
+    "per_digit": 0.1
+  }
+}

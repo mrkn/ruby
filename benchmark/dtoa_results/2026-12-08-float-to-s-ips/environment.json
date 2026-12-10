@@ -1,0 +1,30 @@
+{
+  "ruby": {
+    "description": "ruby 4.1.0dev (2026-12-08T00:35:32Z codex/dtoa-benchmark 24b6a8f61d) +PRISM [arm64-darwin25]",
+    "engines": {
+      "YJIT": "unavailable",
+      "ZJIT": "unavailable",
+      "RJIT": "unavailable",
+      "MJIT": "unavailable"
+    },
+    "config": {
+      "CC": "clang -std=c99",
+      "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+      "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--disable-dtrace' '--with-openssl-dir=/opt/homebrew/opt/openssl@3' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp' 'CC=clang -std=c99' 'ac_cv_prog_cc_c23=no' 'ac_cv_prog_cc_c11=no'"
+    }
+  },
+  "sha256": {
+    "ruby": "e5a9d96be7a27df91f8312cbd6feca9482bde9386f2296921e24cda73a3df832",
+    ".ext/arm64-darwin25/-test-/float.bundle": "625915ebd418450a68e2aeda9ea4306f3b0bcb9f7ba83b54cb3d1bbeaaa3f7be",
+    ".ext/arm64-darwin25/-test-/pr20557.bundle": "314e8c33d6d38e926d7261700abc031eb6a74511d2711a03e7b59a8217771fdc"
+  },
+  "worker": "benchmark/dtoa_results/2026-11-13-four-way/worker.rb",
+  "worker_sha256": "44fc0da49d750e023e01e86033eea9632f8c1b72adf0ed24a9545632908224ce",
+  "jobs_sha256": "55f0075ba274d7b44d5125ea5d347c6440968210fe273ec78681c514c2874f95",
+  "input_manifest": "../2026-11-13-four-way/input_metadata.json",
+  "rounds": 7,
+  "mixed_target_cpu_s": 1.5,
+  "digit_target_cpu_s": 0.15,
+  "rate": "values / wall_seconds",
+  "start_utc": "2026-12-07T17:50:55.632283+00:00"
+}

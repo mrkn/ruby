@@ -1,0 +1,118 @@
+{
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "rounds": 6,
+  "inputs": {
+    "mixed_count": 1700000,
+    "mixed_sha256": "3fa1219dde197cc36813b7fca78ddc7b6ef2c8a3a8fb901a4649e936abef1e3b",
+    "digit_counts": {
+      "1": 111254,
+      "2": 99600,
+      "3": 99857,
+      "4": 99774,
+      "5": 99931,
+      "6": 99766,
+      "7": 99838,
+      "8": 99813,
+      "9": 99807,
+      "10": 99727,
+      "11": 99837,
+      "12": 99712,
+      "13": 99771,
+      "14": 100434,
+      "15": 104579,
+      "16": 137837,
+      "17": 45382
+    },
+    "outside_digit_groups": 3081
+  },
+  "binaries": {
+    "common": {
+      "gay": {
+        "sha256": "5b2f570fc85518b467984fd4dab335946b23733536cde6604ff2ded5cc9a8d63",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "schubfach": {
+        "sha256": "bc973cd305efe627eeb5cd11883b37559eed9923e6e27e3e35fcb4bf5fbf9b6b",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "pr18373": {
+        "sha256": "973169a469e2a0ddc3186b742c19543fb2e5f2bfe2ca1485829d6f32aa950340",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "fpfmt": {
+        "sha256": "0a974ad8139591504bacb48aba46a0ecb846cbf572ae1214430a17e85e76d352",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "fpconv": {
+        "sha256": "dcd616a01085161d38b18f4d27c8e1f1a9a5e0d6fa2550dcbb2d46b3b3d09c12",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "zmij": {
+        "sha256": "da9efbf98bad531f6e68ae83ee74d762d1109745a7f0ba3db99ccb9b613bd299",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      }
+    },
+    "native": {
+      "master": {
+        "sha256": "8e88fd50c47794a74f18cd8d2ed06b3d78fcf6e093eadb07b11e7d698d92d987",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "pr19309": {
+        "sha256": "72a6cc4038b9e6c032ccdf8f7feffc994f41399d1c9ff6fc0bdf80a5638e23be",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "pr18373": {
+        "sha256": "2dce99d4c90fb79cf897be3241e8dcb16119223d5893ff70dad92c44d9217191",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "pr20557": {
+        "sha256": "071a1350d5e571110c7445d2f26172433d71b6d9fa109bb70f0b8ba29451597a",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "zmij": {
+        "sha256": "5f9b6ad4992a485ff3817f7be9caa9432eaa63d88f4aadaa8ecc6cfdaaf52683",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      }
+    }
+  },
+  "fpconv_extension_sha256": "114d7c66b01edfac3d5a95494c7aa13aec70e657e0ce46cccb1b5cbb20e7ea3d",
+  "source_and_build": {
+    "recipe_commit": "a9bc02607f7841340cff1cf903ee8a359f376d39",
+    "common_base": "5ed82456e0ed78c23911a476b886ef061f2f2a97",
+    "zmij_commit": "0276b079d6fcc16e2a9292d0afcfa4ebcfbabc4c",
+    "fpconv_benchmark_commit": "4ebb8e1803e94f1ea274d289c2988516d01433cf",
+    "upstream_pr_commits": {
+      "pr19309": "97502a2f837460d1fcfe17e642fd3a50916ae40f",
+      "pr18373": "f4e0139b758c4fe67ef4cd20e1fc1c00ef6515ce",
+      "pr20557": "dfb5c582b9cdb176179fe5e88989b429a4646c94"
+    },
+    "native_master_commit": "5ed82456e0ed78c23911a476b886ef061f2f2a97",
+    "common_parser_sha256": {
+      "missing/strtod_uscale.c": "225ab99425a7a169abbbce4015b4747ec1ffe088585e334f56572926edb71a59",
+      "missing/fpfmt_pow10.h": "38af1a0083ec4ebf04cb48ff8a88b07760a9cc7afb2894dd6b5198bdd30e430a"
+    },
+    "cpu": "Apple M4",
+    "memory": "32 GB",
+    "compiler": "Apple clang 21.0.0 (clang-2100.3.34.2)",
+    "cc": "clang -std=c99",
+    "optflags": "-O3 -fno-fast-math",
+    "native_binaries_reused": [
+      "master",
+      "pr19309",
+      "pr18373",
+      "pr20557"
+    ],
+    "common_binaries_reused": [
+      "gay",
+      "schubfach",
+      "pr18373",
+      "fpfmt"
+    ],
+    "rebuilt": [
+      "common/zmij",
+      "common/fpconv",
+      "native/zmij"
+    ],
+    "reused_binaries_reference": "../2026-12-10-rebased-pr/environment.json"
+  }
+}

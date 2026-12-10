@@ -1,0 +1,163 @@
+{
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "rounds": 6,
+  "inputs": {
+    "mixed_count": 1700000,
+    "mixed_sha256": "3fa1219dde197cc36813b7fca78ddc7b6ef2c8a3a8fb901a4649e936abef1e3b",
+    "digit_counts": {
+      "1": 111254,
+      "2": 99600,
+      "3": 99857,
+      "4": 99774,
+      "5": 99931,
+      "6": 99766,
+      "7": 99838,
+      "8": 99813,
+      "9": 99807,
+      "10": 99727,
+      "11": 99837,
+      "12": 99712,
+      "13": 99771,
+      "14": 100434,
+      "15": 104579,
+      "16": 137837,
+      "17": 45382
+    },
+    "outside_digit_groups": 3081
+  },
+  "binaries": {
+    "common": {
+      "gay": {
+        "sha256": "0146c7803ab0437b6de48ff6d21150ddf2f6723d49b4e37b035e74a5d4b55d61",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "schubfach": {
+        "sha256": "d35deedfb61f0649ca34008104cd5706a1ee8d099767b62baa2745e78117b7d7",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "pr18373": {
+        "sha256": "44b44af0e0d73ecfeaa0b0472141ecbbf26439a1f4f02ce9adcea2065abc8f43",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "fpfmt": {
+        "sha256": "97fee7f35adfe8fb268180093abd147b11470b4b00f6cc1ac915037fbebda1d1",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "fpconv": {
+        "sha256": "1f216856e55c063a2a2b2c6665b715db2bf718885d48e9ec9ac442ee09d11c4e",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "zmij": {
+        "sha256": "f0e982277edf1e3deb5781b4354a14fd76eb6cabfdb1e1884eaef2e5c35f49e1",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      }
+    },
+    "native": {
+      "master": {
+        "sha256": "a2d0595b95221f16b91ae071e5413147591639c01c8845cda9f32fa727240654",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "pr19309": {
+        "sha256": "72a6cc4038b9e6c032ccdf8f7feffc994f41399d1c9ff6fc0bdf80a5638e23be",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "pr18373": {
+        "sha256": "2dce99d4c90fb79cf897be3241e8dcb16119223d5893ff70dad92c44d9217191",
+        "version": "ruby 4.1.0dev (2026-12-08) +PRISM [arm64-darwin25]"
+      },
+      "pr20557": {
+        "sha256": "ccbab033d1746cbb60f4a7fde45eeaa3be5f9a113f578ec5628e042b5bc9f538",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      },
+      "zmij": {
+        "sha256": "fd6d3e797a3ccc5b069086e957f7aea802d0652b1d9e6b0847ef0271b536cea6",
+        "version": "ruby 4.1.0dev (2026-12-10) +PRISM [arm64-darwin25]"
+      }
+    }
+  },
+  "fpconv_extension_sha256": "e18ddb02a1e6b5a33f3925879646f63703b93a4e10db2102e14a785ae524e4ee",
+  "measurement_window": {
+    "before": {
+      "timestamp": "2026-12-10T14:08:45+09:00",
+      "load_averages_1m_5m_15m": [
+        9.62841796875,
+        9.46923828125,
+        8.4560546875
+      ]
+    },
+    "after": {
+      "timestamp": "2026-12-10T14:12:11+09:00",
+      "load_averages_1m_5m_15m": [
+        7.0966796875,
+        8.8720703125,
+        8.47509765625
+      ]
+    },
+    "during_common": {
+      "utility": "iostat -n 0 -c 3 -w 1",
+      "interval_seconds": 1,
+      "system_cpu_idle_percent": [
+        31,
+        34
+      ],
+      "load_averages_1m_5m_15m": [
+        11.27,
+        10.08,
+        8.8
+      ]
+    }
+  },
+  "source_and_build": {
+    "recipe_commit": "e4358033012469deb6d63bebf99e06d2781fb7af",
+    "common_base": "86ff446e403d112211e268848875e851044ab21f",
+    "zmij_commit": "65150b8c00e1027762e8762b44251fb95b677e69",
+    "fpconv_benchmark_commit": "33a2d2f8cd6271f20890928ecdb7cd163d765bff",
+    "upstream_pr_commits": {
+      "pr19309": "97502a2f837460d1fcfe17e642fd3a50916ae40f",
+      "pr18373": "f4e0139b758c4fe67ef4cd20e1fc1c00ef6515ce",
+      "pr20557": "d183101cce72a095f0151d314754af7348e0a960"
+    },
+    "native_master_commit": "86ff446e403d112211e268848875e851044ab21f",
+    "common_parser_sha256": {
+      "missing/strtod_uscale.c": "aaf1ad46be45fb9da9a441b299eec3573dd28d0ea3e7348c7adc6e004cb73ce9",
+      "missing/fpfmt_pow10.h": "38af1a0083ec4ebf04cb48ff8a88b07760a9cc7afb2894dd6b5198bdd30e430a"
+    },
+    "cpu": "Apple M4",
+    "memory": "32 GB",
+    "compiler": "Apple clang 21.0.0 (clang-2100.3.34.2)",
+    "cc": "clang -std=c99",
+    "optflags": "-O3 -fno-fast-math",
+    "pr20557_base": "e8415313f5b5fe9aeb9eb11d010b19a374d3173e",
+    "parser_integration_commit": "dab24cf1b4bb19a30f60cd67a1f9a974bc112438",
+    "native_binaries_reused": [
+      "master",
+      "pr19309",
+      "pr18373",
+      "pr20557",
+      "zmij"
+    ],
+    "common_binaries_reused": [
+      "gay",
+      "schubfach",
+      "pr18373",
+      "fpfmt",
+      "fpconv",
+      "zmij"
+    ],
+    "rebuilt": [],
+    "build_provenance": {
+      "prepared_recipe_commit": "e48256988f3d8b97cb6d0cebb472720a3da8de0d",
+      "prepared_zmij_commit": "74f78e00cbc09baa50bfa98f7b64a0cd8046ea20",
+      "prepared_fpconv_benchmark_commit": "80f83f2f9d53878bfc28bd6134295adeb7146f49",
+      "verified_zmij_tree": "a05c2a59c737e841d16ce03da88a625a60c5864c",
+      "verified_fpconv_tree": "6ceb9534458fdbb13e9a9e2405235cbf718d5817",
+      "parser_integration_patch_sha256": "c4ebb389002f976b13d9531daac182f7d2fe21976c21741ccc2d8197e96d09ed",
+      "unchanged_native_pr_binaries": [
+        "pr19309",
+        "pr18373",
+        "pr20557"
+      ],
+      "reference_for_native_pr_binaries": "../2026-12-10-pr20557-d183101cce/environment.json"
+    }
+  }
+}

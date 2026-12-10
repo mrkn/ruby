@@ -107,7 +107,10 @@ struct RBignum {
 
 /* bignum.c */
 extern const char ruby_digitmap[];
-extern const char ruby_decimal_digit_pairs[100][2];
+/* Also used by the PR #20557 comparison extension. */
+RUBY_SYMBOL_EXPORT_BEGIN
+RUBY_EXTERN const char ruby_decimal_digit_pairs[100][2];
+RUBY_SYMBOL_EXPORT_END
 
 #if UINT_MAX < 200
 # error Need unsigned int to be wider

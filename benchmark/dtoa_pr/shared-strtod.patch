@@ -1,0 +1,31 @@
+diff --git a/common.mk b/common.mk
+index edd105b..815b4c1 100644
+--- a/common.mk
++++ b/common.mk
+@@ -212 +212,2 @@ COMMONOBJS    = \
+-		util.$(OBJEXT) \
++		uscale_strtod.$(OBJEXT) \
++		util.$(OBJEXT) \
+diff --git a/uscale_strtod.c b/uscale_strtod.c
+new file mode 100644
+index 0000000..d4e91bb
+--- /dev/null
++++ b/uscale_strtod.c
+@@ -0,0 +1,6 @@
++#include <errno.h>
++#include <math.h>
++#include "internal.h"
++#include "internal/util.h"
++#include "ruby/util.h"
++#include "missing/strtod_uscale.c"
+diff --git a/util.c b/util.c
+--- a/util.c
++++ b/util.c
+@@ -590,3 +590,7 @@
++/* Link the shared reader from uscale_strtod.c and keep the PR's writer. */
++#define ruby_strtod benchmark_pr_strtod
++double benchmark_pr_strtod(const char *, char **);
++
+ void
+ ruby_each_words(const char *str, void (*func)(const char*, int, void*), void *arg)
+ {

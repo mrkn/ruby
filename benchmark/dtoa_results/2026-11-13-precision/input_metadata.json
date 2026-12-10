@@ -1,0 +1,26 @@
+{
+  "generator_python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "source": "frozen dtoa precision/mixed pools plus a seed-0 LCG typical pool",
+  "typical_lcg": "(214013 * state + 2531011) & 0xffffffff; (state - 2**31) / 2**18",
+  "pools": {
+    "typical": {
+      "count": 1000,
+      "sha256": "7550d8c4537706e1383b08a98128590ff9ea2f13d087a90921acbbb1f5c22d69"
+    },
+    "wide": {
+      "count": 1000,
+      "sha256": "d7124640b7bda939174f4cffab5c948173a34daa1826ae439760683bae3aa1e6"
+    },
+    "marshal": {
+      "count": 10000,
+      "sha256": "5f519f4cb063455188581a0f2de3ab94a85d88e432683de8ff65d8e5d5100f22"
+    }
+  },
+  "oracle": "CPython float.__format__, exact binary64 formatting with ties to even; hexadecimal is checked between builds",
+  "expected_sha256": "4273e3a013174dc269e3c2bccdbee67fc91b99b23d7098095aa40354c11cd9d3",
+  "marshal_payload_sha256": "0e43a6fd7034133f4853e435a95e52add0522903fdfc19d3fea4ce799a6fbdd5",
+  "additional_formats": [
+    "%.19g",
+    "%.34g"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "captured_at_utc": "2026-11-10T13:39:20.312875+00:00",
+  "machine": "Mac16,12",
+  "cpu": "Apple M4",
+  "cpu_count": "10",
+  "memory_bytes": "34359738368",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t100%; charged; 0:00 remaining present: true",
+  "power_settings": "AC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         10\n womp                 1\n networkoversleep     0\n sleep                0\n tcpkeepalive         1\n disksleep            10",
+  "commits": {
+    "master": "f1c7762d0b4cb3cccbc754f6c5015791bf2a0547",
+    "zmij": "c1f6bf41e724a0a7cb9be0ab5447c8b12b442e26",
+    "pr19309": "3bb2186c3ac9916c11a042c126c9e3825eaceec9",
+    "benchmark": "7457bf5e402109b1a163bd4f7acd642fb3908cd6"
+  },
+  "benchmark_driver": "660006ac22e34858a24fba549708033cb0ae8e2b",
+  "upstream_zmij": "4a9737df2d5d42b7ae4941c7336429bc63c330d4",
+  "json_version": "3.1.0",
+  "ruby_binaries": {
+    "master": {
+      "version": "ruby 4.1.0dev (2026-11-10T15:48:51Z codex/replace-dtoa-with-zmij f1c7762d0b) +PRISM [arm64-darwin25]",
+      "config": {
+        "CC": "clang -std=gnu23",
+        "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+        "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+        "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+        "arch": "arm64-darwin25",
+        "host": "arm64-apple-darwin25"
+      },
+      "path": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+      "sha256": "95cad27ac82e71e649f44691110292833ea4d2ffc8a6faf24b207af4200b289b"
+    },
+    "zmij": {
+      "version": "ruby 4.1.0dev (2026-11-10T20:12:03Z codex/replace-dtoa-with-zmij c1f6bf41e7) +PRISM [arm64-darwin25]",
+      "config": {
+        "CC": "clang -std=gnu23",
+        "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+        "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+        "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+        "arch": "arm64-darwin25",
+        "host": "arm64-apple-darwin25"
+      },
+      "path": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/ruby",
+      "sha256": "ecfc1568e63ec9a02d4f63c601492f41373df1c588516534983f597c13f107cc"
+    },
+    "pr19309": {
+      "version": "ruby 4.1.0dev (2026-10-12T16:25:07Z codex/pr-19309-check 3bb2186c3a) +PRISM [arm64-darwin25]",
+      "config": {
+        "CC": "clang -std=gnu23",
+        "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+        "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+        "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+        "arch": "arm64-darwin25",
+        "host": "arm64-apple-darwin25"
+      },
+      "path": "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+      "sha256": "ab652cb686b73c947594fe184d4581967867dd0d136ec8541bca221fd7a33a7c"
+    },
+    "benchmark": {
+      "version": "ruby 4.1.0dev (2026-11-10T22:42:29Z codex/dtoa-benchmark 7457bf5e40) +PRISM [arm64-darwin25]",
+      "config": {
+        "CC": "clang -std=gnu23",
+        "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+        "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+        "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+        "arch": "arm64-darwin25",
+        "host": "arm64-apple-darwin25"
+      },
+      "path": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/ruby",
+      "sha256": "2f814206de5e9b14c75ba1aab1d3639c6e47be5c56344b158817e75ddb198f33"
+    }
+  },
+  "jit": "YJIT and ZJIT disabled",
+  "measurement": {
+    "public_steady": {
+      "run_duration_target": 3,
+      "warmup_passes": 2,
+      "calibration": "one executable per invocation",
+      "repetitions": 7,
+      "order": "rotate and reverse across repetitions"
+    },
+    "same_binary": {
+      "passes": 16,
+      "warmup_passes": 2,
+      "repetitions": 7,
+      "receiver": "Float#to_s, zero arguments for both"
+    },
+    "paired": {
+      "rounds": 12,
+      "passes_per_sample": 4,
+      "warmup": "all routes twice, each route once before its sample",
+      "order": "rotate and reverse across rounds",
+      "GC": "full collection before each timed sample"
+    },
+    "cold_and_warm": {
+      "repetitions": 5,
+      "phases": [
+        "cold_one_pass",
+        "warm_one_pass",
+        "warm_many_passes"
+      ],
+      "many_passes": 16
+    },
+    "fused_trial": {
+      "base_revision": "219ad22138",
+      "patch": "fused-trial.patch",
+      "rounds": 12,
+      "passes_per_sample": 4
+    }
+  },
+  "measurement_notes": [
+    "master, zmij and pr19309 binaries are unchanged from the preceding experiment; SHA-256 hashes were checked before remeasurement.",
+    "The current master branch and the detached checkout in the PR worktree have moved. Measurements use the frozen binaries identified above, not those current checkout heads.",
+    "Only the comparison test extension and benchmark definitions changed. Production zmij remains c1f6bf41e7.",
+    "The function-fusion candidate was evaluated and removed. Its source patch and every timing sample are retained separately.",
+    "Measurements ran sequentially. No CPU affinity or QoS changes were made.",
+    "After measurement all four binary hashes and all 19 input hashes still match their recorded values."
+  ],
+  "load_after": "22:53  3 users, load averages: 4.41 4.51 4.43",
+  "receiver_verification": "In receiver-verification.json, the schubfach entry calls value.to_s after installing the copied PR receiver; the other three entries retain their original C helpers.",
+  "receiver_verification_command": [
+    "./build-benchmark/ruby",
+    "--disable-gems",
+    "-Ilib",
+    "-Ibuild-benchmark/.ext/common",
+    "-Ibuild-benchmark/.ext/arm64-darwin25",
+    "-Ibenchmark/lib",
+    "-e",
+    "require \"-test-/float\"; Bug::Float.use_schubfach_to_s; class << Bug::Float; def schubfach_to_s(value); value.to_s; end; end; load ARGV.fetch(0)",
+    "benchmark/dtoa_strings_verify.rb"
+  ],
+  "source_checks": {
+    "copied_PR_receiver_body": "exact match with 3bb2186c3a:numeric.c after renaming flo_to_s",
+    "production_sources": "unchanged from 9da70cb06d; replacement branch remains c1f6bf41e7"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "sources": [
+    {
+      "name": "master",
+      "commit": "488d853ac584c483d3b0782d74c521ad0569b819"
+    },
+    {
+      "name": "pr19309",
+      "commit": "97502a2f837460d1fcfe17e642fd3a50916ae40f"
+    },
+    {
+      "name": "pr18373",
+      "commit": "f4e0139b758c4fe67ef4cd20e1fc1c00ef6515ce"
+    },
+    {
+      "name": "pr20557",
+      "commit": "dfb5c582b9cdb176179fe5e88989b429a4646c94"
+    },
+    {
+      "name": "native-zmij",
+      "commit": "0970ec003bbb44b03448aac47dae4d29c6f80675"
+    },
+    {
+      "name": "matched",
+      "commit": "eebe1920af217e2c2bbfb427ea8c07095ecf6a02"
+    }
+  ],
+  "old_benchmark": "8f337a1208",
+  "host": "Apple M4",
+  "os": "26.7.3",
+  "os_build": "25G342",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "configure": "--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby --disable-install-doc --disable-yjit --disable-zjit --disable-dtrace --with-openssl-dir=/opt/homebrew/opt/openssl@3 --with-libyaml-dir=/opt/homebrew/opt/libyaml --with-gmp-dir=/opt/homebrew/opt/gmp 'CC=clang -std=c99' ac_cv_prog_cc_c23=no ac_cv_prog_cc_c11=no",
+  "driver": "benchmark_driver 0.16.3",
+  "driver_sha256": "009f53be13cb7cda99599175043d19ffdfc8f2c0e9e217741cdf718f5a445350",
+  "unchanged_reused_native_binaries": [
+    "master",
+    "pr19309",
+    "pr18373",
+    "pr20557"
+  ],
+  "previous_fixture_hashes_all_match": true,
+  "digits_extension_sha256": "3e4c70ff0c75527379a346d1130c192ec7c69442e08dc4e02b6a38f8ab836484",
+  "input_manifest_sha256": "be9efab1a8de3a87671a53585389073d72f53a02d537bf1556df2215ec8b6635",
+  "measurement_order": [
+    "native",
+    "matched",
+    "integral-native",
+    "integral-matched",
+    "mixed",
+    "receivers_by_pool",
+    "digits",
+    "paired-native"
+  ],
+  "raw_sample_counts": {
+    "upstream": 840,
+    "integral": 90,
+    "mixed_receivers": 35,
+    "receivers_by_pool": 595,
+    "digits": 665,
+    "paired": 72
+  },
+  "related_tests": {
+    "tests": 859,
+    "assertions": 71909,
+    "failures": 0,
+    "errors": 0,
+    "skips": 1
+  },
+  "paired_before_sha256": "ecf4d7496daca88fb9751673779f4ce7a4003bd9105b2a3286351f415f216374",
+  "driver_record_sha256": {
+    "native": "9552f1d7cbea4bc34edafbf6cf61f87df5a8df0b78cf71a884e7574687333dd4",
+    "matched": "1b68dab9ebddef44be34138d826a79b787372d2862cf7751c7bfb919c7ef5650",
+    "integral-native": "3a504b5524194616b4fcb4da265b44618bc7d65bb83022eef58c1aee7948b29e",
+    "integral-matched": "7e39b0bbd2485a20ed4272578055d93b9373ad0a39adc069412aed96347c688e"
+  }
+}

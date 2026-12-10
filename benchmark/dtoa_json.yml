@@ -1,0 +1,9 @@
+# Public json.gem path; compare with to_s_mixed from dtoa_public.yml.
+prelude: |
+  require 'dtoa_benchmark'
+  DtoaBenchmark.check_json_version
+  mixed = DtoaBenchmark.values('mixed')
+  GC.start
+
+benchmark:
+  json_generate_mixed: mixed.each {|value| JSON.generate(value)}

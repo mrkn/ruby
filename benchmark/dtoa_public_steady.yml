@@ -1,0 +1,9 @@
+# Run each executable separately: benchmark-driver calibrates only its first one.
+prelude: |
+  require 'dtoa_benchmark'
+  values = DtoaBenchmark.values('mixed')
+  2.times {values.each {|value| value.to_s}}
+  GC.start
+
+benchmark:
+  to_s_mixed: values.each {|value| value.to_s}

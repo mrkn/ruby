@@ -1,0 +1,14 @@
+{
+  "mixed": {
+    "values": 1700000,
+    "alternate_fpconv": 3148
+  },
+  "edges": {
+    "values": 108118,
+    "alternate_fpconv": 132
+  },
+  "integral": {
+    "values": 1000,
+    "alternate_fpconv": 0
+  }
+}

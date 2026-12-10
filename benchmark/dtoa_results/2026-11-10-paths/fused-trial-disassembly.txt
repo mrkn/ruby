@@ -1,0 +1,677 @@
+
+build-benchmark/ruby:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+00000001000df32c <_ruby_zmij_write_float>:
+1000df32c:     	stp	x20, x19, [sp, #-0x20]!
+1000df330:     	stp	x29, x30, [sp, #0x10]
+1000df334:     	add	x29, sp, #0x10
+1000df338:     	fmov	x12, d0
+1000df33c:     	and	x11, x12, #0xfffffffffffff
+1000df340:     	ubfx	x14, x12, #52, #11
+1000df344:     	mov	w8, #0x2d               ; =45
+1000df348:     	strb	w8, [x0]
+1000df34c:     	add	x0, x0, x12, lsr #63
+1000df350:     	adrp	x8, 0x100399000 <_ruby_null_device+0x5>
+1000df354:     	add	x8, x8, #0x80
+1000df358:     	ldr	x9, [x8]
+1000df35c:     	sub	w10, w14, #0x1
+1000df360:     	cmp	w10, #0x7fe
+1000df364:     	b.hs	0x1000df5b4 <_ruby_zmij_write_float+0x288>
+1000df368:     	orr	x13, x11, #0x10000000000000
+1000df36c:     	sub	x15, x14, #0x433
+1000df370:     	cbz	x11, 0x1000df608 <_ruby_zmij_write_float+0x2dc>
+1000df374:     	mov	x10, #0x400000000000    ; =70368744177664
+1000df378:     	movk	x10, #0x4d10, lsl #48
+1000df37c:     	umulh	x10, x15, x10
+1000df380:     	add	x11, x8, x14
+1000df384:     	ldrb	w11, [x11, #0x40]
+1000df388:     	mvn	w12, w12
+1000df38c:     	and	x12, x12, #0x1
+1000df390:     	mov	w14, #0x132             ; =306
+1000df394:     	sub	w14, w14, w10
+1000df398:     	add	x14, x8, w14, sxtw #4
+1000df39c:     	ldr	x15, [x14, #0x1c48]
+1000df3a0:     	lsl	x13, x13, x11
+1000df3a4:     	ldr	x14, [x14, #0x1c40]
+1000df3a8:     	mul	x16, x13, x14
+1000df3ac:     	umulh	x15, x13, x15
+1000df3b0:     	adds	x15, x15, x16
+1000df3b4:     	umulh	x13, x13, x14
+1000df3b8:     	cinc	x13, x13, hs
+1000df3bc:     	lsr	x16, x13, #6
+1000df3c0:     	extr	x13, x13, x15, #0x6
+1000df3c4:     	mov	w15, #0x7               ; =7
+1000df3c8:     	sub	w11, w15, w11
+1000df3cc:     	lsr	x11, x14, x11
+1000df3d0:     	mvn	x15, x13
+1000df3d4:     	add	x14, x11, x12
+1000df3d8:     	cmp	x14, x15
+1000df3dc:     	cinc	x11, x16, hi
+1000df3e0:     	ldr	x12, [x8, #0x8]
+1000df3e4:     	mov	w16, #0xa               ; =10
+1000df3e8:     	umulh	x16, x13, x16
+1000df3ec:     	add	x17, x13, x13, lsl #2
+1000df3f0:     	cmn	x12, x17, lsl #1
+1000df3f4:     	cinc	w12, w16, hs
+1000df3f8:     	mov	x16, #0x4000000000000000 ; =4611686018427387904
+1000df3fc:     	cmp	x13, x16
+1000df400:     	b.eq	0x1000df6c0 <_ruby_zmij_write_float+0x394>
+1000df404:     	cmp	x14, x15
+1000df408:     	ccmp	x14, x13, #0x2, ls
+1000df40c:     	cset	w13, hi
+1000df410:     	eor	w13, w13, #0x1
+1000df414:     	ldp	x15, x14, [x8, #0x10]
+1000df418:     	umulh	x15, x15, x11
+1000df41c:     	lsr	x15, x15, #26
+1000df420:     	msub	w14, w14, w15, w11
+1000df424:     	orr	x14, x15, x14, lsl #32
+1000df428:     	fmov	d0, x14
+1000df42c:     	ldp	q1, q2, [x8, #0x20]
+1000df430:     	sqdmulh.2s	v3, v0, v1[0]
+1000df434:     	ushr.2s	v3, v3, #0x9
+1000df438:     	mla.2s	v0, v3, v1[1]
+1000df43c:     	ushll.4s	v0, v0, #0x0
+1000df440:     	sqdmulh.4s	v3, v0, v1[2]
+1000df444:     	mla.4s	v0, v3, v1[3]
+1000df448:     	cmp	x11, x9
+1000df44c:     	cset	w14, hs
+1000df450:     	cinc	w17, w10, hs
+1000df454:     	add	w10, w17, #0xf
+1000df458:     	sqdmulh.8h	v1, v0, v2[0]
+1000df45c:     	mla.8h	v0, v1, v2[1]
+1000df460:     	rev64.16b	v1, v0
+1000df464:     	movi.16b	v0, #0x30
+1000df468:     	add.8h	v0, v1, v0
+1000df46c:     	cmgt.16b	v1, v1, #0
+1000df470:     	shrn.8b	v1, v1, #0x4
+1000df474:     	fmov	x15, d1
+1000df478:     	clz	x1, x15
+1000df47c:     	mov	w16, #0x10              ; =16
+1000df480:     	sub	w1, w16, w1, lsr #2
+1000df484:     	cmp	x15, #0x0
+1000df488:     	csel	w15, wzr, w1, eq
+1000df48c:     	sub	w17, w17, #0x1
+1000df490:     	cmn	w17, #0x14
+1000df494:     	b.lo	0x1000df4b8 <_ruby_zmij_write_float+0x18c>
+1000df498:     	sub	w17, w15, #0x1
+1000df49c:     	cmp	w13, #0x0
+1000df4a0:     	csel	w16, w16, w17, ne
+1000df4a4:     	add	w14, w16, w14
+1000df4a8:     	cmp	w10, #0xf
+1000df4ac:     	b.lt	0x1000df524 <_ruby_zmij_write_float+0x1f8>
+1000df4b0:     	cmp	w14, #0x11
+1000df4b4:     	b.ge	0x1000df524 <_ruby_zmij_write_float+0x1f8>
+1000df4b8:     	cmp	x11, x9
+1000df4bc:     	cinc	x9, x0, hs
+1000df4c0:     	str	q0, [x9]
+1000df4c4:     	add	w11, w12, #0x30
+1000df4c8:     	strb	w11, [x9, #0x10]
+1000df4cc:     	cmp	w13, #0x0
+1000df4d0:     	mov	w11, #0x11              ; =17
+1000df4d4:     	csel	x11, x11, x15, ne
+1000df4d8:     	mov	x12, x0
+1000df4dc:     	ldrb	w13, [x12, #0x1]!
+1000df4e0:     	add	x9, x9, x11
+1000df4e4:     	strb	w13, [x0]
+1000df4e8:     	mov	w11, #0x2e              ; =46
+1000df4ec:     	strb	w11, [x12]
+1000df4f0:     	sub	x11, x9, #0x1
+1000df4f4:     	cmp	x11, x12
+1000df4f8:     	b.ne	0x1000df504 <_ruby_zmij_write_float+0x1d8>
+1000df4fc:     	mov	w11, #0x30              ; =48
+1000df500:     	strb	w11, [x9], #0x1
+1000df504:     	add	w10, w10, #0x144
+1000df508:     	add	x8, x8, w10, sxtw #3
+1000df50c:     	ldr	x8, [x8, #0x840]
+1000df510:     	str	x8, [x9]
+1000df514:     	add	x0, x9, x8, lsr #48
+1000df518:     	ldp	x29, x30, [sp, #0x10]
+1000df51c:     	ldp	x20, x19, [sp], #0x20
+1000df520:     	ret
+1000df524:     	add	w12, w12, #0x30
+1000df528:     	mov	w15, #0x30              ; =48
+1000df52c:     	cmp	w13, #0x0
+1000df530:     	csel	w12, w12, w15, ne
+1000df534:     	cmp	x11, x9
+1000df538:     	mov	x9, #0x3030303030303030 ; =3472328296227680304
+1000df53c:     	str	x9, [x0]
+1000df540:     	mov	w9, #0x44e0             ; =17632
+1000df544:     	add	x9, x8, x9
+1000df548:     	sxtw	x10, w10
+1000df54c:     	add	x9, x9, x10, lsl #5
+1000df550:     	ldrb	w10, [x9, #0x80]
+1000df554:     	add	x10, x0, x10
+1000df558:     	cinc	x8, x8, lo
+1000df55c:     	ldr	q1, [x8, #0x4760]
+1000df560:     	tbl.16b	v0, { v0 }, v1
+1000df564:     	str	q0, [x10]
+1000df568:     	cinc	x8, x10, hs
+1000df56c:     	strb	w12, [x8, #0xf]
+1000df570:     	ldrb	w8, [x9, #0x81]
+1000df574:     	ldrb	w11, [x9, #0x82]
+1000df578:     	add	x8, x0, x8
+1000df57c:     	ldr	q0, [x8]
+1000df580:     	str	q0, [x0, x11]
+1000df584:     	mov	w11, #0x2e              ; =46
+1000df588:     	strb	w11, [x8]
+1000df58c:     	add	x9, x9, w14, sxtw
+1000df590:     	ldrb	w9, [x9, #0x82]
+1000df594:     	add	x0, x10, x9
+1000df598:     	cmp	x0, x8
+1000df59c:     	b.hi	0x1000df518 <_ruby_zmij_write_float+0x1ec>
+1000df5a0:     	mov	w8, #0x302e             ; =12334
+1000df5a4:     	strh	w8, [x0], #0x2
+1000df5a8:     	ldp	x29, x30, [sp, #0x10]
+1000df5ac:     	ldp	x20, x19, [sp], #0x20
+1000df5b0:     	ret
+1000df5b4:     	cbz	x14, 0x1000df6c8 <_ruby_zmij_write_float+0x39c>
+1000df5b8:     	cmp	x12, #0x0
+1000df5bc:     	cset	w8, lt
+1000df5c0:     	adrp	x9, 0x10036a000 <_writev+0x10036a000>
+1000df5c4:     	add	x9, x9, #0xd56
+1000df5c8:     	adrp	x10, 0x10036a000 <_writev+0x10036a000>
+1000df5cc:     	add	x10, x10, #0xd4d
+1000df5d0:     	cmp	x11, #0x0
+1000df5d4:     	csel	x1, x10, x9, eq
+1000df5d8:     	csel	w8, wzr, w8, eq
+1000df5dc:     	mov	w9, #0x3                ; =3
+1000df5e0:     	mov	w10, #0x8               ; =8
+1000df5e4:     	csel	x19, x10, x9, eq
+1000df5e8:     	sub	x20, x0, x8
+1000df5ec:     	mov	x0, x20
+1000df5f0:     	mov	x2, x19
+1000df5f4:     	bl	0x100369538 <_writev+0x100369538>
+1000df5f8:     	add	x0, x20, x19
+1000df5fc:     	ldp	x29, x30, [sp, #0x10]
+1000df600:     	ldp	x20, x19, [sp], #0x20
+1000df604:     	ret
+1000df608:     	mov	w10, #0xd105            ; =53509
+1000df60c:     	movk	w10, #0x4, lsl #16
+1000df610:     	mov	w11, #-0x20000          ; =-131072
+1000df614:     	madd	w10, w15, w10, w11
+1000df618:     	asr	w10, w10, #20
+1000df61c:     	mov	w11, #0xad95            ; =44437
+1000df620:     	movk	w11, #0xfc, lsl #16
+1000df624:     	madd	w11, w10, w11, w11
+1000df628:     	mov	w12, #0x132             ; =306
+1000df62c:     	sub	w12, w12, w10
+1000df630:     	add	x12, x8, w12, uxtw #4
+1000df634:     	ldr	x14, [x12, #0x1c48]
+1000df638:     	add	w11, w15, w11, lsr #16
+1000df63c:     	add	w11, w11, #0x7
+1000df640:     	lsl	x13, x13, x11
+1000df644:     	ldr	x12, [x12, #0x1c40]
+1000df648:     	mul	x15, x12, x13
+1000df64c:     	umulh	x14, x14, x13
+1000df650:     	adds	x14, x14, x15
+1000df654:     	umulh	x13, x12, x13
+1000df658:     	cinc	x13, x13, hs
+1000df65c:     	lsr	x15, x13, #6
+1000df660:     	extr	x13, x13, x14, #0x6
+1000df664:     	mov	w14, #0x7               ; =7
+1000df668:     	sub	w11, w14, w11, uxtb
+1000df66c:     	lsr	x11, x12, x11
+1000df670:     	cmn	x13, x11
+1000df674:     	cset	w12, hs
+1000df678:     	lsr	x14, x11, #1
+1000df67c:     	cinc	x11, x15, hs
+1000df680:     	mov	w15, #0xa               ; =10
+1000df684:     	umulh	x16, x13, x15
+1000df688:     	add	x17, x13, x13, lsl #2
+1000df68c:     	mov	x1, #0x7fffffffffffffff ; =9223372036854775807
+1000df690:     	cmn	x1, x17, lsl #1
+1000df694:     	cinc	x16, x16, hs
+1000df698:     	subs	x13, x13, x14
+1000df69c:     	umulh	x14, x13, x15
+1000df6a0:     	add	x13, x13, x13, lsl #2
+1000df6a4:     	lsl	x15, x13, #1
+1000df6a8:     	csinc	w13, w12, wzr, hs
+1000df6ac:     	cmp	x15, #0x1
+1000df6b0:     	cinc	x12, x14, hs
+1000df6b4:     	cmp	x16, x12
+1000df6b8:     	csel	x12, x16, x12, hi
+1000df6bc:     	b	0x1000df410 <_ruby_zmij_write_float+0xe4>
+1000df6c0:     	mov	w12, #0x2               ; =2
+1000df6c4:     	b	0x1000df404 <_ruby_zmij_write_float+0xd8>
+1000df6c8:     	cbz	x11, 0x1000df7a4 <_ruby_zmij_write_float+0x478>
+1000df6cc:     	mov	w10, #-0x144            ; =-324
+1000df6d0:     	ldrb	w13, [x8, #0x41]
+1000df6d4:     	mvn	w12, w12
+1000df6d8:     	and	x12, x12, #0x1
+1000df6dc:     	mov	w14, #0x132             ; =306
+1000df6e0:     	sub	w14, w14, w10
+1000df6e4:     	add	x14, x8, w14, sxtw #4
+1000df6e8:     	ldr	x15, [x14, #0x1c48]
+1000df6ec:     	lsl	x11, x11, x13
+1000df6f0:     	ldr	x14, [x14, #0x1c40]
+1000df6f4:     	mul	x16, x11, x14
+1000df6f8:     	umulh	x15, x11, x15
+1000df6fc:     	adds	x15, x15, x16
+1000df700:     	umulh	x11, x11, x14
+1000df704:     	cinc	x11, x11, hs
+1000df708:     	extr	x15, x11, x15, #0x6
+1000df70c:     	lsr	x11, x11, #6
+1000df710:     	mov	w16, #0x7               ; =7
+1000df714:     	sub	w13, w16, w13
+1000df718:     	lsr	x13, x14, x13
+1000df71c:     	mvn	x14, x15
+1000df720:     	add	x12, x13, x12
+1000df724:     	cmp	x12, x14
+1000df728:     	cinc	x11, x11, hi
+1000df72c:     	ldr	x13, [x8, #0x8]
+1000df730:     	mov	w16, #0xa               ; =10
+1000df734:     	umulh	x16, x15, x16
+1000df738:     	add	x17, x15, x15, lsl #2
+1000df73c:     	cmn	x13, x17, lsl #1
+1000df740:     	cinc	x13, x16, hs
+1000df744:     	mov	x16, #0x4000000000000000 ; =4611686018427387904
+1000df748:     	mov	w17, #0x2               ; =2
+1000df74c:     	cmp	x15, x16
+1000df750:     	csel	x13, x13, x17, ne
+1000df754:     	cmp	x12, x15
+1000df758:     	ccmp	x12, x14, #0x2, ls
+1000df75c:     	mov	w12, #0xa               ; =10
+1000df760:     	csel	x13, xzr, x13, hi
+1000df764:     	madd	x12, x11, x12, x13
+1000df768:     	cmp	x12, x9
+1000df76c:     	b.hs	0x1000df784 <_ruby_zmij_write_float+0x458>
+1000df770:     	add	x11, x12, x12, lsl #2
+1000df774:     	lsl	x12, x11, #1
+1000df778:     	sub	w10, w10, #0x1
+1000df77c:     	cmp	x12, x9
+1000df780:     	b.lo	0x1000df770 <_ruby_zmij_write_float+0x444>
+1000df784:     	mov	x11, #-0x6666666666666667 ; =-7378697629483820647
+1000df788:     	eor	x11, x11, #0x8000000000000003
+1000df78c:     	umulh	x11, x12, x11
+1000df790:     	mov	w13, #-0xa              ; =-10
+1000df794:     	madd	w12, w11, w13, w12
+1000df798:     	cmp	w12, #0x0
+1000df79c:     	cset	w13, ne
+1000df7a0:     	b	0x1000df414 <_ruby_zmij_write_float+0xe8>
+1000df7a4:     	mov	w8, #0x2e30             ; =11824
+1000df7a8:     	movk	w8, #0x30, lsl #16
+1000df7ac:     	str	w8, [x0], #0x3
+1000df7b0:     	ldp	x29, x30, [sp, #0x10]
+1000df7b4:     	ldp	x20, x19, [sp], #0x20
+1000df7b8:     	ret
+
+00000001000df7bc <_ruby_zmij_float_to_s>:
+1000df7bc:     	sub	sp, sp, #0x70
+1000df7c0:     	stp	x20, x19, [sp, #0x50]
+1000df7c4:     	stp	x29, x30, [sp, #0x60]
+1000df7c8:     	add	x29, sp, #0x60
+1000df7cc:     	adrp	x8, 0x10045c000 <_OnigEncodingUTF_8+0x58>
+1000df7d0:     	ldr	x8, [x8, #0x640]
+1000df7d4:     	ldr	x8, [x8]
+1000df7d8:     	stur	x8, [x29, #-0x18]
+1000df7dc:     	and	x8, x0, #0x3
+1000df7e0:     	cmp	x8, #0x2
+1000df7e4:     	b.ne	0x1000df810 <_ruby_zmij_float_to_s+0x54>
+1000df7e8:     	mov	x8, #0x2                ; =2
+1000df7ec:     	movk	x8, #0x8000, lsl #48
+1000df7f0:     	asr	x9, x0, #63
+1000df7f4:     	add	x9, x9, #0x2
+1000df7f8:     	and	x10, x0, #0xfffffffffffffffc
+1000df7fc:     	orr	x9, x9, x10
+1000df800:     	ror	x9, x9, #0x3
+1000df804:     	cmp	x0, x8
+1000df808:     	csel	x9, xzr, x9, eq
+1000df80c:     	b	0x1000df814 <_ruby_zmij_float_to_s+0x58>
+1000df810:     	ldr	x9, [x0, #0x10]
+1000df814:     	and	x15, x9, #0xfffffffffffff
+1000df818:     	ubfx	x17, x9, #52, #11
+1000df81c:     	mov	w8, #0x2d               ; =45
+1000df820:     	strb	w8, [sp, #0x8]
+1000df824:     	add	x8, sp, #0x8
+1000df828:     	add	x12, x8, #0x1
+1000df82c:     	lsr	x11, x9, #63
+1000df830:     	cmn	x9, #0x1
+1000df834:     	cinc	x10, x8, le
+1000df838:     	adrp	x8, 0x100399000 <_ruby_null_device+0x5>
+1000df83c:     	add	x8, x8, #0x80
+1000df840:     	ldr	x13, [x8]
+1000df844:     	sub	w14, w17, #0x1
+1000df848:     	cmp	w14, #0x7fe
+1000df84c:     	b.hs	0x1000dfadc <_ruby_zmij_float_to_s+0x320>
+1000df850:     	orr	x16, x15, #0x10000000000000
+1000df854:     	sub	x0, x17, #0x433
+1000df858:     	cbz	x15, 0x1000dfb30 <_ruby_zmij_float_to_s+0x374>
+1000df85c:     	mov	x14, #0x400000000000    ; =70368744177664
+1000df860:     	movk	x14, #0x4d10, lsl #48
+1000df864:     	umulh	x14, x0, x14
+1000df868:     	add	x15, x8, x17
+1000df86c:     	ldrb	w15, [x15, #0x40]
+1000df870:     	mvn	w17, w9
+1000df874:     	and	x0, x17, #0x1
+1000df878:     	mov	w17, #0x132             ; =306
+1000df87c:     	sub	w17, w17, w14
+1000df880:     	add	x17, x8, w17, sxtw #4
+1000df884:     	ldr	x1, [x17, #0x1c48]
+1000df888:     	lsl	x16, x16, x15
+1000df88c:     	ldr	x2, [x17, #0x1c40]
+1000df890:     	mul	x17, x16, x2
+1000df894:     	umulh	x1, x16, x1
+1000df898:     	adds	x17, x1, x17
+1000df89c:     	umulh	x16, x16, x2
+1000df8a0:     	cinc	x16, x16, hs
+1000df8a4:     	lsr	x3, x16, #6
+1000df8a8:     	extr	x17, x16, x17, #0x6
+1000df8ac:     	mov	w16, #0x7               ; =7
+1000df8b0:     	sub	w15, w16, w15
+1000df8b4:     	lsr	x15, x2, x15
+1000df8b8:     	mvn	x1, x17
+1000df8bc:     	add	x0, x15, x0
+1000df8c0:     	cmp	x0, x1
+1000df8c4:     	cinc	x15, x3, hi
+1000df8c8:     	ldr	x16, [x8, #0x8]
+1000df8cc:     	mov	w2, #0xa                ; =10
+1000df8d0:     	umulh	x2, x17, x2
+1000df8d4:     	add	x3, x17, x17, lsl #2
+1000df8d8:     	cmn	x16, x3, lsl #1
+1000df8dc:     	cinc	w16, w2, hs
+1000df8e0:     	mov	x2, #0x4000000000000000 ; =4611686018427387904
+1000df8e4:     	cmp	x17, x2
+1000df8e8:     	b.eq	0x1000dfbe8 <_ruby_zmij_float_to_s+0x42c>
+1000df8ec:     	cmp	x0, x1
+1000df8f0:     	ccmp	x0, x17, #0x2, ls
+1000df8f4:     	cset	w17, hi
+1000df8f8:     	eor	w17, w17, #0x1
+1000df8fc:     	ldp	x1, x0, [x8, #0x10]
+1000df900:     	umulh	x1, x1, x15
+1000df904:     	lsr	x1, x1, #26
+1000df908:     	msub	w0, w0, w1, w15
+1000df90c:     	orr	x0, x1, x0, lsl #32
+1000df910:     	fmov	d0, x0
+1000df914:     	ldp	q1, q2, [x8, #0x20]
+1000df918:     	sqdmulh.2s	v3, v0, v1[0]
+1000df91c:     	ushr.2s	v3, v3, #0x9
+1000df920:     	mla.2s	v0, v3, v1[1]
+1000df924:     	ushll.4s	v0, v0, #0x0
+1000df928:     	sqdmulh.4s	v3, v0, v1[2]
+1000df92c:     	mla.4s	v0, v3, v1[3]
+1000df930:     	cmp	x15, x13
+1000df934:     	cset	w0, hs
+1000df938:     	cinc	w3, w14, hs
+1000df93c:     	add	w14, w3, #0xf
+1000df940:     	sqdmulh.8h	v1, v0, v2[0]
+1000df944:     	mla.8h	v0, v1, v2[1]
+1000df948:     	rev64.16b	v1, v0
+1000df94c:     	movi.16b	v0, #0x30
+1000df950:     	add.8h	v0, v1, v0
+1000df954:     	cmgt.16b	v1, v1, #0
+1000df958:     	shrn.8b	v1, v1, #0x4
+1000df95c:     	fmov	x1, d1
+1000df960:     	clz	x4, x1
+1000df964:     	mov	w2, #0x10               ; =16
+1000df968:     	sub	w4, w2, w4, lsr #2
+1000df96c:     	cmp	x1, #0x0
+1000df970:     	csel	w1, wzr, w4, eq
+1000df974:     	sub	w3, w3, #0x1
+1000df978:     	cmn	w3, #0x14
+1000df97c:     	b.lo	0x1000df9a0 <_ruby_zmij_float_to_s+0x1e4>
+1000df980:     	sub	w3, w1, #0x1
+1000df984:     	cmp	w17, #0x0
+1000df988:     	csel	w2, w2, w3, ne
+1000df98c:     	add	w0, w2, w0
+1000df990:     	cmp	w14, #0xf
+1000df994:     	b.lt	0x1000dfa4c <_ruby_zmij_float_to_s+0x290>
+1000df998:     	cmp	w0, #0x11
+1000df99c:     	b.ge	0x1000dfa4c <_ruby_zmij_float_to_s+0x290>
+1000df9a0:     	cmp	x15, x13
+1000df9a4:     	cinc	x10, x10, hs
+1000df9a8:     	str	q0, [x10]
+1000df9ac:     	add	w13, w16, #0x30
+1000df9b0:     	strb	w13, [x10, #0x10]
+1000df9b4:     	cmp	w17, #0x0
+1000df9b8:     	mov	w13, #0x11              ; =17
+1000df9bc:     	csel	x13, x13, x1, ne
+1000df9c0:     	add	x10, x10, x13
+1000df9c4:     	add	x13, sp, #0x8
+1000df9c8:     	add	x15, x13, #0x2
+1000df9cc:     	cmn	x9, #0x1
+1000df9d0:     	mov	w9, #0x1                ; =1
+1000df9d4:     	cinc	x9, x9, le
+1000df9d8:     	ldrb	w16, [x13, x9]
+1000df9dc:     	strb	w16, [x13, x11]
+1000df9e0:     	csel	x11, x12, x15, gt
+1000df9e4:     	mov	w12, #0x2e              ; =46
+1000df9e8:     	strb	w12, [x13, x9]
+1000df9ec:     	sub	x9, x10, #0x1
+1000df9f0:     	cmp	x9, x11
+1000df9f4:     	b.ne	0x1000dfa00 <_ruby_zmij_float_to_s+0x244>
+1000df9f8:     	mov	w9, #0x30               ; =48
+1000df9fc:     	strb	w9, [x10], #0x1
+1000dfa00:     	add	w9, w14, #0x144
+1000dfa04:     	add	x8, x8, w9, sxtw #3
+1000dfa08:     	ldr	x8, [x8, #0x840]
+1000dfa0c:     	str	x8, [x10]
+1000dfa10:     	add	x8, x10, x8, lsr #48
+1000dfa14:     	add	x9, sp, #0x8
+1000dfa18:     	sub	x1, x8, x9
+1000dfa1c:     	add	x0, sp, #0x8
+1000dfa20:     	bl	0x10022ec84 <_rb_usascii_str_new>
+1000dfa24:     	ldur	x8, [x29, #-0x18]
+1000dfa28:     	adrp	x9, 0x10045c000 <_OnigEncodingUTF_8+0x58>
+1000dfa2c:     	ldr	x9, [x9, #0x640]
+1000dfa30:     	ldr	x9, [x9]
+1000dfa34:     	cmp	x9, x8
+1000dfa38:     	b.ne	0x1000dfcf0 <_ruby_zmij_float_to_s+0x534>
+1000dfa3c:     	ldp	x29, x30, [sp, #0x60]
+1000dfa40:     	ldp	x20, x19, [sp, #0x50]
+1000dfa44:     	add	sp, sp, #0x70
+1000dfa48:     	ret
+1000dfa4c:     	add	x9, sp, #0x8
+1000dfa50:     	mov	x12, #0x3030303030303030 ; =3472328296227680304
+1000dfa54:     	str	x12, [x9, x11]
+1000dfa58:     	add	w9, w16, #0x30
+1000dfa5c:     	mov	w11, #0x30              ; =48
+1000dfa60:     	cmp	w17, #0x0
+1000dfa64:     	csel	w9, w9, w11, ne
+1000dfa68:     	mov	w11, #0x44e0            ; =17632
+1000dfa6c:     	add	x11, x8, x11
+1000dfa70:     	sxtw	x12, w14
+1000dfa74:     	add	x11, x11, x12, lsl #5
+1000dfa78:     	ldrb	w12, [x11, #0x80]
+1000dfa7c:     	add	x12, x10, x12
+1000dfa80:     	cmp	x15, x13
+1000dfa84:     	cinc	x8, x8, lo
+1000dfa88:     	ldr	q1, [x8, #0x4760]
+1000dfa8c:     	tbl.16b	v0, { v0 }, v1
+1000dfa90:     	str	q0, [x12]
+1000dfa94:     	mov	w8, #0xf                ; =15
+1000dfa98:     	cinc	x8, x8, hs
+1000dfa9c:     	strb	w9, [x12, x8]
+1000dfaa0:     	ldrb	w8, [x11, #0x81]
+1000dfaa4:     	ldrb	w9, [x11, #0x82]
+1000dfaa8:     	add	x13, x10, x8
+1000dfaac:     	ldr	q0, [x13]
+1000dfab0:     	str	q0, [x10, x9]
+1000dfab4:     	mov	w8, #0x2e               ; =46
+1000dfab8:     	strb	w8, [x13]
+1000dfabc:     	add	x8, x11, w0, sxtw
+1000dfac0:     	ldrb	w8, [x8, #0x82]
+1000dfac4:     	add	x8, x12, x8
+1000dfac8:     	cmp	x8, x13
+1000dfacc:     	b.hi	0x1000dfa14 <_ruby_zmij_float_to_s+0x258>
+1000dfad0:     	mov	w9, #0x302e             ; =12334
+1000dfad4:     	strh	w9, [x8], #0x2
+1000dfad8:     	b	0x1000dfa14 <_ruby_zmij_float_to_s+0x258>
+1000dfadc:     	cbz	x17, 0x1000dfbf0 <_ruby_zmij_float_to_s+0x434>
+1000dfae0:     	mvn	x8, x9
+1000dfae4:     	add	x10, sp, #0x8
+1000dfae8:     	add	x8, x10, x8, asr #63
+1000dfaec:     	cmp	x15, #0x0
+1000dfaf0:     	csel	x8, x12, x8, eq
+1000dfaf4:     	adrp	x11, 0x10036a000 <_writev+0x10036a000>
+1000dfaf8:     	add	x11, x11, #0xd56
+1000dfafc:     	adrp	x12, 0x10036a000 <_writev+0x10036a000>
+1000dfb00:     	add	x12, x12, #0xd4d
+1000dfb04:     	csel	x1, x12, x11, eq
+1000dfb08:     	mov	w11, #0x3               ; =3
+1000dfb0c:     	mov	w12, #0x8               ; =8
+1000dfb10:     	csel	x19, x12, x11, eq
+1000dfb14:     	cmn	x9, #0x1
+1000dfb18:     	csel	x20, x10, x8, gt
+1000dfb1c:     	mov	x0, x20
+1000dfb20:     	mov	x2, x19
+1000dfb24:     	bl	0x100369538 <_writev+0x100369538>
+1000dfb28:     	add	x8, x20, x19
+1000dfb2c:     	b	0x1000dfa14 <_ruby_zmij_float_to_s+0x258>
+1000dfb30:     	mov	w14, #0xd105            ; =53509
+1000dfb34:     	movk	w14, #0x4, lsl #16
+1000dfb38:     	mov	w15, #-0x20000          ; =-131072
+1000dfb3c:     	madd	w14, w0, w14, w15
+1000dfb40:     	asr	w14, w14, #20
+1000dfb44:     	mov	w15, #0xad95            ; =44437
+1000dfb48:     	movk	w15, #0xfc, lsl #16
+1000dfb4c:     	madd	w15, w14, w15, w15
+1000dfb50:     	mov	w17, #0x132             ; =306
+1000dfb54:     	sub	w17, w17, w14
+1000dfb58:     	add	x17, x8, w17, uxtw #4
+1000dfb5c:     	ldr	x1, [x17, #0x1c48]
+1000dfb60:     	add	w15, w0, w15, lsr #16
+1000dfb64:     	add	w15, w15, #0x7
+1000dfb68:     	lsl	x16, x16, x15
+1000dfb6c:     	ldr	x17, [x17, #0x1c40]
+1000dfb70:     	mul	x0, x17, x16
+1000dfb74:     	umulh	x1, x1, x16
+1000dfb78:     	adds	x0, x1, x0
+1000dfb7c:     	umulh	x16, x17, x16
+1000dfb80:     	cinc	x16, x16, hs
+1000dfb84:     	lsr	x1, x16, #6
+1000dfb88:     	extr	x16, x16, x0, #0x6
+1000dfb8c:     	mov	w0, #0x7                ; =7
+1000dfb90:     	sub	w15, w0, w15, uxtb
+1000dfb94:     	lsr	x15, x17, x15
+1000dfb98:     	cmn	x16, x15
+1000dfb9c:     	cset	w17, hs
+1000dfba0:     	lsr	x0, x15, #1
+1000dfba4:     	cinc	x15, x1, hs
+1000dfba8:     	mov	w1, #0xa                ; =10
+1000dfbac:     	umulh	x2, x16, x1
+1000dfbb0:     	add	x3, x16, x16, lsl #2
+1000dfbb4:     	mov	x4, #0x7fffffffffffffff ; =9223372036854775807
+1000dfbb8:     	cmn	x4, x3, lsl #1
+1000dfbbc:     	cinc	x2, x2, hs
+1000dfbc0:     	subs	x16, x16, x0
+1000dfbc4:     	umulh	x0, x16, x1
+1000dfbc8:     	add	x16, x16, x16, lsl #2
+1000dfbcc:     	lsl	x16, x16, #1
+1000dfbd0:     	csinc	w17, w17, wzr, hs
+1000dfbd4:     	cmp	x16, #0x1
+1000dfbd8:     	cinc	x16, x0, hs
+1000dfbdc:     	cmp	x2, x16
+1000dfbe0:     	csel	x16, x2, x16, hi
+1000dfbe4:     	b	0x1000df8f8 <_ruby_zmij_float_to_s+0x13c>
+1000dfbe8:     	mov	w16, #0x2               ; =2
+1000dfbec:     	b	0x1000df8ec <_ruby_zmij_float_to_s+0x130>
+1000dfbf0:     	cbz	x15, 0x1000dfccc <_ruby_zmij_float_to_s+0x510>
+1000dfbf4:     	mov	w14, #-0x144            ; =-324
+1000dfbf8:     	ldrb	w16, [x8, #0x41]
+1000dfbfc:     	mvn	w17, w9
+1000dfc00:     	and	x17, x17, #0x1
+1000dfc04:     	mov	w0, #0x132              ; =306
+1000dfc08:     	sub	w0, w0, w14
+1000dfc0c:     	add	x0, x8, w0, sxtw #4
+1000dfc10:     	ldr	x1, [x0, #0x1c48]
+1000dfc14:     	lsl	x15, x15, x16
+1000dfc18:     	ldr	x0, [x0, #0x1c40]
+1000dfc1c:     	mul	x2, x15, x0
+1000dfc20:     	umulh	x1, x15, x1
+1000dfc24:     	adds	x1, x1, x2
+1000dfc28:     	umulh	x15, x15, x0
+1000dfc2c:     	cinc	x15, x15, hs
+1000dfc30:     	extr	x1, x15, x1, #0x6
+1000dfc34:     	lsr	x15, x15, #6
+1000dfc38:     	mov	w2, #0x7                ; =7
+1000dfc3c:     	sub	w16, w2, w16
+1000dfc40:     	lsr	x16, x0, x16
+1000dfc44:     	mvn	x0, x1
+1000dfc48:     	add	x16, x16, x17
+1000dfc4c:     	cmp	x16, x0
+1000dfc50:     	cinc	x15, x15, hi
+1000dfc54:     	ldr	x17, [x8, #0x8]
+1000dfc58:     	mov	w2, #0xa                ; =10
+1000dfc5c:     	umulh	x2, x1, x2
+1000dfc60:     	add	x3, x1, x1, lsl #2
+1000dfc64:     	cmn	x17, x3, lsl #1
+1000dfc68:     	cinc	x17, x2, hs
+1000dfc6c:     	mov	x2, #0x4000000000000000 ; =4611686018427387904
+1000dfc70:     	mov	w3, #0x2                ; =2
+1000dfc74:     	cmp	x1, x2
+1000dfc78:     	csel	x17, x17, x3, ne
+1000dfc7c:     	cmp	x16, x1
+1000dfc80:     	ccmp	x16, x0, #0x2, ls
+1000dfc84:     	mov	w16, #0xa               ; =10
+1000dfc88:     	csel	x17, xzr, x17, hi
+1000dfc8c:     	madd	x16, x15, x16, x17
+1000dfc90:     	cmp	x16, x13
+1000dfc94:     	b.hs	0x1000dfcac <_ruby_zmij_float_to_s+0x4f0>
+1000dfc98:     	add	x15, x16, x16, lsl #2
+1000dfc9c:     	lsl	x16, x15, #1
+1000dfca0:     	sub	w14, w14, #0x1
+1000dfca4:     	cmp	x16, x13
+1000dfca8:     	b.lo	0x1000dfc98 <_ruby_zmij_float_to_s+0x4dc>
+1000dfcac:     	mov	x15, #-0x6666666666666667 ; =-7378697629483820647
+1000dfcb0:     	eor	x15, x15, #0x8000000000000003
+1000dfcb4:     	umulh	x15, x16, x15
+1000dfcb8:     	mov	w17, #-0xa              ; =-10
+1000dfcbc:     	madd	w16, w15, w17, w16
+1000dfcc0:     	cmp	w16, #0x0
+1000dfcc4:     	cset	w17, ne
+1000dfcc8:     	b	0x1000df8fc <_ruby_zmij_float_to_s+0x140>
+1000dfccc:     	add	x8, sp, #0x8
+1000dfcd0:     	mov	w10, #0x2e30            ; =11824
+1000dfcd4:     	movk	w10, #0x30, lsl #16
+1000dfcd8:     	str	w10, [x8, x11]
+1000dfcdc:     	cmn	x9, #0x1
+1000dfce0:     	mov	w9, #0x3                ; =3
+1000dfce4:     	cinc	x9, x9, le
+1000dfce8:     	add	x8, x8, x9
+1000dfcec:     	b	0x1000dfa14 <_ruby_zmij_float_to_s+0x258>
+1000dfcf0:     	bl	0x100368efc <_writev+0x100368efc>
+
+00000001001697a8 <_flo_to_s>:
+1001697a8:     	sub	sp, sp, #0x70
+1001697ac:     	stp	x20, x19, [sp, #0x50]
+1001697b0:     	stp	x29, x30, [sp, #0x60]
+1001697b4:     	add	x29, sp, #0x60
+1001697b8:     	adrp	x8, 0x10045c000 <_OnigEncodingUTF_8+0x58>
+1001697bc:     	ldr	x8, [x8, #0x640]
+1001697c0:     	ldr	x8, [x8]
+1001697c4:     	stur	x8, [x29, #-0x18]
+1001697c8:     	and	x8, x0, #0x3
+1001697cc:     	cmp	x8, #0x2
+1001697d0:     	b.ne	0x100169804 <_flo_to_s+0x5c>
+1001697d4:     	movi.2d	v0, #0000000000000000
+1001697d8:     	mov	x8, #0x2                ; =2
+1001697dc:     	movk	x8, #0x8000, lsl #48
+1001697e0:     	cmp	x0, x8
+1001697e4:     	asr	x8, x0, #63
+1001697e8:     	add	x8, x8, #0x2
+1001697ec:     	and	x9, x0, #0xfffffffffffffffc
+1001697f0:     	orr	x8, x8, x9
+1001697f4:     	ror	x8, x8, #0x3
+1001697f8:     	fmov	d1, x8
+1001697fc:     	fcsel	d0, d0, d1, eq
+100169800:     	b	0x100169808 <_flo_to_s+0x60>
+100169804:     	ldr	d0, [x0, #0x10]
+100169808:     	add	x19, sp, #0x8
+10016980c:     	add	x0, sp, #0x8
+100169810:     	bl	0x1000df32c <_ruby_zmij_write_float>
+100169814:     	sub	x1, x0, x19
+100169818:     	add	x0, sp, #0x8
+10016981c:     	bl	0x10022ec84 <_rb_usascii_str_new>
+100169820:     	ldur	x8, [x29, #-0x18]
+100169824:     	adrp	x9, 0x10045c000 <_OnigEncodingUTF_8+0x58>
+100169828:     	ldr	x9, [x9, #0x640]
+10016982c:     	ldr	x9, [x9]
+100169830:     	cmp	x9, x8
+100169834:     	b.ne	0x100169848 <_flo_to_s+0xa0>
+100169838:     	ldp	x29, x30, [sp, #0x60]
+10016983c:     	ldp	x20, x19, [sp, #0x50]
+100169840:     	add	sp, sp, #0x70
+100169844:     	ret
+100169848:     	bl	0x100368efc <_writev+0x100368efc>

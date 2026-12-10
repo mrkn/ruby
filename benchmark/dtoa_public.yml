@@ -1,0 +1,15 @@
+# Run with the master, zmij and PR 19309 Ruby executables.
+prelude: |
+  require 'dtoa_benchmark'
+  mixed = DtoaBenchmark.values('mixed')
+  precision = DtoaBenchmark.values('precision')
+  GC.start
+
+benchmark:
+  to_s_mixed: mixed.each {|value| value.to_s}
+  sprintf_g6: precision.each {|value| sprintf('%.6g', value)}
+  sprintf_g17: precision.each {|value| sprintf('%.17g', value)}
+  sprintf_g50: precision.each {|value| sprintf('%.50g', value)}
+  sprintf_f6: precision.each {|value| sprintf('%.6f', value)}
+  sprintf_f50: precision.each {|value| sprintf('%.50f', value)}
+  sprintf_f1000: precision.each {|value| sprintf('%.1000f', value)}

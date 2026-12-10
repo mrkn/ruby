@@ -1,0 +1,74 @@
+{
+  "date_jst": "2026-11-10",
+  "machine": "Mac16,12",
+  "cpu": "Apple M4",
+  "cpu_count": "10",
+  "performance_cores": "4",
+  "efficiency_cores": "6",
+  "memory_bytes": "34359738368",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t100%; charged; 0:00 remaining present: true",
+  "power_settings": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         2\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         10\n womp                 1\n networkoversleep     0\n sleep                0\n tcpkeepalive         1\n disksleep            10",
+  "load_before": "18:18  up 6 days, 23:03, 3 users, load averages: 3.14 3.86 5.21",
+  "commits": {
+    "master": "f1c7762d0b4cb3cccbc754f6c5015791bf2a0547",
+    "zmij": "0e3f33e2f5d0d53dec437c76ce05f2dfcc485b50",
+    "pr19309": "3bb2186c3ac9916c11a042c126c9e3825eaceec9",
+    "benchmark": "209ce6a7391e810500837719bc0892e938651f9d"
+  },
+  "upstream_zmij": "4a9737df2d5d42b7ae4941c7336429bc63c330d4",
+  "json_version": "3.1.0",
+  "benchmark_driver": "660006ac22e34858a24fba549708033cb0ae8e2b",
+  "native_measurement": {
+    "digit_run_duration": 0.5,
+    "mixed_run_duration": 3,
+    "precision_run_duration": 0.5,
+    "repetitions": 5,
+    "statistic": "median"
+  },
+  "public_measurement": {
+    "run_duration": 3,
+    "repetitions": 7,
+    "statistic": "median"
+  },
+  "jit": "YJIT and ZJIT disabled",
+  "build_configuration": {
+    "CC": "clang -std=gnu23",
+    "CFLAGS": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef -pipe",
+    "CPPFLAGS": "-D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT  ",
+    "configure_args": " '--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby' '--disable-install-doc' '--disable-yjit' '--disable-zjit' '--with-openssl-dir=/opt/homebrew/opt/openssl@3.6' '--with-libyaml-dir=/opt/homebrew/opt/libyaml' '--with-gmp-dir=/opt/homebrew/opt/gmp'",
+    "arch": "arm64-darwin25",
+    "host": "arm64-apple-darwin25",
+    "RUSTC": "rustc"
+  },
+  "ruby_binaries": {
+    "master": {
+      "path": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-master/ruby",
+      "version": "ruby 4.1.0dev (2026-11-10T15:48:51Z codex/replace-dtoa-with-zmij f1c7762d0b) +PRISM [arm64-darwin25]"
+    },
+    "zmij": {
+      "path": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-zmij/ruby",
+      "version": "ruby 4.1.0dev (2026-11-10T17:58:35Z codex/replace-dtoa-with-zmij 0e3f33e2f5) +PRISM [arm64-darwin25]"
+    },
+    "pr19309": {
+      "path": "/Users/mrkn/.codex/worktrees/ruby-pr19309/ruby/build-pr19309/ruby",
+      "version": "ruby 4.1.0dev (2026-10-12T16:25:07Z codex/pr-19309-check 3bb2186c3a) +PRISM [arm64-darwin25]"
+    },
+    "benchmark": {
+      "path": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/ruby",
+      "version": "ruby 4.1.0dev (2026-11-10T18:14:59Z codex/dtoa-benchmark 209ce6a739) +PRISM [arm64-darwin25]"
+    }
+  },
+  "json_measurement": {
+    "run_duration": 1,
+    "repetitions": 7,
+    "statistic": "median"
+  },
+  "measurement_notes": [
+    "The initial 0.5s native invocation completed all 68 digit jobs but could not estimate a positive loop count for the slow mixed dtoa job. The 68 valid digit records are retained unchanged; the four mixed jobs are measured separately with a 3s duration. No zero-loop result is included.",
+    "The public sprintf %.50g case was added after observing the native 50-significant-digit regression. Its three contexts were measured separately with the same 3s duration and seven repetitions, then merged with the other 18 public results."
+  ],
+  "benchmark_definitions_revision": "27873212c9b5eead88b8e7d4bbfcb28d962896da",
+  "load_after": "18:41  up 6 days, 23:26, 3 users, load averages: 3.74 4.01 4.43"
+}

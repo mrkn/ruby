@@ -1,0 +1,55 @@
+{
+  "started_at": "2026-11-10T13:44:29Z",
+  "finished_at": "2026-11-10T13:45:13Z",
+  "driver_ruby": "ruby 4.0.5 (2026-05-20 revision 64336ffd0e) +PRISM [arm64-darwin25]",
+  "results": [
+    {
+      "job": "zmij_receiver",
+      "context": "bench",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 7.449507471220373,
+      "all_datasets_per_second": [
+        7.449507471220373,
+        5.218181972525677,
+        7.907560616740558,
+        6.655012076731838,
+        7.603771280142647,
+        7.4153033323153075,
+        7.840750437804704
+      ],
+      "duration_seconds": 2.1477929999819025,
+      "loop_count": 16
+    },
+    {
+      "job": "schubfach_receiver",
+      "context": "bench",
+      "command": [
+        "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/ruby",
+        "--disable-gems",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/lib",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/.ext/common",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-benchmark/.ext/arm64-darwin25",
+        "-I/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/benchmark/lib"
+      ],
+      "datasets_per_second": 5.178647143320918,
+      "all_datasets_per_second": [
+        5.169807162813639,
+        4.796252208518785,
+        5.1964096703659814,
+        5.178647143320918,
+        5.540014660381875,
+        6.2198773283544355,
+        4.861058787029221
+      ],
+      "duration_seconds": 3.0896099999081343,
+      "loop_count": 16
+    }
+  ]
+}

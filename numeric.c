@@ -33,6 +33,7 @@
 #include "internal/error.h"
 #include "internal/gc.h"
 #include "internal/hash.h"
+#include "internal/float_to_s.h"
 #include "internal/numeric.h"
 #include "internal/object.h"
 #include "internal/rational.h"
@@ -929,12 +930,6 @@ rb_float_new_in_heap(double d)
 }
 
 /*
- * The longest Float#to_s is a sign, 17 significant digits, a point and an
- * exponent, as in "-2.2250738585072014e-308".
- */
-#define FLO_TO_S_MAX_LEN (1 + 17 + 1 + 5)
-
-/*
  *  call-seq:
  *    to_s -> string
  *
@@ -958,7 +953,7 @@ rb_float_new_in_heap(double d)
 static VALUE
 flo_to_s(VALUE flt)
 {
-    char buf[FLO_TO_S_MAX_LEN], *p = buf;
+    char buf[FLO_TO_S_MAX_LEN];
     char *digits, *e;
     double value = RFLOAT_VALUE(flt);
     int sign, decpt, digs;
@@ -979,52 +974,7 @@ flo_to_s(VALUE flt)
     digits = allocated = ruby_dtoa(value, 0, 0, &decpt, &sign, &e);
 #endif
     digs = (int)(e - digits);
-    if (sign) *p++ = '-';
-    if (0 < decpt && decpt < digs) {
-        /* 123.45 */
-        memcpy(p, digits, decpt);
-        p += decpt;
-        *p++ = '.';
-        memcpy(p, digits + decpt, digs - decpt);
-        p += digs - decpt;
-    }
-    else if (0 < decpt && decpt <= DBL_DIG) {
-        /* 1234500.0 */
-        memcpy(p, digits, digs);
-        p += digs;
-        memset(p, '0', decpt - digs);
-        p += decpt - digs;
-        *p++ = '.';
-        *p++ = '0';
-    }
-    else if (-4 < decpt && decpt <= 0) {
-        /* 0.0012345 */
-        *p++ = '0';
-        *p++ = '.';
-        memset(p, '0', -decpt);
-        p += -decpt;
-        memcpy(p, digits, digs);
-        p += digs;
-    }
-    else {
-        /* 1.2345e+19 */
-        int exponent = decpt - 1;
-        *p++ = digits[0];
-        *p++ = '.';
-        if (digs > 1) {
-            memcpy(p, digits + 1, digs - 1);
-            p += digs - 1;
-        }
-        else {
-            *p++ = '0';
-        }
-        *p++ = 'e';
-        *p++ = exponent < 0 ? '-' : '+';
-        if (exponent < 0) exponent = -exponent;
-        if (exponent >= 100) *p++ = (char)('0' + exponent / 100);
-        *p++ = (char)('0' + exponent / 10 % 10);
-        *p++ = (char)('0' + exponent % 10);
-    }
+    char *p = rb_float_format_digits(buf, digits, digs, decpt, sign);
     free(allocated);
     return rb_usascii_str_new(buf, p - buf);
 }

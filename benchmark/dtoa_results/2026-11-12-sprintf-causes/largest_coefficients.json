@@ -1,0 +1,32 @@
+[
+  {
+    "bits_native_hex": "0100000000000000",
+    "value": "5e-324",
+    "internal_coefficient_digits": 803,
+    "minimal_exact_significant_digits": 751
+  },
+  {
+    "bits_native_hex": "ffffffffffff0f00",
+    "value": "2.225073858507201e-308",
+    "internal_coefficient_digits": 768,
+    "minimal_exact_significant_digits": 767
+  },
+  {
+    "bits_native_hex": "1c8f284b8bfe1300",
+    "value": "2.78055144169569e-308",
+    "internal_coefficient_digits": 767,
+    "minimal_exact_significant_digits": 765
+  },
+  {
+    "bits_native_hex": "0000000000001000",
+    "value": "2.2250738585072014e-308",
+    "internal_coefficient_digits": 767,
+    "minimal_exact_significant_digits": 715
+  },
+  {
+    "bits_native_hex": "57cd17345ba81780",
+    "value": "-3.29e-308",
+    "internal_coefficient_digits": 767,
+    "minimal_exact_significant_digits": 767
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "base_revision": "219ad22138b93a78abce0515a3a491d19658b5da",
+  "patch": "fused-trial.patch",
+  "binary_sha256": "fc3cc393502852e3d770fcb6a5deb25a517dd08aebdb91d0f2f79eec68eb2cee",
+  "ruby": "ruby 4.1.0dev (2026-11-10T22:28:51Z codex/dtoa-benchmark 219ad22138) +PRISM [arm64-darwin25]"
+}

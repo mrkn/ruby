@@ -1,0 +1,69 @@
+{
+  "captured_at_utc": "2026-11-12T09:19:22.686122+00:00",
+  "feature_tree": "50af01da36a0e69272a6a304c431101e8bf8a2e9",
+  "feature_tree_equal_to": "c1f6bf41e724a0a7cb9be0ab5447c8b12b442e26",
+  "benchmark_tree": "a6827da30d677bc1f6dbedbe03facf2978d055d5",
+  "benchmark_tree_equal_to": "aa2ae02e27986fbc5218ab50c30418e83c84d651",
+  "build_directory": "/Users/mrkn/.codex/worktrees/ruby-zmij/ruby/build-history-rewrite",
+  "configure_args": [
+    "--with-baseruby=/Users/mrkn/.rbenv/versions/4.0.5/bin/ruby",
+    "--disable-install-doc",
+    "--disable-yjit",
+    "--disable-zjit",
+    "--with-openssl-dir=/opt/homebrew/opt/openssl@3.6",
+    "--with-libyaml-dir=/opt/homebrew/opt/libyaml",
+    "--with-gmp-dir=/opt/homebrew/opt/gmp"
+  ],
+  "checks": [
+    {
+      "build": "zmij",
+      "commit": "08b06cb990cfd96b2b85293579649c7eb9528c82",
+      "build_command": "make -j8 all",
+      "build_exit_code": 0,
+      "symbol_command": "make -j8 test-leaked-globals",
+      "symbol_exit_code": 0,
+      "test_command": "make -j8 test-all TESTS='../test/ruby/test_float.rb ../test/ruby/test_sprintf.rb ../test/ruby/test_marshal.rb ../test/-ext-/float' TESTOPTS=-j4",
+      "tests": 738,
+      "assertions": 62461,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "build": "benchmark",
+      "commit": "292554d455f724aa1a4262a937a0e2eabad7d6e1",
+      "build_command": "make -j8 all",
+      "build_exit_code": 0,
+      "symbol_command": "make -j8 test-leaked-globals",
+      "symbol_exit_code": 0,
+      "test_command": "make -j8 test-all TESTS='../test/ruby/test_float.rb ../test/ruby/test_sprintf.rb ../test/ruby/test_marshal.rb ../test/-ext-/float' TESTOPTS=-j4",
+      "tests": 744,
+      "assertions": 62641,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "measurement_sources_sha256": {
+    "benchmark/dtoa_paths.yml": "88caacf11ebed1df505a46fb7b71eca372cfbd8621802e7150f7d4c7cdb71aef",
+    "benchmark/dtoa_public_steady.yml": "aee9dbb4f5bb3444607a21b58f491b14e51ab41ff25d2a8e69392f5c3bfc1153",
+    "benchmark/dtoa_paths_paired.rb": "5dc9ff12d1d8bd537679c743296f8df2680a1461cc062c4a81d582236ef0ac5d",
+    "benchmark/dtoa_paths_probe.rb": "9eafdf04b142c377024e55d51fb4c95da7924deae0fe738b1953d6d05e29d631",
+    "benchmark/dtoa_strings_verify.rb": "24b4473a9acd06a0e63e7c7580b0dd5e2ebd8f6939a669dce7939982e0efa773",
+    "ext/-test-/float/dtoa_benchmark.c": "5c2886c0300e2420d12b0dca439a43b5849371033df2661031f70ed1bd373d56",
+    "ext/-test-/float/schubfach_to_s.c": "54f4272367872913ce4fc2d0e9932d5abef7244c587fcbe2f6dfd5ad073c439e",
+    "float_zmij.c": "75078cb49715e9d123c681ff2b40047463bb557c6303da79c216cdeeeb98ccf6",
+    "numeric.c": "8d46e65c62d7f7f55561f32a7bbd943eda099e69a40418c3a3a324e287b0a943",
+    "benchmark/dtoa_results/2026-11-12-rebased/strings.yml": "0e228d6b82d5fa56575f23eaddc32b4b9c3f5113760e76cdb262ecc72c4b601c",
+    "benchmark/dtoa_results/2026-11-12-rebased/run.py": "da7c7f725b0399a2d36cd79e8c85767a812e946a51df231d070b56a43162e940",
+    "benchmark/dtoa_results/2026-11-12-rebased/strings_mixed.yml": "87a68ef9c2f72db3c9a535ca62cb6c4bcab920c1276fd7ea22c69e8f26b3410a"
+  },
+  "aborted_run_source_sha256": "a582212103d134ca0f9d4c21d288d899fc2e4ad36de7ba570812d5b772c3c0a7",
+  "pr_receiver_body_matches_original_after_rename": true,
+  "pr_receiver_source": "3bb2186c3ac9916c11a042c126c9e3825eaceec9:numeric.c",
+  "excluded_series": {
+    "calibration-3s-aborted": "driver computed loop_count=0 for r2/master; entire public series restarted at 6 seconds",
+    "mixed-calibrated-short": "Schubfach mixed median duration 0.48367 seconds; all four mixed jobs rerun with fixed passes"
+  },
+  "updated_at_utc": "2026-11-12T09:44:02.980227+00:00"
+}

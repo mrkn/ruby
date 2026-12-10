@@ -1,0 +1,65 @@
+{
+  "prelude": "require 'dtoa_api_benchmark'",
+  "benchmark": [
+    {
+      "name": "sprintf_g19_wide",
+      "prelude": "values = DtoaApiBenchmark.values('wide'); format = '%.19g'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "sprintf_g34_wide",
+      "prelude": "values = DtoaApiBenchmark.values('wide'); format = '%.34g'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "sprintf_g50_wide",
+      "prelude": "values = DtoaApiBenchmark.values('wide'); format = '%.50g'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "sprintf_g50_typical",
+      "prelude": "values = DtoaApiBenchmark.values('typical'); format = '%.50g'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "sprintf_g17_wide",
+      "prelude": "values = DtoaApiBenchmark.values('wide'); format = '%.17g'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "sprintf_g200_wide",
+      "prelude": "values = DtoaApiBenchmark.values('wide'); format = '%.200g'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "sprintf_f50_wide",
+      "prelude": "values = DtoaApiBenchmark.values('wide'); format = '%.50f'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "sprintf_f1000_typical",
+      "prelude": "values = DtoaApiBenchmark.values('typical'); format = '%.1000f'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "sprintf_f1000_wide",
+      "prelude": "values = DtoaApiBenchmark.values('wide'); format = '%.1000f'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "marshal_dump_scalar",
+      "prelude": "values = DtoaApiBenchmark.values('marshal'); operations_per_pass = values.length; values_per_pass = values.length",
+      "script": "values.each {|value| Marshal.dump(value)}"
+    },
+    {
+      "name": "sprintf_a_typical",
+      "prelude": "values = DtoaApiBenchmark.values('typical'); format = '%a'.freeze; values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| sprintf(format, value)}"
+    },
+    {
+      "name": "float_to_s_wide",
+      "prelude": "values = DtoaApiBenchmark.values('wide'); values_per_pass = operations_per_pass = values.length",
+      "script": "values.each {|value| value.to_s}"
+    }
+  ]
+}
