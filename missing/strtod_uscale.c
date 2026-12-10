@@ -9,10 +9,11 @@
  * under the MIT License. See LEGAL.
  */
 
+#include "internal/bignum.h"
 #include "internal/bits.h"
 #include "fpfmt_pow10.h"
 
-/* Binary64 input conversion from ruby/ruby#20557 (8dfcb44c7c). */
+/* Binary64 input conversion from ruby/ruby#20557 (d183101cce). */
 static inline int
 hex_digit(int c)
 {
@@ -152,6 +153,12 @@ count_digits(uint64_t d)
 static void
 put_digits(char *buf, int n, uint64_t d)
 {
+    if (sizeof(BDIGIT_DBL) >= sizeof(d)) {
+        size_t len = ruby_convert_to_decimals(buf + n, (BDIGIT_DBL)d);
+        memset(buf, '0', n - len);
+        return;
+    }
+    /* Preserve the full input on platforms with a narrower BDIGIT_DBL. */
     while (n > 0) {
         buf[--n] = (char)('0' + d % 10);
         d /= 10;
