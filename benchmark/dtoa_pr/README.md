@@ -14,7 +14,7 @@ The December 8 measurement used the build recipe at `86d39bd5ff`. [Marshal stack
 
 ## Source and integration
 
-The main comparison uses Ruby at `5ed82456e0`, the parent of the Żmij series. That master revision includes the stack formatter from PR #20561. All six builds use the same #20557 parser source from the Żmij branch. [build.sh](build.sh) lists the original commits and the production files brought into each build. `Float#to_s`, `Marshal.dump` and `Marshal.load` are ordinary Ruby method calls. Each PR build links its own conversion code at compile time.
+The main comparison uses Ruby at `86ff446e40`, the parent of the Żmij series. That master revision includes the stack formatter from PR #20561. All six builds use the same #20557 parser source from the Żmij branch. [build.sh](build.sh) lists the original commits and the production files brought into each build. `Float#to_s`, `Marshal.dump` and `Marshal.load` are ordinary Ruby method calls. Each PR build links its own conversion code at compile time.
 
 | Column | Conversion source | Path used by Marshal for a finite nonzero Float |
 |---|---|---|
@@ -23,7 +23,7 @@ The main comparison uses Ruby at `5ed82456e0`, the parent of the Żmij series. T
 | #18373 | `missing/fpfmt.c` at `f4e0139b75` | The PR provides `ruby_dtoa` under the existing allocation contract. The base `w_float` uses it directly. |
 | #20557 | `fpfmt.c` at `d183101cce` | The PR's `w_float` passes its digit buffer to `ruby_dtoa`. |
 | json.gem fpconv | [json.gem Grisu2](../../missing/json-fpconv.c) via the [fpconv Ruby adapter](../../ext/-test-/float/fpconv_to_s.c) | NA. This library provides a text writer. |
-| Żmij | PR branch `426ee35df5`, including the stack-buffer integer path for `sprintf` and the latest #20557 midpoint digit writer | On binary64, `w_float` passes a 17-byte stack buffer to `ruby_zmij_shortest_digits` and formats the returned digit span using Marshal's wire format. Other double formats use `ruby_dtoa`. |
+| Żmij | PR branch `65150b8c00`, including the stack-buffer integer path for `sprintf` and the latest #20557 midpoint digit writer | On binary64, `w_float` passes a 17-byte stack buffer to `ruby_zmij_shortest_digits` and formats the returned digit span using Marshal's wire format. Other double formats use `ruby_dtoa`. |
 
 Gay and #19309 include the shared parser in `util.c`. For #18373 and #20557, the build links that parser separately from the PR's combined reader and writer. Each PR keeps its own production Marshal code. The #19309 build reverses the #20561 stack formatter before applying that PR. The #20557 snapshot already includes the stack formatter in its base. [Shared parser build patch](shared-strtod.patch). Żmij is built directly from its PR branch.
 
