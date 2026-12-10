@@ -144,3 +144,5 @@ python3 -m venv "$work/venv"
 - **回帰テスト**　2,098,942個の入力に対する実バイナリの dump と、各 reader での4,197,884回の load はサンプル照合である。保存した入力集合のハッシュと差分件数を確認できる。対照実験14件では、元の IR が検査を通り、対象関数に1か所だけ変更を適用でき、その IR に対して検査器が契約違反を報告することを確かめた。各件の置換内容と変更前後の関数の SHA-256 を記録した。[サンプル照合](checks/evidence/sampled-cross-load.json)・[対照実験](checks/evidence/controls.json)
 
 参照用の `gay.ll` は固定した旧 `util.c` のビットコードをテキスト化したもの。モジュール名のコメントとデバッグ情報内のローカルパスを置き換えた。[元のビットコードと公開テキストのハッシュ](checks/reference/source.json)・[CRuby と dtoa の著作権表示](checks/reference/NOTICE)
+
+再実行時に生成する IR や実行ファイルには作業パスが入る。`historical-fixed.json` の `old_ir_sha256` と、二つの境界検査の `executable_sha256` は、その回に使ったファイルを識別する値である。別のディレクトリで境界検査を再実行したときは、`stream_sha256` で入力列が一致することを確認し、各 reader の検査件数と終了結果を比較できる。[二進指数の境界](checks/edge_decimals.py)・[オーバーフローの境界](checks/overflow_cells.py)

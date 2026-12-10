@@ -1,13 +1,11 @@
 # Lean で検証する CRuby の Float と Marshal の互換性
 
-CRuby の浮動小数点変換を変更しても、組み込みの `Float` を一個渡した `Marshal.dump(x)` は、同じ入力ビット列から同じバイト列を返す。旧版の標準の書き出し処理が作った Float レコードも、調査したすべての形式で、変更前後の `Marshal.load` が同じ値に復元する。
+macOS arm64 上で Apple Clang 21 を使い、master の `86ff446e403d` と Żmij 版の `74f78e00cbc0` を比較した。浮動小数点環境は IEEE 754 binary64、最近接偶数丸め、段階的アンダーフローである。この条件で、組み込みの `Float` を一個渡した `Marshal.dump(x)` は、両版で全バイトが一致する。`Marshal.load` も、調査した各世代の標準の書き出し処理が作る Float レコードを同じ値に復元する。[比較元](https://github.com/ruby/ruby/commit/86ff446e403d112211e268848875e851044ab21f)・[Żmij 版](https://github.com/mrkn/ruby/commit/74f78e00cbc09baa50bfa98f7b64a0cd8046ea20)・[検証環境と再実行手順](REPRODUCE.md)
 
 | 操作 | 比較元と Żmij 版で一致するもの |
 | --- | --- |
 | `Marshal.dump(x)` | binary64 の全 $2^{64}$ ビット列について、返却文字列の長さと、バージョン・型タグ・本文長・本文の各バイト |
 | 現行・旧形式の Float レコードに対する `Marshal.load` | 有限値、正負のゼロ、正負の無限大のビット列。`nan` レコードは両版とも NaN として復元する |
-
-比較元は master の `86ff446e403d`、変更後は Żmij ブランチの `74f78e00cbc0` である。数値の前提は IEEE 754 binary64、最近接偶数丸め、段階的アンダーフロー。C 実装との対応は Apple Clang 21 でビルドした macOS arm64 の Ruby で確認した。[比較元](https://github.com/ruby/ruby/commit/86ff446e403d112211e268848875e851044ab21f)・[Żmij 版](https://github.com/mrkn/ruby/commit/74f78e00cbc09baa50bfa98f7b64a0cd8046ea20)・[検証環境と再実行手順](REPRODUCE.md)
 
 ## `Marshal.dump(0.1)` の7バイト
 
