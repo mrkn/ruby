@@ -1,6 +1,8 @@
 # Comparing Ruby float conversion PRs
 
-[December 10 results for the Żmij integer sprintf change](../dtoa_results/2026-12-10-sprintf-stack/README.ja.md) · [All 50 workload rows](../dtoa_results/2026-12-10-sprintf-stack/tables.md)
+[PR #20557 at d183101cce and the updated Żmij parser](../dtoa_results/2026-12-10-pr20557-d183101cce/README.ja.md) · [All 50 workload rows](../dtoa_results/2026-12-10-pr20557-d183101cce/tables.md)
+
+[Earlier results for the Żmij integer sprintf change and #20557 at dfb5c582b9](../dtoa_results/2026-12-10-sprintf-stack/README.ja.md)
 
 [Earlier December 10 results before the sprintf change](../dtoa_results/2026-12-10-rebased-pr/README.ja.md)
 
